@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>kitchen/bhatti_audit_table.md · barimt-bichig</title><link rel="stylesheet" href="../../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item on" href="../index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../../team/w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../../team/w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../../team/w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../../../team/w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../../project/index.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../../index.html">barimt-bichig</a> / <a href="../work.html">Week 6 · GitLab ба кодын баримтжуулалт</a> / <a href="index.html">kitchen</a> / <b>kitchen/bhatti_audit_table.md</b></div><div class="box"><div class="box-h"><span>📝 <b>kitchen/bhatti_audit_table.md</b></span><span class="acts"><a class="btn" href="../files/_kitchen/kitchen/bhatti_audit_table.md" download>Татах</a></span></div><div class="box-b markdown-body"><h1 id="bhatti-ийн-5-зарчмаар-аудит--inventorymanager">Bhatti-ийн 5
+зарчмаар аудит — <code>InventoryManager</code></h1>
+<blockquote>
+<p><strong>Анхаар:</strong> <code>audit/ai_generated.py</code> нь AI-ийн
+(Claude) үүсгэсэн жишиг хувилбар. Өөрийн GPT-4/Claude-д ажиллуулсан
+prompt, түүний хариуг доор нэмж, хүснэгтийг өөрийн үр дүнтэй
+тулгаарла.</p>
+</blockquote>
+<p><strong>Prompt:</strong> «Python класс
+<code>InventoryManager</code>-ийн бүх public метод дээр docstring бич.»
+(кодыг хавсаргаагүй, зөвхөн нэр өгсөн → hallucination-д эмзэг
+нөхцөл)</p>
+<h2 id="аудитын-матриц">Аудитын матриц</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Байршил</th>
+<th>Explained (тайлбарласан)</th>
+<th>Concise (товч)</th>
+<th>Clear (тод)</th>
+<th>Usable (хэрэглэхүйц)</th>
+<th>Trustworthy (найдвартай)</th>
+<th>Дүгнэлт</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Класс docstring</td>
+<td>✗ Юуг, яагаад гэдэг байхгүй</td>
+<td>✗ «A powerful class…» хоосон үг</td>
+<td>✓</td>
+<td>✗ Жишээгүй</td>
+<td>✗ <code>export_to_csv</code>, <code>restock_automatically</code>
+байхгүй</td>
+<td><strong>Засав #1</strong></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>add_item</code> Raises</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ <code>DuplicateItemError</code> зохиомол; бодитоор нөөц
+<strong>нэмэгддэг</strong>, алдаа шиднэ гэдэг худал</td>
+<td><strong>Засав #2</strong></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>add_item</code> Returns</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ «database-д автоматаар хадгална» — зөвхөн санах ойд</td>
+<td><strong>Засав #3</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>consume</code> Raises</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ <code>InsufficientStockError</code> → бодит нэр
+<code>OutOfStockError</code>; <code>ValueError</code> орхигдсон</td>
+<td><strong>Засав #4</strong></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>consume</code> Example</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ <code>inv</code> тодорхойгүй</td>
+<td>✗ Ажиллахгүй (doctest унана), <code>"flour"</code> — өөр домэйн
+өгөгдөл</td>
+<td>✗ Үр дүн <code>8</code> (10-2) нь тохируулгагүй</td>
+<td><strong>Засав #5</strong></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>low_stock</code> Returns</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ «нэрсийн жагсаалт» гэж бичсэн, бодит буцаалт
+<code>list[InventoryItem]</code></td>
+<td><strong>Засав #6</strong></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>low_stock</code> Side-effect</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ <code>notify_chef()</code> и-мэйл илгээнэ гэсэн — огт байхгүй</td>
+<td><strong>Засав #7</strong></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>get_item</code></td>
+<td>✗ docstring огт алга</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td><strong>Нэмсэн</strong></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Параметрийн тайлбар</td>
+<td>✗ «Minimum level.»</td>
+<td>✓</td>
+<td>✗</td>
+<td>✗ Нэгж, хязгаар (<code>&gt; 0</code>) дурдаагүй</td>
+<td>✓</td>
+<td>Засав #8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="хийсэн-засварууд--2-шаардлага--8-засвар">Хийсэн засварууд (≥ 2
+шаардлага → 8 засвар)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>AI-ийн бичсэн</th>
+<th>Засвар</th>
+<th>Зарчим</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>export_to_csv</code>, <code>restock_automatically</code>-г
+жагсаасан</td>
+<td>Цэвэрлэж, бодит 4 метод + жишээгээр сольсон</td>
+<td>Trustworthy</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>Raises: DuplicateItemError</code></td>
+<td><code>ValueError</code> (quantity ≤ 0); давхардвал нөөц нэмнэ гэж
+тайлбарласан</td>
+<td>Trustworthy</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>«database-д автоматаар хадгална»</td>
+<td>Устгасан (зөвхөн санах ой)</td>
+<td>Trustworthy</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>InsufficientStockError</code></td>
+<td><code>OutOfStockError</code> + <code>ValueError</code> нэмсэн</td>
+<td>Trustworthy</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>inv.consume("flour", 2)</code> → <code>8</code></td>
+<td><code>Гурил</code>, 10 kg → 3.5 зарцуулбал <code>6.5</code>;
+doctest-ээр баталгаажсан</td>
+<td>Usable</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Буцаалт: нэрсийн жагсаалт</td>
+<td><code>list[InventoryItem]</code>, эрэмбийн дүрэм</td>
+<td>Clear</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>notify_chef()</code></td>
+<td>Устгасан</td>
+<td>Trustworthy</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>min_level: Minimum level.</code></td>
+<td>«Энэ түвшнээс доош бол дуусч байна гэж үзнэ»</td>
+<td>Explained</td>
+</tr>
+</tbody>
+</table>
+<h2 id="use-verify-cite-лог-hallucination">Use-Verify-Cite лог
+(Hallucination)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Use (AI юу гэсэн)</th>
+<th>Verify (хэрхэн шалгасан)</th>
+<th>Cite / Үр дүн</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>InventoryManager.export_to_csv(path)</code></td>
+<td><code>grep -n export_to_csv kitchen/</code>;
+<code>hasattr(InventoryManager,"export_to_csv")</code></td>
+<td>❌ <strong>Invented API</strong> — байхгүй.
+<code>tests/test_ai_hallucinations.py::test_ai_documented_methods_exist</code></td>
+</tr>
+<tr class="even">
+<td><code>InventoryManager.restock_automatically(supplier)</code></td>
+<td>Ижил</td>
+<td>❌ <strong>Invented API</strong></td>
+</tr>
+<tr class="odd">
+<td><code>notify_chef()</code></td>
+<td><code>hasattr</code> + grep</td>
+<td>❌ Ghost функц</td>
+</tr>
+<tr class="even">
+<td><code>DuplicateItemError</code>,
+<code>InsufficientStockError</code></td>
+<td><code>hasattr(kitchen, ...)</code></td>
+<td>❌ Ghost exception (бодит: <code>OutOfStockError</code>)</td>
+</tr>
+<tr class="odd">
+<td>«database-д хадгална»</td>
+<td><code>inventory.py</code> уншсан — <code>dict</code> л байна</td>
+<td>❌ Худал үйлдлийн мэдэгдэл</td>
+</tr>
+<tr class="even">
+<td><code>add_item</code>, <code>consume</code>,
+<code>low_stock</code></td>
+<td><code>inspect.getmembers</code></td>
+<td>✅ Бодитоор байна</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Дүн:</strong> 6 hallucination (2 ghost метод, 1 ghost функц,
+2 ghost exception, 1 худал side-effect).</p>
+</div></div></main></div></body></html>

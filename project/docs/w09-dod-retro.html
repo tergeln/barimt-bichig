@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>W9 · DoD ба retrospective · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../team/w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../team/w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../../team/w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../index.html"><span class="fold">📂</span>USS үнийн санал</a><a class="t-sub" href="../calculator.html">🧮 Тооцоолуур</a><a class="t-sub" href="w01-persona.html">W1 · Persona ба уншигч</a><a class="t-sub" href="w02-srs-plan.html">W2 · SRS загвар ба traceability</a><a class="t-sub" href="w03-srs.html">W3 · SRS v1.0</a><a class="t-sub" href="w04-architecture.html">W4 · Архитектур</a><a class="t-sub" href="w05-api.html">W5 · API · OpenAPI 3.0</a><a class="t-sub" href="w06-code.html">W6 · Код ба docstring</a><a class="t-sub" href="w07-user-docs.html">W7 · Хэрэглэгчийн баримт</a><a class="t-sub on" href="w09-dod-retro.html">W9 · DoD ба retrospective</a><a class="t-sub" href="w10-diagrams.html">W10 · Диаграмууд</a><a class="t-sub" href="w11-verify.html">W11 · Загварын шалгалт</a><a class="t-sub" href="w12-pipeline.html">W12 · Docs-as-code pipeline</a><a class="t-sub" href="../sources/index.html">📚 Эх сурвалж</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="../index.html">Миний төсөл</a> / <b>W9 · DoD ба retrospective</b></div><div class="phead"><span class="tag proj">Төсөл</span> <b>USS үнийн санал</b> <span class="muted">· Rule-Based Price Quote</span></div><h1 class="ptitle"><span class="wk-badge">W9</span>DoD ба retrospective</h1><div class="box"><div class="box-h"><span>📝 <b>docs/w09-dod-retro.md</b></span><span class="acts"><a class="btn" href="../files/uss-price-quote-repo.zip" download>Репо татах</a></span></div><div class="box-b markdown-body">
+<p><strong>Уншигч:</strong> төслийн оролцогчид.
+<strong>Зорилго:</strong> баримт хэзээ «дууссан»-ыг тодорхойлох.</p>
+<h2 id="definition-of-done-баримтжуулалт">Definition of Done
+(баримтжуулалт)</h2>
+<p>Төслийн баримт зөвхөн дараах бүх нөхцөл биелсэн үед
+<strong>дууссан</strong>:</p>
+<ol type="1">
+<li><strong>Уншигч ба зорилго:</strong> эхний мөрөнд уншигч, зорилгоо
+нэрлэсэн.</li>
+<li><strong>Шалгагдсан:</strong> бүх тоо кодоор эсвэл эх сурвалжаар
+шалгагдсан. Кодын жишээ ажилладаг.</li>
+<li><strong>Шаардлагатай холбоотой:</strong> холбогдох FR / NFR ID-г
+дурдсан.</li>
+<li><strong>Pipeline ногоон:</strong> <code>mkdocs build --strict</code>
+ба тестүүд алдаагүй.</li>
+</ol>
+<h2 id="баримт-бүрийн-dod-шалгалт">Баримт бүрийн DoD шалгалт</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Баримт</th>
+<th>1 Уншигч</th>
+<th>2 Шалгагдсан</th>
+<th>3 Холбоос</th>
+<th>4 Pipeline</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>W1 Persona</td>
+<td>✅</td>
+<td>⚠️ ишлэл зохиомол</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>W2 Traceability</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>W3 SRS</td>
+<td>✅</td>
+<td>✅ тестээр</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>W4 Архитектур</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>W5 API</td>
+<td>✅</td>
+<td>✅ validator</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>W6 Код</td>
+<td>✅</td>
+<td>✅ 12 тест</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>W7 Хэрэглэгч</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>W10 Диаграм</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>W11 Шалгалт</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h2 id="retrospective">Retrospective</h2>
+<ol type="1">
+<li><strong>Юу сайн болсон бэ?</strong> Загварыг код болгохоос өмнө
+гараар шалгаснаар 3 алдааг эрт олсон. Тест бичихэд SRS-ийн шалгах журам
+шууд ашиглагдсан.</li>
+<li><strong>Юу муу болсон бэ?</strong> Коэффициентын бодит утга байхгүй
+тул таамаг утга ашигласан. Persona-ийн ишлэл бодит ярилцлагаас
+аваагүй.</li>
+<li><strong>Юуг өөрчлөх вэ?</strong> USS-ийн сүүлийн захиалгын датаг
+эхлээд авч, дараа нь коэффициент тогтооно.</li>
+</ol>
+<h2 id="дараагийн-нэг-тодорхой-үйлдэл">Дараагийн нэг тодорхой
+үйлдэл</h2>
+<p><strong>USS-ээс сүүлийн 50 захиалгын (м², цаг, ажилтны тоо, үнэ)
+датаг авч production rate ба коэффициентыг шалгах.</strong> Хариуцагч:
+Тэргэл. Хугацаа: 2026-12-15. Шалгуур: 15-ны дотор датагүй бол
+коэффициент таамаг хэвээр гэж SRS-д тэмдэглэнэ.</p>
+<h2 id="юуг-орхиж-болох-байсан-бэ">Юуг орхиж болох байсан бэ?</h2>
+<p>ISSA 540-ийн шал угаах, хог цэвэрлэх зэрэг оффисын ажлын бүх хурдыг
+баримтад оруулаагүй. Гэрийн цэвэрлэгээний үнэд зөвхөн 7 үйлчилгээний
+хурд хэрэгтэй; бусад нь USS-ийн хэрэглэгч, хөгжүүлэгчид шийдвэр гаргахад
+нөлөөлөхгүй («Just Enough», Rüping).</p>
+</div></div><nav class="pnav"><a class="pn prev" href="w07-user-docs.html"><small>← Өмнөх</small>W7 · Хэрэглэгчийн баримт</a><a class="pn next" href="w10-diagrams.html"><small>Дараах →</small>W10 · Диаграмууд</a></nav></main></div></body></html>

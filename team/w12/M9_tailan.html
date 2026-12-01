@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M9_tailan.docx · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item on" href="index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="work.html">Week 12 · M9 Docs-as-Code</a> / <b>M9_tailan.docx</b></div><div class="box"><div class="box-h"><span>📄 <b>M9_tailan.docx</b></span><span class="acts"><a class="btn" href="files/M9_tailan.docx" download>Татах</a></span></div><div class="box-b markdown-body"><p>12-р долоо хоногийн лаб · Kitchen төсөл
+(gitlab.com/tergeln/kitchen)</p>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 71%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Баг</strong></td>
+<td>Тэргэл, Намуундарь, Энхмэнд</td>
+</tr>
+<tr class="even">
+<td><strong>Генератор</strong></td>
+<td>MkDocs 1.6.1 + Material theme (Python)</td>
+</tr>
+<tr class="odd">
+<td><strong>Шалгалт</strong></td>
+<td>Vale 3.9.1, lychee 0.18.1, mkdocs --strict</td>
+</tr>
+<tr class="even">
+<td><strong>Нийтлэл</strong></td>
+<td>GitLab Pages: kitchen-fd6fdb.gitlab.io</td>
+</tr>
+</tbody>
+</table>
+<h1 id="task-1-markdown-репозитори">Task 1: Markdown репозитори</h1>
+<p>Бүх баримт бичгийг docs/ доор нэгтгэв. Репод тархсан хуучин хуудсууд
+(README, reflection, technical_debt, Bhatti аудит) бүгд .md болж
+шилжив.</p>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 73%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Хавтас</strong></th>
+<th><strong>Файл</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>requirements/</td>
+<td>index.md (кодоос баталгаажуулсан FR-01…08), technical-debt.md</td>
+</tr>
+<tr class="even">
+<td>architecture/</td>
+<td>overview.md, docs-pipeline.md + Mermaid эх: class-diagram.mmd,
+docs-pipeline.mmd</td>
+</tr>
+<tr class="odd">
+<td>api/</td>
+<td>inventory.md</td>
+</tr>
+<tr class="even">
+<td>user-guide/</td>
+<td>getting-started.md, contributing.md</td>
+</tr>
+<tr class="odd">
+<td>project/</td>
+<td>ai-log.md, bhatti-audit.md, reflection.md, changelog.md</td>
+</tr>
+</tbody>
+</table>
+<p>README нь хавтасны бүтэц, хувь нэмэр оруулах дараалал, гадаад
+холбоосын шийдвэрийг тайлбарлана.</p>
+<h1 id="task-2-генератор-ба-gitlab-cicd">Task 2: Генератор ба GitLab
+CI/CD</h1>
+<ul>
+<li><p><strong>Тохиргоо:</strong> mkdocs.yml: навигаци нь хавтастай
+ижил, хайлт, Mermaid идэвхтэй. Sphinx лавлах site/reference/ дэд хавтаст
+орно (MkDocs-ийг дарж бичихгүй).</p></li>
+<li><p><strong>Pipeline:</strong> test → lint → build → check → deploy.
+MR дээр зөвхөн шалгалт ба build, main дээр нэмж deploy (pages: true, mv
+site public). Tag дээр docs-snapshot.</p></li>
+<li><p><strong>Хувилбар:</strong> Хувилбарын tag: v1.0.0-docs.</p></li>
+</ul>
+<h1 id="task-3-vale-ба-холбоос-шалгалт">Task 3: Vale ба холбоос
+шалгалт</h1>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 35%" />
+<col style="width: 35%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Шалгалт</strong></th>
+<th><strong>Санаатай алдаа</strong></th>
+<th><strong>Үр дүн</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vale: хориотой үг</td>
+<td>«мэдээж» гэж нэмэв</td>
+<td>Kitchen.Forbidden error, exit 1 → засахад exit 0</td>
+</tr>
+<tr class="even">
+<td>Vale: нэр томьёо</td>
+<td>«ингредиент» гэж нэмэв</td>
+<td>Kitchen.Glossary: «түүхий эд» гэж бичнэ, exit 1</td>
+</tr>
+<tr class="odd">
+<td>Дотоод холбоос</td>
+<td>requirements/index.md → missing.md</td>
+<td>mkdocs --strict: Aborted; lychee: Cannot find file, exit 2 →
+сэргээхэд exit 0</td>
+</tr>
+<tr class="even">
+<td>Гадаад холбоос</td>
+<td>—</td>
+<td>Шийдвэр: анхааруулга (allow_failure: true)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Олдсон бодит алдаа:</strong> Vale анх ажиллахад
+contributing.md-д дүрмийг тайлбарласан «ингредиент» гэсэн үгийг барьсан.
+Үгийг код хэлбэрт оруулж засав.</p>
+<h1 id="task-4-ai-draft-pipeline">Task 4: AI draft pipeline</h1>
+<ul>
+<li><p><strong>01 Код diff:</strong> scripts/ai_doc_draft.py нь MR-ийн
+kitchen/*.py diff-ээс prompt бэлтгэнэ (prompt library: «бүү зохио»,
+[ШАЛГАХ]).</p></li>
+<li><p><strong>02 Ноорог:</strong> ANTHROPIC_API_KEY байвал Markdown
+ноорог авна, ноорог docs/-оос гадна ai-drafts/ хавтаст
+хадгалагдана.</p></li>
+<li><p><strong>03 Draft MR:</strong> «Draft:» MR нээж, reviewer оноож,
+AI логт «ХҮЛЭЭГДЭЖ БАЙНА» бичлэг нэмнэ. Автоматаар merge
+хийхгүй.</p></li>
+<li><p><strong>Review дүрэм:</strong> ai-review-guard job нь Verify
+багана бөглөгдөх хүртэл MR-ийн pipeline-ийг унагаана.</p></li>
+</ul>
+<p>Локал туршилт: кодонд өөрчлөлт хийхэд 11 мөр diff-тэй prompt үүссэн;
+хүлээгдэж буй бичлэгтэй үед guard exit 1, бөглөсний дараа exit 0.</p>
+<h1 id="ai-лог">AI лог</h1>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 18%" />
+<col style="width: 14%" />
+<col style="width: 28%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>ID</strong></th>
+<th><strong>Хэрэгсэл</strong></th>
+<th><strong>Огноо</strong></th>
+<th><strong>Verify</strong></th>
+<th><strong>Cite</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI-01</td>
+<td>Claude</td>
+<td>2026-10-12</td>
+<td>6 hallucination, тестээр</td>
+<td>bhatti-audit.md</td>
+</tr>
+<tr class="even">
+<td>AI-02</td>
+<td>Claude Opus 5.5</td>
+<td>2026-11-23</td>
+<td>5 мэдэгдэл, 1 засвар</td>
+<td>api/inventory.md, MR !1</td>
+</tr>
+<tr class="odd">
+<td>AI-03</td>
+<td>Claude Opus 5.5</td>
+<td>2026-11-30</td>
+<td>build, Vale, lychee; кодын мэдэгдлийг Python-оор ажиллуулсан</td>
+<td>docs/, mkdocs.yml, .gitlab-ci.yml, scripts/</td>
+</tr>
+</tbody>
+</table>
+<h1 id="m9-шалгах-хуудас">M9 шалгах хуудас</h1>
+<table>
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 44%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Шаардлага</strong></th>
+<th><strong>Төлөв</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Markdown баримт бичиг + README</td>
+<td>Бэлэн</td>
+</tr>
+<tr class="even">
+<td>Генераторын тохиргоо + GitLab Pages сайт</td>
+<td>Тохиргоо бэлэн; MR merge хийсний дараа сайт шинэчлэгдэнэ</td>
+</tr>
+<tr class="odd">
+<td>Pipeline: lint, build, link check, deploy</td>
+<td>Бэлэн, локалаар туршсан</td>
+</tr>
+<tr class="even">
+<td>AI draft job + review дүрэм + лог</td>
+<td>Бэлэн</td>
+</tr>
+<tr class="odd">
+<td>Git tag</td>
+<td>Merge хийсний дараа v1.0.0-docs үүсгэнэ</td>
+</tr>
+</tbody>
+</table>
+</div></div></main></div></body></html>

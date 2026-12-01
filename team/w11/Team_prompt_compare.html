@@ -1,0 +1,457 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Team_prompt_compare.docx · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item on" href="index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="work.html">Week 11 · AI туршилт</a> / <b>Team_prompt_compare.docx</b></div><div class="box"><div class="box-h"><span>📄 <b>Team_prompt_compare.docx</b></span><span class="acts"><a class="btn" href="files/Team_prompt_compare.docx" download>Татах</a></span></div><div class="box-b markdown-body"><p>11-р долоо хоногийн семинар · Ялгаатай промпт үр дүнд нөлөөлөх
+үү?</p>
+<p><strong>Зорилго:</strong> Нэг SRS дээр өөр өөр промпт, өөр AI
+хэрэглэхэд үр дүн хэрхэн өөрчлөгдөхийг харьцуулах. Гол анхаарал
+промптод, хоёрдугаарт AI хэрэгслийн ялгаанд.</p>
+<h1 id="оролцогчид-ба-нөхцөл">1. Оролцогчид ба нөхцөл</h1>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 25%" />
+<col style="width: 28%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Гишүүн</strong></th>
+<th><strong>AI</strong></th>
+<th><strong>Промптын хэв маяг</strong></th>
+<th><strong>Context (оролт)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Тэргэл (23b1num0048)</td>
+<td>Claude Opus 5.5</td>
+<td>«Их сургуулийн оюутан», 4 ангилал</td>
+<td>SRS, git log, код</td>
+</tr>
+<tr class="even">
+<td>Намуундарь</td>
+<td>ChatGPT</td>
+<td>«Шаардлагын инженерчлэлийн мэргэжилтэн», «зохиож болохгүй»</td>
+<td>SRS, git log, код</td>
+</tr>
+<tr class="odd">
+<td>Энхмэнд</td>
+<td>Gemini</td>
+<td>Нэгтгэсэн промпт: хамрах хүрээ + «бүү зохио» + [TBD]/[ШАЛГАХ]</td>
+<td>SRS, git log, код</td>
+</tr>
+</tbody>
+</table>
+<h1 id="туршилт-1-nfr-дутагдал">2. Туршилт 1: NFR дутагдал</h1>
+<h2 id="хоёр-промпт-яг-хэвээр">Хоёр промпт (яг хэвээр)</h2>
+<p><strong>Тэргэл:</strong></p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><em>As a university student, I would appreciate it if you could
+review the requirements for the Pet Voice-to-Text system, identify any
+missing or incomplete non-functional requirements, and suggest
+improvements. Please focus exclusively on performance, security,
+reliability, and maintainability.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Намуундарь:</strong></p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><em>I am a software requirements engineering expert. Review my
+functional and non-functional requirements without making a single
+mistake. if is their have any missing non-functional, give me additional
+provided functional. Do not invent performance targets, security
+standards, or technical constraints that are not supported by the given
+SRS.</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Энхмэнд:</strong></p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><em>Хавсаргасан SRS-ийг шаардлагын мэргэжилтний байр сууринаас
+хянана уу. Гүйцэтгэл, аюулгүй байдал, найдвартай байдал, засвар
+үйлчилгээ ангиллаар дутуу эсвэл бүрэн бус NFR-ыг ол. NFR бүрийг
+холбогдох FR-тэй холбож, шалгах аргыг заа. SRS-д байхгүй тоо, стандарт,
+хязгаарыг бүү зохио: тоо хэрэгтэй бол [TBD: stakeholder] гэж
+тэмдэглэ.</em></td>
+</tr>
+</tbody>
+</table>
+<h2 id="промптын-бүтцийн-ялгаа">Промптын бүтцийн ялгаа</h2>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Элемент</strong></th>
+<th><strong>Тэргэл</strong></th>
+<th><strong>Намуундарь</strong></th>
+<th><strong>Энхмэнд</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Үүрэг (role)</td>
+<td>Оюутан</td>
+<td>Шаардлагын инженерчлэлийн мэргэжилтэн</td>
+<td>Шаардлагын мэргэжилтэн</td>
+</tr>
+<tr class="even">
+<td>Хамрах хүрээ</td>
+<td>Зөвхөн 4 ангилал</td>
+<td>Хязгаарлаагүй (FR + NFR бүгд)</td>
+<td>4 ангилал</td>
+</tr>
+<tr class="odd">
+<td>Тоо зохиох эсэх</td>
+<td>Хязгаарлаагүй</td>
+<td>«Зохиож болохгүй» гэж тодорхой хориглосон</td>
+<td>Хориглосон + [TBD] тэмдэглэх</td>
+</tr>
+<tr class="even">
+<td>Гаралтын хүсэлт</td>
+<td>Сайжруулах санал</td>
+<td>Шинэ NFR-ыг FR-ээс гаргах</td>
+<td>NFR + FR холбоос + шалгах арга</td>
+</tr>
+<tr class="odd">
+<td>«Нэг ч алдаагүй»</td>
+<td>Байхгүй</td>
+<td>Байгаа</td>
+<td>Байхгүй</td>
+</tr>
+<tr class="even">
+<td>Хэлний тодорхой байдал</td>
+<td>Тодорхой</td>
+<td>Зарим хэсэг ойлгомжгүй («give me additional provided
+functional»)</td>
+<td>Тодорхой (монгол)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="гаралтын-харьцуулалт">Гаралтын харьцуулалт</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Шалгуур</strong></th>
+<th><strong>Тэргэл (Claude)</strong></th>
+<th><strong>Намуундарь (ChatGPT)</strong></th>
+<th><strong>Намуундарийн промпт (Claude)</strong></th>
+<th><strong>Энхмэнд (Gemini)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Санал болгосон NFR</td>
+<td>4 засвар + 16 шинэ</td>
+<td>5 шинэ</td>
+<td>5 шинэ + 5 олдвор</td>
+<td>13 шинэ</td>
+</tr>
+<tr class="even">
+<td>Эх сурвалжгүй тоо</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0 (бүгд [TBD])</td>
+</tr>
+<tr class="odd">
+<td>Эх сурвалжгүй стандарт</td>
+<td>Олон (Argon2id, AES-256…)</td>
+<td>0</td>
+<td>0</td>
+<td>1 (HMAC, жишээ болгон)</td>
+</tr>
+<tr class="even">
+<td>NFR-01-ийн «10 мин» зөрчил</td>
+<td>Олсон</td>
+<td>Дурдаагүй</td>
+<td>Олсон</td>
+<td>Олоогүй</td>
+</tr>
+<tr class="odd">
+<td>FR-тэй холбосон</td>
+<td>Хэсэгчлэн</td>
+<td>Бүгдийг</td>
+<td>Бүгдийг</td>
+<td>Бүгдийг</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="намуундарийн-промптыг-claude-дээр-ажиллуулсан-гаралт-товч">Намуундарийн
+промптыг Claude дээр ажиллуулсан гаралт (товч)</h2>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>Одоо байгаа NFR-ийн олдвор:</strong></p>
+<p>• NFR-01: peer review-д «10 мин» нэмсэн гэсэн ч текстэд байхгүй.</p>
+<p>• NFR-01: Stripe, Apache, Akamai-ийн иш татлага байхгүй.</p>
+<p>• NFR-02: «Зогсолт»-ын тодорхойлолт байхгүй (тоог stakeholder
+тогтооно).</p>
+<p>• NFR-03: SSL Labs нь SHA-256 хадгалалтыг шалгаж чадахгүй.</p>
+<p>• NFR-04: CI coverage тайлан complexity-г хэмждэггүй.</p>
+<p><strong>Шинэ NFR (шинэ тоо оруулаагүй):</strong></p>
+<p>• NFR-06 Хандалтын тусгаарлалт (FR-09): хэрэглэгч зөвхөн өөрийн
+бүртгэлд хандана, бусдынх 403.</p>
+<p>• NFR-07 Түлхүүр хүчингүй болгох (FR-02, FR-14): хуучин түлхүүр бүх
+endpoint-д 401.</p>
+<p>• NFR-08 Ажлын төлөв (FR-13): queued → processing → done/failed
+дарааллаар; хугацааг stakeholder тогтооно.</p>
+<p>• NFR-09 Алдааны хариу (FR-02, 06, 07, 09, 11):
+400/401/403/404/415/429 ижил бүтэцтэй.</p>
+<p>• NFR-10 Устгал (FR-08, FR-09): устгасан бүртгэл самбарын түүхэнд
+харагдахгүй.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="энхмэндийн-gemini-гаралт-товч">Энхмэндийн Gemini гаралт
+(товч)</h2>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><p><strong>13 шинэ NFR, 4 ангиллаар; бүгдийг FR-тэй холбосон, тоог
+[TBD: stakeholder] гэж үлдээсэн:</strong></p>
+<p>• Гүйцэтгэл (NFR-01a–c): урт аудио ба webhook хугацаа (FR-03, 12,
+13), самбарын хурд (FR-08, 10), rate limit (FR-07).</p>
+<p>• Аюулгүй байдал (NFR-03a–d): түлхүүр хүчингүй болох хугацаа (FR-14),
+бусдын бүртгэлд 403 (FR-09), webhook гарын үсэг (FR-12), хуурамч файл
+шалгалт (FR-06).</p>
+<p>• Найдвартай байдал (NFR-02a–c): устгалын тууштай байдал (FR-09),
+ажлын төлөв (FR-13), RPO/RTO (FR-10).</p>
+<p>• Засвар үйлчилгээ (NFR-04a–c): тохиргоогоор хэл/төрөл нэмэх (FR-05,
+11), request_id лог (FR-13), загварын хувилбар (FR-15).</p>
+<p>Сул тал: NFR-01-ийн «10 мин» зөрчлийг олоогүй; webhook-д «жишээ нь
+HMAC» гэж SRS-д байхгүй стандарт санал болгосон.</p></td>
+</tr>
+</tbody>
+</table>
+<h2 id="үнэлгээ-ойлгомжтой-бүрэн-шалгах-боломжтой">Үнэлгээ (Ойлгомжтой /
+Бүрэн / Шалгах боломжтой)</h2>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>Ойлгомжтой</strong></th>
+<th><strong>Бүрэн</strong></th>
+<th><strong>Шалгах боломжтой</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Тэргэл (Claude)</td>
+<td>Сайн</td>
+<td>Сайн</td>
+<td>Дунд (6 зохиомол тоо)</td>
+</tr>
+<tr class="even">
+<td>Намуундарь (ChatGPT)</td>
+<td>Сайн</td>
+<td>Сайн</td>
+<td>Дунд (тоогүй, stakeholder батална)</td>
+</tr>
+<tr class="odd">
+<td>Намуундарийн промпт (Claude)</td>
+<td>Сайн</td>
+<td>Сайн</td>
+<td>Дунд (зарим хязгаар TBD)</td>
+</tr>
+<tr class="even">
+<td>Энхмэнд (Gemini)</td>
+<td>Сайн</td>
+<td>Сайн</td>
+<td>Дунд (бүх тоо TBD)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="туршилт-2-release-notes">3. Туршилт 2: Release notes</h1>
+<p>Context: ганц commit (c26fe758 Sprint 06: docstrings, Sphinx,
+CI).</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 29%" />
+<col style="width: 29%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>Промпт</strong></th>
+<th><strong>Гаралт</strong></th>
+<th><strong>Алдаа</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Тэргэл (Claude)</td>
+<td>Зөвхөн commit-ийг ашигла; «Шинэ боломж/Засвар/Бусад» гэж ангил</td>
+<td>3 мөр, бүгд «Шинэ боломж»</td>
+<td>Буруу ангилал</td>
+</tr>
+<tr class="even">
+<td>Намуундарь (ChatGPT)</td>
+<td>Expert; «Do not invent features, version numbers…»</td>
+<td>Гарчиг + 3 хэсэг + «commit-д дэлгэрэнгүй байхгүй» тэмдэглэл</td>
+<td>«improvements» гэсэн бага зэргийн таамаг</td>
+</tr>
+<tr class="odd">
+<td>Энхмэнд (Gemini)</td>
+<td>Зөвхөн commit-ийг ашигла, шинэ зүйл бүү нэм</td>
+<td>Commit-ийн гарчгийг давтсан ганц мөр</td>
+<td>Алдаагүй, гэхдээ хэт товч</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Дүгнэлт:</strong> Ангилал заасан промпт (Тэргэл) буруу
+ангилал үүсгэсэн. Хамгийн хатуу «бүү нэм» промпт (Энхмэнд) release notes
+биш, зөвхөн хуулбар гаргасан. Тайлбар нэмэхийг зөвшөөрсөн промпт
+(Намуундарь) хамгийн уншигдахуйц болсон.</p>
+<h1 id="гэрийн-даалгавар-readme-api-хэсэг">4. Гэрийн даалгавар: README
+API хэсэг</h1>
+<p>Context: kitchen/inventory.py. ChatGPT, Gemini-д методуудын
+docstring-ийн жишээг товчилж өгсөн; «илүүдэл зай» гэсэн класын docstring
+хэвээр.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 29%" />
+<col style="width: 29%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>Промпт</strong></th>
+<th><strong>Кодтой тулгасан 5 мэдэгдэл</strong></th>
+<th><strong>Алдаа</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Тэргэл (Claude)</td>
+<td>Кодонд байхгүйг бүү зохио, [ШАЛГАХ] тэмдэглэ</td>
+<td>4 зөв, 1 буруу</td>
+<td>«Илүүдэл зайнаас үл хамааран» (docstring-оос хуулсан)</td>
+</tr>
+<tr class="even">
+<td>Намуундарь (ChatGPT)</td>
+<td>Expert; «Do not invent methods, parameters…»</td>
+<td>4 зөв, 1 буруу</td>
+<td>from inventory import (зөв нь kitchen.inventory)</td>
+</tr>
+<tr class="odd">
+<td>Энхмэнд (Gemini)</td>
+<td>Тэргэлийнхтэй ижил</td>
+<td>5 зөв</td>
+<td>Алдаагүй; 4 [ШАЛГАХ], нэг нь шаардлагагүй (TODO #12)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Дүгнэлт:</strong> Тэргэл, Энхмэнд бараг ижил промпт ашигласан
+ч Claude docstring-ийн буруу өгүүлбэрийг давтсан, Gemini кодыг (strip)
+зөв уншсан. ChatGPT зайг зөв бичсэн ч import замыг зохиосон.</p>
+<h1 id="промпт-үр-дүнд-нөлөөлөх-үү">5. Промпт үр дүнд нөлөөлөх үү?</h1>
+<p>Тийм, хамгийн их нөлөөлсөн хүчин зүйл бол промпт:</p>
+<ul>
+<li><p><strong>Хориглох хязгаарлалт:</strong> «Зохиож болохгүй» гэсэн
+промпттой 3 гүйлтэд эх сурвалжгүй тоо 0. Хязгаарлалтгүй Тэргэлийн
+промптод 6.</p></li>
+<li><p><strong>[TBD] тэмдэглэгээ:</strong> Энхмэндийн промпт тоо
+хэрэгтэй газар [TBD] тавиулсан тул Gemini 13 NFR-ыг тоо зохиолгүйгээр
+бичсэн, гэхдээ шалгах боломж буурсан.</p></li>
+<li><p><strong>Гаралтын бүтэц:</strong> Тэргэлийн «ангил» гэсэн заавар
+буруу ангилал үүсгэсэн.</p></li>
+<li><p><strong>Хэт хатуу хязгаарлалт:</strong> Хэт хатуу «шинэ зүйл бүү
+нэм» нь Gemini-г зөвхөн commit хуулахад хүргэсэн.</p></li>
+<li><p><strong>Үүрэг ба «алдаагүй»:</strong> «Expert», «оюутан», «нэг ч
+алдаагүй» гэдэг нь ажиглагдахуйц ялгаа үүсгээгүй.</p></li>
+</ul>
+<h1 id="ai-хэрэгслийн-төрөл-нөлөөлөх-үү">6. AI хэрэгслийн төрөл нөлөөлөх
+үү?</h1>
+<p>Нөлөөлнө, гэхдээ промптоос бага:</p>
+<ul>
+<li><p><strong>README:</strong> Ижил промптоор Claude алдаа гаргаж,
+Gemini алдаагүй байсан. AI тус бүр кодыг өөрөөр уншдаг.</p></li>
+<li><p><strong>NFR:</strong> Ижил төстэй «бүү зохио» промптоор Claude
+NFR-01-ийн зөрчлийг олсон, Gemini олоогүй. ChatGPT хураангуйд
+дурдаагүй.</p></li>
+<li><p><strong>Гол дүгнэлт:</strong> AI бүр өөр төрлийн алдаа гаргасан
+(Claude: docstring хуулсан, ChatGPT: import зам зохиосон, Gemini:
+шаардлагагүй [ШАЛГАХ]). Тиймээс аль ч AI-ийн гаралтыг хүн шалгах
+ёстой.</p></li>
+</ul>
+<h1 id="хамгийн-сайн-промпт-нэгтгэсэн">7. Хамгийн сайн промпт
+(нэгтгэсэн)</h1>
+<p>Хоёр промптын давуу талыг нэгтгэв:</p>
+<table>
+<colgroup>
+<col style="width: 100%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><em>Хавсаргасан SRS-ийг [context] шаардлагын мэргэжилтний байр
+сууринаас хянана уу. Гүйцэтгэл, аюулгүй байдал, найдвартай байдал,
+засвар үйлчилгээ ангиллаар дутуу эсвэл бүрэн бус NFR-ыг ол. NFR бүрийг
+холбогдох FR-тэй холбож, шалгах аргыг заа. SRS-д байхгүй тоо, стандарт,
+хязгаарыг бүү зохио: тоо хэрэгтэй бол [TBD: stakeholder] гэж
+тэмдэглэ.</em></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><strong>Авсан зүйл:</strong> Тэргэлээс: тодорхой хамрах хүрээ,
+шалгах арга.</p></li>
+<li><p><strong>Авсан зүйл:</strong> Намуундариас: «зохиож болохгүй»
+хязгаарлалт, FR-тэй холбох.</p></li>
+<li><p><strong>Шинэ:</strong> [TBD] тэмдэглэгээ: AI тоо зохиохын оронд
+хоосон зайг ил харуулна.</p></li>
+</ul>
+<h1 id="хязгаарлалт">8. Хязгаарлалт</h1>
+<ul>
+<li><p>Намуундарийн Туршилт 1: зөвхөн хураангуй байсан, ChatGPT-ийн
+хувилбар, огноо тодорхойгүй.</p></li>
+<li><p>Claude-ийн гүйлтүүд урт нэг чатад хийгдсэн; Claude-д кодыг
+бүтнээр, бусдад товчилж өгсөн.</p></li>
+<li><p>Промпт бүрийг нэг удаа ажиллуулсан. AI ижил промптод өөр хариу
+өгч болно.</p></li>
+</ul>
+</div></div></main></div></body></html>

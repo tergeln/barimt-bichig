@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>README.md · barimt-bichig</title><link rel="stylesheet" href="../../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item on" href="../index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../../project/index.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../../index.html">barimt-bichig</a> / <a href="../work.html">Week 12 · M9 Docs-as-Code</a> / <a href="index.html">M9_docs_as_code</a> / <b>README.md</b></div><div class="box"><div class="box-h"><span>📝 <b>README.md</b></span><span class="acts"><a class="btn" href="../files/_M9_docs_as_code/README.md" download>Татах</a></span></div><div class="box-b markdown-body"><h1 id="kitchen-гал-тогооны-агуулахын-модуль">Kitchen: гал тогооны
+агуулахын модуль</h1>
+<p>Тогооны түүхий эдийн нөөцийг бүртгэх, зарцуулах, дуусч буй түүхий
+эдийг илрүүлэх Python модуль.</p>
+<p>Баримт бичгийн сайт (GitLab Pages): <a
+href="https://kitchen-fd6fdb.gitlab.io">kitchen-fd6fdb.gitlab.io</a></p>
+<h2 id="хавтасны-бүтэц">Хавтасны бүтэц</h2>
+<pre class="text"><code>kitchen/                  Python модуль
+tests/                    pytest тест
+docs/                     Бүх баримт бичиг (Markdown, MkDocs)
+├── requirements/         Шаардлага, техникийн өр
+├── architecture/         Архитектур, Mermaid диаграм (.mmd эх файлтай)
+├── api/                  API лавлах
+├── user-guide/           Хэрэглэгчийн гарын авлага, хувь нэмэр оруулах
+├── project/              AI лог, аудит, ретроспектив, өөрчлөлтийн түүх
+└── source/               Sphinx docstring лавлах (site/reference/ руу build хийгдэнэ)
+styles/Kitchen/           Vale дүрэм: хориотой үг, нэр томьёоны толь
+scripts/ai_doc_draft.py   AI draft pipeline
+mkdocs.yml                Сайтын тохиргоо, навигаци
+.gitlab-ci.yml            test → lint → build → check → deploy</code></pre>
+<h2 id="хувь-нэмэр-оруулах">Хувь нэмэр оруулах</h2>
+<ol type="1">
+<li><p><code>main</code>-ээс салбар үүсгэнэ (<code>main</code>
+хамгаалагдсан, шууд push хийхгүй).</p></li>
+<li><p><code>docs/</code> доторх Markdown-ыг засна, шинэ хуудсыг
+<code>mkdocs.yml</code>-ийн <code>nav</code>-д нэмнэ.</p></li>
+<li><p>Шалгана:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements-docs.txt</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">mkdocs</span> serve          <span class="co"># http://127.0.0.1:8000</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">vale</span> docs/</span></code></pre></div></li>
+<li><p>Merge request нээж, багийн гишүүнийг reviewer болгоно. Pipeline
+ногоон, reviewer зөвшөөрсний дараа merge.</p></li>
+</ol>
+<p>Дэлгэрэнгүй: docs/user-guide/contributing.md</p>
+<h2 id="pipeline">Pipeline</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Үе шат</th>
+<th>Job</th>
+<th>MR</th>
+<th><code>main</code></th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>test</td>
+<td><code>docstring-tests</code></td>
+<td>✓</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>lint</td>
+<td><code>vale-lint</code></td>
+<td>✓</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>build</td>
+<td><code>docs-build</code> (MkDocs + Sphinx)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr class="even">
+<td>check</td>
+<td><code>link-check-internal</code>, <code>link-check-external</code>,
+<code>ai-review-guard</code></td>
+<td>✓</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>deploy</td>
+<td><code>pages</code></td>
+<td></td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>deploy</td>
+<td><code>docs-snapshot</code></td>
+<td></td>
+<td></td>
+<td>✓</td>
+</tr>
+<tr class="odd">
+<td>ai</td>
+<td><code>ai-doc-draft</code> (гараар)</td>
+<td>✓</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="гадаад-холбоосын-шийдвэр">Гадаад холбоосын шийдвэр</h3>
+<ul>
+<li><strong>Дотоод холбоос</strong> эвдэрвэл pipeline
+<strong>унана</strong> (<code>link-check-internal</code>).</li>
+<li><strong>Гадаад холбоос</strong> эвдэрвэл зөвхөн
+<strong>анхааруулна</strong> (<code>link-check-external</code>,
+<code>allow_failure: true</code>). Шалтгаан: гадаад сайт түр унтарснаас
+болж баримт бичгийн merge хаагдах ёсгүй. Анхааруулгыг долоо хоног бүр
+шалгана.</li>
+</ul>
+<h3 id="ai-draft-pipeline">AI draft pipeline</h3>
+<p><code>ai-doc-draft</code> job нь MR-ийн кодын diff-ээс prompt
+бэлтгэж, ноорог бичүүлээд <strong>Draft</strong> MR нээнэ. Автоматаар
+merge хийхгүй. AI логийн Verify багана бөглөгдөх хүртэл
+<code>ai-review-guard</code> pipeline-ийг унагаана. Тохиргоо:
+<code>scripts/ai_doc_draft.py</code>-ийн эхний тайлбар.</p>
+<h2 id="хувилбар">Хувилбар</h2>
+<p>Баримт бичгийн хувилбарыг tag-аар тэмдэглэнэ:
+<code>v1.0.0-docs</code>. Tag бүрд <code>docs-snapshot</code> job
+хөлдөөсөн хуулбарыг хадгална. Түүх: docs/project/changelog.md</p>
+<h2 id="тест">Тест</h2>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install pytest</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> doctest kitchen/inventory.py</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest tests <span class="at">-v</span></span></code></pre></div>
+<hr />
+<p><em>AI ашигласан тухай: API хэсгийг Claude Opus 5.5 (2026-11-23),
+pipeline-ийн тохиргоог Claude Opus 5.5 (2026-11-30) ноороглосон. Бичлэг:
+docs/project/ai-log.md (AI-02,
+AI-03).</em></p>
+</div></div></main></div></body></html>

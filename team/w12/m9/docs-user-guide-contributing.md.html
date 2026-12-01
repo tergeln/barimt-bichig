@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>docs/user-guide/contributing.md · barimt-bichig</title><link rel="stylesheet" href="../../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item on" href="../index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../../project/index.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../../index.html">barimt-bichig</a> / <a href="../work.html">Week 12 · M9 Docs-as-Code</a> / <a href="index.html">M9_docs_as_code</a> / <b>docs/user-guide/contributing.md</b></div><div class="box"><div class="box-h"><span>📝 <b>docs/user-guide/contributing.md</b></span><span class="acts"><a class="btn" href="../files/_M9_docs_as_code/docs/user-guide/contributing.md" download>Татах</a></span></div><div class="box-b markdown-body"><h1 id="баримт-бичигт-хувь-нэмэр-оруулах">Баримт бичигт хувь нэмэр
+оруулах</h1>
+<h2 id="ажлын-урсгал">Ажлын урсгал</h2>
+<ol type="1">
+<li><code>main</code>-ээс шинэ салбар үүсгэнэ:
+<code>git switch -c docs/&lt;сэдэв&gt;</code>.</li>
+<li><code>docs/</code> доторх Markdown файлыг засна. Шинэ хуудас нэмбэл
+<code>mkdocs.yml</code>-ийн <code>nav</code>-д нэмнэ.</li>
+<li>Өөрийн компьютер дээр шалгана (доорх командууд).</li>
+<li>Ойлгомжтой commit мессеж бичнэ:
+<code>docs(api): consume-ийн алдааг тайлбарлав</code>.</li>
+<li>Merge request нээж, багийн гишүүнийг reviewer болгоно. Pipeline
+ногоон, reviewer зөвшөөрсний дараа merge хийнэ.</li>
+</ol>
+<p><code>main</code> руу шууд push хийхгүй.</p>
+<h2 id="өөрийн-компьютер-дээр-шалгах">Өөрийн компьютер дээр шалгах</h2>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements-docs.txt</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">mkdocs</span> serve                        <span class="co"># http://127.0.0.1:8000</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">vale</span> docs/                          <span class="co"># хэв маягийн шалгалт</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">mkdocs</span> build <span class="at">--strict</span> <span class="at">-d</span> public     <span class="co"># build</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">lychee</span> <span class="at">--offline</span> public/            <span class="co"># дотоод холбоос</span></span></code></pre></div>
+<h2 id="бичих-дүрэм">Бичих дүрэм</h2>
+<ul>
+<li>Нэр томьёо: «түүхий эд» гэж бичнэ (<code>ингредиент</code> биш). Бүх
+дүрэм <code>styles/Kitchen/</code> хавтаст.</li>
+<li>Диаграмын эх файлыг (<code>.mmd</code>) текстийн хажууд
+хадгална.</li>
+<li>AI-аар бичсэн текст бүрт AI лог-д
+бичлэг нэмж, хуудсанд иш татна.</li>
+</ul>
+</div></div></main></div></body></html>

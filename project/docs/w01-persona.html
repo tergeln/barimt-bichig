@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>W1 · Persona ба уншигч · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../team/w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../team/w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../../team/w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../index.html"><span class="fold">📂</span>USS үнийн санал</a><a class="t-sub" href="../calculator.html">🧮 Тооцоолуур</a><a class="t-sub on" href="w01-persona.html">W1 · Persona ба уншигч</a><a class="t-sub" href="w02-srs-plan.html">W2 · SRS загвар ба traceability</a><a class="t-sub" href="w03-srs.html">W3 · SRS v1.0</a><a class="t-sub" href="w04-architecture.html">W4 · Архитектур</a><a class="t-sub" href="w05-api.html">W5 · API · OpenAPI 3.0</a><a class="t-sub" href="w06-code.html">W6 · Код ба docstring</a><a class="t-sub" href="w07-user-docs.html">W7 · Хэрэглэгчийн баримт</a><a class="t-sub" href="w09-dod-retro.html">W9 · DoD ба retrospective</a><a class="t-sub" href="w10-diagrams.html">W10 · Диаграмууд</a><a class="t-sub" href="w11-verify.html">W11 · Загварын шалгалт</a><a class="t-sub" href="w12-pipeline.html">W12 · Docs-as-code pipeline</a><a class="t-sub" href="../sources/index.html">📚 Эх сурвалж</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="../index.html">Миний төсөл</a> / <b>W1 · Persona ба уншигч</b></div><div class="phead"><span class="tag proj">Төсөл</span> <b>USS үнийн санал</b> <span class="muted">· Rule-Based Price Quote</span></div><h1 class="ptitle"><span class="wk-badge">W1</span>Persona ба уншигч</h1><div class="box"><div class="box-h"><span>📝 <b>docs/w01-persona.md</b></span><span class="acts"><a class="btn" href="../files/uss-price-quote-repo.zip" download>Репо татах</a></span></div><div class="box-b markdown-body">
+<p><strong>Уншигч:</strong> баг ба USS. <strong>Зорилго:</strong> хэний
+төлөө бичиж байгаагаа тодорхой болгох.</p>
+<blockquote>
+<p>Persona-ууд нь USS-ийн тайлбар ба 8 аппын судалгаан дээр үндэслэсэн
+<strong>зохиомол</strong> дүр. Ишлэлүүд ярилцлагаас аваагүй, бүтээсэн
+жишээ.</p>
+</blockquote>
+<h2 id="persona-1--сараа-хэрэглэгч">Persona 1 · Сараа (хэрэглэгч)</h2>
+<table>
+<tbody>
+<tr class="odd">
+<td><strong>Нас, ажил</strong></td>
+<td>34, банкны ажилтан, 2 хүүхэдтэй</td>
+</tr>
+<tr class="even">
+<td><strong>Гэр</strong></td>
+<td>80 м² байр, 2 унтлагын, 2 угаалгын өрөө, 1 муур</td>
+</tr>
+<tr class="odd">
+<td><strong>Хэрэгсэл</strong></td>
+<td>Утас, QPay, Facebook Messenger</td>
+</tr>
+<tr class="even">
+<td><strong>Бэрхшээл</strong></td>
+<td>1. Үнэ мэдэхийн тулд утсаар залгаж хүлээдэг. 2. Ирж үнэлсний дараа
+үнэ өөрчлөгддөг. 3. Үнэ юунаас бүрдсэнийг ойлгодоггүй.</td>
+</tr>
+<tr class="odd">
+<td><strong>Ишлэл</strong></td>
+<td>«Би зүгээр л хэд болохыг нь мэдмээр байна. Хүн ирж харахыг 2 өдөр
+хүлээх цаг надад алга.»</td>
+</tr>
+</tbody>
+</table>
+<h2 id="persona-2--ганаа-uss-менежер">Persona 2 · Ганаа (USS
+менежер)</h2>
+<table>
+<tbody>
+<tr class="odd">
+<td><strong>Үүрэг</strong></td>
+<td>Захиалга авах, үнэ тогтоох, цэвэрлэгч хуваарилах</td>
+</tr>
+<tr class="even">
+<td><strong>Хэрэгсэл</strong></td>
+<td>Excel, утас, Google Maps</td>
+</tr>
+<tr class="odd">
+<td><strong>Бэрхшээл</strong></td>
+<td>1. Ажилтан бүр өөр үнэ хэлдэг. 2. Зарим захиалга алдагдалтай гардаг.
+3. Тарифаа өөрчлөхөд бүх хүнд дахин заах хэрэгтэй.</td>
+</tr>
+<tr class="even">
+<td><strong>Ишлэл</strong></td>
+<td>«Нэг ижил байрыг хоёр ажилтан 80 мянга, 120 мянга гэж үнэлсэн.»</td>
+</tr>
+</tbody>
+</table>
+<h2 id="persona-3--туяа-цэвэрлэгч">Persona 3 · Туяа (цэвэрлэгч)</h2>
+<table>
+<tbody>
+<tr class="odd">
+<td><strong>Үүрэг</strong></td>
+<td>Захиалгын дагуу гэр цэвэрлэх</td>
+</tr>
+<tr class="even">
+<td><strong>Бэрхшээл</strong></td>
+<td>1. Ажил үнэлснээс урт үргэлжилдэг. 2. Нэмэлт ажлыг (хөргөгч, цонх)
+газар дээр нь нэмүүлдэг. 3. Хэдэн цагт дуусахаа мэддэггүй.</td>
+</tr>
+<tr class="odd">
+<td><strong>Ишлэл</strong></td>
+<td>«3 цаг гэсэн ажил 5 цаг болоход дараагийн захиалга хоцордог.»</td>
+</tr>
+</tbody>
+</table>
+<h2 id="баримтын-4-төрөл-chinchilla-ch-2">Баримтын 4 төрөл (Chinchilla
+Ch. 2)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Төрөл</th>
+<th>Энэ төсөлд</th>
+<th>Уншигч</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Getting Started</td>
+<td><a href="w07-user-docs.html">Анхны үнээ авах заавар</a></td>
+<td>Сараа</td>
+</tr>
+<tr class="even">
+<td>Tutorial / How-to</td>
+<td><a href="w07-user-docs.html">3 «хэрхэн хийх»</a></td>
+<td>Сараа, Ганаа</td>
+</tr>
+<tr class="odd">
+<td>Reference</td>
+<td><a href="w07-user-docs.html">Тохиргоо, коэффициентын лавлах</a></td>
+<td>Ганаа</td>
+</tr>
+<tr class="even">
+<td>API</td>
+<td><a href="w05-api.html">OpenAPI 3.0</a></td>
+<td>Хөгжүүлэгч</td>
+</tr>
+</tbody>
+</table>
+<h2 id="curse-of-knowledge-аудит">«Curse of Knowledge» аудит</h2>
+<p>Эх загварын баримт USS-ийн дотоод хүнд зориулагдсан тул хэрэглэгчид
+ойлгомжгүй 3 өгүүлбэр байна.</p>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Эх (хэт мэргэжлийн)</th>
+<th>Хэрэглэгчид зориулж засварласан</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>«Cleaning Time = Workload ÷ Production Rate»</td>
+<td>«Танай гэрийн талбайгаас хэдэн цаг ажиллахыг тооцно. Жишээ нь 80 м²
+гэр ердийн цэвэрлэгээнд 2 цаг 20 минут орчим.»</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>«Multiplier-г тооцоолох боломжтой»</td>
+<td>«Их бохирдсон эсвэл тэжээвэр амьтантай бол ажил удна, тиймээс үнэ
+15–50% нэмэгдэж болно.»</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>«Burdened labor — tax, НДШ-тэй»</td>
+<td>«Цагийн 25,000₮-ийн хагасаас илүү нь цэвэрлэгчийн цалин, татвар,
+даатгал.»</td>
+</tr>
+</tbody>
+</table>
+<p>Дүрэм: <strong>хамгийн чухлыг эхэнд</strong> (Bhatti х. 58). Засвар
+бүр томьёоноос биш, хэрэглэгчид юу болохоос эхэлсэн.</p>
+</div></div><nav class="pnav"><a class="pn prev" href="../calculator.html"><small>← Өмнөх</small>🧮 Тооцоолуур</a><a class="pn next" href="w02-srs-plan.html"><small>Дараах →</small>W2 · SRS загвар ба traceability</a></nav></main></div></body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>docs/project/ai-log.md · barimt-bichig</title><link rel="stylesheet" href="../../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item on" href="../index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../../project/index.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../../index.html">barimt-bichig</a> / <a href="../work.html">Week 12 · M9 Docs-as-Code</a> / <a href="index.html">M9_docs_as_code</a> / <b>docs/project/ai-log.md</b></div><div class="box"><div class="box-h"><span>📝 <b>docs/project/ai-log.md</b></span><span class="acts"><a class="btn" href="../files/_M9_docs_as_code/docs/project/ai-log.md" download>Татах</a></span></div><div class="box-b markdown-body"><h1 id="ai-лог-use--verify--cite">AI лог (Use → Verify → Cite)</h1>
+<p>AI-аар бичсэн текст бүрт нэг бичлэг. Иш татаагүй AI текст хичээлийн
+бодлогыг зөрчинө.</p>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Хэрэгсэл</th>
+<th>Огноо</th>
+<th>Промпт</th>
+<th>Verify (юуг шалгасан)</th>
+<th>Cite (хаана ашигласан)</th>
+<th>Шийдвэр</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI-01</td>
+<td>Claude (Sprint 06)</td>
+<td>2026-10-12</td>
+<td>«Python класс <code>InventoryManager</code>-ийн бүх public метод
+дээр docstring бич.»</td>
+<td>6 hallucination олсон (<code>export_to_csv</code>,
+<code>notify_chef</code> г.м.),
+<code>tests/test_ai_hallucinations.py</code></td>
+<td>Bhatti аудит,
+<code>kitchen/inventory.py</code></td>
+<td>Засвартай</td>
+</tr>
+<tr class="even">
+<td>AI-02</td>
+<td>Claude Opus 5.5</td>
+<td>2026-11-23</td>
+<td>«Доорх кодонд үндэслэн README-ийн API хэсгийг монголоор бич. Кодонд
+байхгүйг бүү зохио, эргэлзээтэйг [ШАЛГАХ] гэж тэмдэглэ.»</td>
+<td>5 мэдэгдлийг кодтой тулгасан; «илүүдэл зай» алдааг зассан</td>
+<td><code>README.md</code>, API, MR
+!1</td>
+<td>Засвартай</td>
+</tr>
+<tr class="odd">
+<td>AI-03</td>
+<td>Claude Opus 5.5</td>
+<td>2026-11-30</td>
+<td>«Week 12 M9 лабын дагуу kitchen репод docs-as-code pipeline (MkDocs,
+Vale, lychee, GitLab CI, AI draft job) бэлтгэ.»</td>
+<td><code>mkdocs build --strict</code>, <code>vale docs/</code>,
+<code>lychee --offline</code>; кодын мэдэгдлүүдийг Python-оор ажиллуулж
+шалгасан; эвдэрсэн холбоос, хориотой үгийг санаатай оруулж job унахыг
+шалгасан</td>
+<td><code>docs/</code>, <code>mkdocs.yml</code>,
+<code>.gitlab-ci.yml</code>, <code>.vale.ini</code>,
+<code>styles/</code>, <code>scripts/ai_doc_draft.py</code></td>
+<td>Багийн review-ийн дараа merge</td>
+</tr>
+</tbody>
+</table>
+<p><code>ai-doc-draft</code> job ажиллах бүрд шинэ бичлэгийг draft merge
+request дотор автоматаар нэмнэ. Reviewer нь Verify баганыг бөглөсний
+дараа л merge хийнэ.</p>
+</div></div></main></div></body></html>

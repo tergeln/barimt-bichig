@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>W3 · SRS v1.0 · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../team/w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../team/w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../../team/w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../index.html"><span class="fold">📂</span>USS үнийн санал</a><a class="t-sub" href="../calculator.html">🧮 Тооцоолуур</a><a class="t-sub" href="w01-persona.html">W1 · Persona ба уншигч</a><a class="t-sub" href="w02-srs-plan.html">W2 · SRS загвар ба traceability</a><a class="t-sub on" href="w03-srs.html">W3 · SRS v1.0</a><a class="t-sub" href="w04-architecture.html">W4 · Архитектур</a><a class="t-sub" href="w05-api.html">W5 · API · OpenAPI 3.0</a><a class="t-sub" href="w06-code.html">W6 · Код ба docstring</a><a class="t-sub" href="w07-user-docs.html">W7 · Хэрэглэгчийн баримт</a><a class="t-sub" href="w09-dod-retro.html">W9 · DoD ба retrospective</a><a class="t-sub" href="w10-diagrams.html">W10 · Диаграмууд</a><a class="t-sub" href="w11-verify.html">W11 · Загварын шалгалт</a><a class="t-sub" href="w12-pipeline.html">W12 · Docs-as-code pipeline</a><a class="t-sub" href="../sources/index.html">📚 Эх сурвалж</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="../index.html">Миний төсөл</a> / <b>W3 · SRS v1.0</b></div><div class="phead"><span class="tag proj">Төсөл</span> <b>USS үнийн санал</b> <span class="muted">· Rule-Based Price Quote</span></div><h1 class="ptitle"><span class="wk-badge">W3</span>SRS v1.0</h1><div class="box"><div class="box-h"><span>📝 <b>docs/w03-srs.md</b></span><span class="acts"><a class="btn" href="../files/uss-price-quote-repo.zip" download>Репо татах</a></span></div><div class="box-b markdown-body">
+<p><strong>Уншигч:</strong> хөгжүүлэгч, шалгагч, USS.
+<strong>Зорилго:</strong> системийн юу хийхийг шалгагдахуйцаар
+тодорхойлох.</p>
+<p>Хувилбар 1.0 · IEEE 830 / ISO 29148 · шаардлага бүр <strong>үр дүнг
+эхэнд</strong> (Bhatti х. 58).</p>
+<h2 id="функциональ-шаардлага-15">Функциональ шаардлага (15)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Зэрэг</th>
+<th>Шаардлага</th>
+<th>Шалгах журам</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FR-01</td>
+<td>Must</td>
+<td>Систем нь 7 үйлчилгээний төрлөөс нэгийг сонгуулна.</td>
+<td>7 төрөл бүгд сонгогдож, тус бүрийн production rate
+хэрэглэгдэнэ.</td>
+</tr>
+<tr class="even">
+<td>FR-02</td>
+<td>Must</td>
+<td>Систем нь талбайг 1–1000 м² хооронд хүлээн авна.</td>
+<td>0 ба 1001 оруулахад «Талбай 1–1000 м² байх ёстой» мессеж.</td>
+</tr>
+<tr class="odd">
+<td>FR-03</td>
+<td>Must</td>
+<td>Систем нь унтлагын өрөөнд 20 мин, угаалгын өрөөнд 30 мин нэмнэ.</td>
+<td>2 ба 2 өрөөнд нэмэгдэл 1.67 цаг.</td>
+</tr>
+<tr class="even">
+<td>FR-04</td>
+<td>Must</td>
+<td>Систем нь үндсэн цагийг м² ÷ production rate-аар тооцно.</td>
+<td>80 м², энгийн → 2.29 цаг.</td>
+</tr>
+<tr class="odd">
+<td>FR-05</td>
+<td>Must</td>
+<td>Систем нь бохирдлыг бага ×1.0, дунд ×1.25, өндөр ×1.5-аар
+тооцно.</td>
+<td>Дунд сонгоход цаг 25% нэмэгдэнэ.</td>
+</tr>
+<tr class="even">
+<td>FR-06</td>
+<td>Must</td>
+<td>Систем нь тэжээвэр амьтантай бол цагийг ×1.15 болгоно.</td>
+<td>1 муур → ×1.15.</td>
+</tr>
+<tr class="odd">
+<td>FR-07</td>
+<td>Should</td>
+<td>Систем нь хувийн байшинд ×1.15 тооцно.</td>
+<td>Хаус → ×1.15.</td>
+</tr>
+<tr class="even">
+<td>FR-08</td>
+<td>Should</td>
+<td>Систем нь маргаашийн захиалгад ×1.25, өнөөдрийнхөд ×1.5 тооцно.</td>
+<td>Өнөөдөр → ×1.5.</td>
+</tr>
+<tr class="odd">
+<td>FR-09</td>
+<td>Should</td>
+<td>Систем нь хаягийн бүсээр ×1.0 / ×1.1 / ×1.2 тооцно.</td>
+<td>Алслагдсан → ×1.2.</td>
+</tr>
+<tr class="even">
+<td>FR-10</td>
+<td>Must</td>
+<td>Систем нь үндсэн үнийг тааруулсан цаг × 25,000₮-аар тооцно.</td>
+<td>3.29 цаг → 82,250₮.</td>
+</tr>
+<tr class="odd">
+<td>FR-11</td>
+<td>Must</td>
+<td>Систем нь сонгосон нэмэлт үйлчилгээний тогтсон үнийг нэмнэ.</td>
+<td>Хөргөгч + 2 цонх → +35,000₮.</td>
+</tr>
+<tr class="even">
+<td>FR-12</td>
+<td>Must</td>
+<td>Систем нь давтамжаар 0 / 5 / 10 / 15% хямдрал хасна.</td>
+<td>Долоо хоног бүр → үндсэн үнийн −15%.</td>
+</tr>
+<tr class="odd">
+<td>FR-13</td>
+<td>Must</td>
+<td>Систем нь эцсийн үнийг мянгат руу бөөрөнхийлнө.</td>
+<td>82,250₮ → 82,000₮.</td>
+</tr>
+<tr class="even">
+<td>FR-14</td>
+<td>Must</td>
+<td>Систем нь 6 алхмын задаргааг хэрэглэгчид харуулна.</td>
+<td>Дэлгэц дээр 6 алхам бүгд харагдана.</td>
+</tr>
+<tr class="odd">
+<td>FR-15</td>
+<td>Could</td>
+<td>Систем нь сонгосон огноо, цагаар захиалга үүсгэнэ.</td>
+<td>Баталгаажуулахад захиалгын дугаар үүснэ.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="функциональ-бус-шаардлага-5">Функциональ бус шаардлага (5)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Ангилал</th>
+<th>Шаардлага</th>
+<th>Шалгах арга</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NFR-01</td>
+<td>Гүйцэтгэл</td>
+<td>Оролт өөрчлөгдсөнөөс хойш үнэ 2 секундэд дахин гарна (p95).</td>
+<td>Утасны браузер дээр 20 удаа хэмжих.</td>
+</tr>
+<tr class="even">
+<td>NFR-02</td>
+<td>Ил тод байдал</td>
+<td>Эцсийн үнэ задаргааны нийлбэртэй тэнцүү (бөөрөнхийлөлт ≤ 500₮).</td>
+<td><code>test_nfr02_breakdown_sums_to_final</code></td>
+</tr>
+<tr class="odd">
+<td>NFR-03</td>
+<td>Засвар</td>
+<td>Тариф, коэффициент, add-on-ийг кодыг өөрчлөхгүйгээр тохиргооноос
+солино.</td>
+<td><code>config.py</code>-д утга солиход тест шинэ утгаар
+ажиллана.</td>
+</tr>
+<tr class="even">
+<td>NFR-04</td>
+<td>Ашиглалт</td>
+<td>Маягтыг 2 минутад бөглөнө.</td>
+<td>5 хэрэглэгчээр туршиж дунджийг хэмжих.</td>
+</tr>
+<tr class="odd">
+<td>NFR-05</td>
+<td>Нууцлал</td>
+<td>Үнэ тооцох хүсэлтийн хаяг, утсыг хадгалахгүй; зөвхөн баталгаажсан
+захиалгад хадгална.</td>
+<td><code>POST /quotes</code>-ийн дараа өгөгдлийн санг шалгах.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ui-mock-fr-01-02-05-11-14">UI mock (FR-01, 02, 05, 11, 14)</h2>
+<p>Хүлээн авах шалгуурын UI жишээ нь <a
+href="../calculator.html">ажилладаг
+тооцоолуур</a> юм: маягт (FR-01, 02, 05), нэмэлт үйлчилгээ (FR-11), 6
+алхмын задаргаа (FR-14).</p>
+<h2 id="хувилбарын-түүх">Хувилбарын түүх</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Хувилбар</th>
+<th>Огноо</th>
+<th>Өөрчлөлт</th>
+<th>Шалтгаан</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.9</td>
+<td>2026-12-01</td>
+<td>Анхны 15 FR + 5 NFR</td>
+<td>Загварын баримтаас</td>
+</tr>
+<tr class="even">
+<td>1.0</td>
+<td>2026-12-01</td>
+<td>FR-03-т өрөөний нэмэгдлийг минутаар (20 / 30) тодорхой бичсэн</td>
+<td><a href="w11-verify.html">Шалгалт #1</a>: 0.20 / 0.30 цаг гэж буруу
+хөрвүүлсэн</td>
+</tr>
+<tr class="odd">
+<td>1.0</td>
+<td>2026-12-01</td>
+<td>FR-05..09-д коэффициентын яг утгыг бичсэн</td>
+<td>v0.9 нь «коэффициентоор тооцно» гэхээс өөр юм хэлээгүй, шалгах
+боломжгүй байсан</td>
+</tr>
+<tr class="even">
+<td>1.0</td>
+<td>2026-12-01</td>
+<td>NFR-02-т бөөрөнхийлөлтийн хүлцэл нэмсэн</td>
+<td>Тестээр мянгат руу бөөрөнхийлөхөд яг тэнцүү гарахгүйг илрүүлсэн</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Peer review:</strong> хараахан хийгдээгүй. Багийн гишүүнээр
+хянуулж, сэтгэгдлийг энд нэмнэ.</p>
+</blockquote>
+<h2 id="нээлттэй-асуулт">Нээлттэй асуулт</h2>
+<ol type="1">
+<li>Коэффициентын бодит утгыг USS-ийн сүүлийн N захиалгаас тооцох.</li>
+<li>Тариф үйлчилгээний төрөл бүрт өөр үү (<a
+href="w11-verify.html">шалгалт #3</a>).</li>
+</ol>
+</div></div><nav class="pnav"><a class="pn prev" href="w02-srs-plan.html"><small>← Өмнөх</small>W2 · SRS загвар ба traceability</a><a class="pn next" href="w04-architecture.html"><small>Дараах →</small>W4 · Архитектур</a></nav></main></div></body></html>

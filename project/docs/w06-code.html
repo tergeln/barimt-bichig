@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>W6 · Код ба docstring · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../team/w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../team/w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../../team/w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../index.html"><span class="fold">📂</span>USS үнийн санал</a><a class="t-sub" href="../calculator.html">🧮 Тооцоолуур</a><a class="t-sub" href="w01-persona.html">W1 · Persona ба уншигч</a><a class="t-sub" href="w02-srs-plan.html">W2 · SRS загвар ба traceability</a><a class="t-sub" href="w03-srs.html">W3 · SRS v1.0</a><a class="t-sub" href="w04-architecture.html">W4 · Архитектур</a><a class="t-sub" href="w05-api.html">W5 · API · OpenAPI 3.0</a><a class="t-sub on" href="w06-code.html">W6 · Код ба docstring</a><a class="t-sub" href="w07-user-docs.html">W7 · Хэрэглэгчийн баримт</a><a class="t-sub" href="w09-dod-retro.html">W9 · DoD ба retrospective</a><a class="t-sub" href="w10-diagrams.html">W10 · Диаграмууд</a><a class="t-sub" href="w11-verify.html">W11 · Загварын шалгалт</a><a class="t-sub" href="w12-pipeline.html">W12 · Docs-as-code pipeline</a><a class="t-sub" href="../sources/index.html">📚 Эх сурвалж</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="../index.html">Миний төсөл</a> / <b>W6 · Код ба docstring</b></div><div class="phead"><span class="tag proj">Төсөл</span> <b>USS үнийн санал</b> <span class="muted">· Rule-Based Price Quote</span></div><h1 class="ptitle"><span class="wk-badge">W6</span>Код ба docstring</h1><div class="box"><div class="box-h"><span>📝 <b>docs/w06-code.md</b></span><span class="acts"><a class="btn" href="../files/uss-price-quote-repo.zip" download>Репо татах</a></span></div><div class="box-b markdown-body">
+<p><strong>Уншигч:</strong> хөгжүүлэгч. <strong>Зорилго:</strong> үнийн
+загварын кодыг ашиглах, өөрчлөх.</p>
+<p>Тооцооны логик нь Python модуль <code>uss_quote</code>. Веб
+тооцоолуур ба API хоёулаа ижил дүрмийг хэрэгжүүлнэ.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Файл</th>
+<th>Агуулга</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>uss_quote/config.py</code></td>
+<td>Тариф, production rate, коэффициент, add-on (NFR-03)</td>
+</tr>
+<tr class="even">
+<td><code>uss_quote/pricing.py</code></td>
+<td><code>QuoteRequest</code>, <code>Quote</code>,
+<code>base_hours</code>, <code>multiplier</code>,
+<code>quote</code></td>
+</tr>
+<tr class="odd">
+<td><code>tests/test_pricing.py</code></td>
+<td>SRS-ийн шалгах журмыг тест болгосон</td>
+</tr>
+</tbody>
+</table>
+<h2 id="нийтийн-api">Нийтийн API</h2>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> uss_quote <span class="im">import</span> QuoteRequest, quote</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> quote(QuoteRequest(service<span class="op">=</span><span class="st">&quot;standard&quot;</span>, area_m2<span class="op">=</span><span class="dv">80</span>, bedrooms<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                       bathrooms<span class="op">=</span><span class="dv">2</span>, dirt<span class="op">=</span><span class="st">&quot;medium&quot;</span>, pets<span class="op">=</span><span class="st">&quot;one&quot;</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>q.final_price   <span class="co"># 142000</span></span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th>Тэмдэгт</th>
+<th>Тайлбар</th>
+<th>Алдаа</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>QuoteRequest</code></td>
+<td>13 талбартай оролт; утга бүрийг docstring-д тайлбарласан</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><code>Quote</code></td>
+<td>8 талбартай задаргаа</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td><code>base_hours(req)</code></td>
+<td>Алхам 2: ISSA томьёо + өрөөний нэмэгдэл</td>
+<td><code>ValueError</code>: талбай 1–1000-аас гадуур, тодорхойгүй
+үйлчилгээ</td>
+</tr>
+<tr class="even">
+<td><code>multiplier(req)</code></td>
+<td>Алхам 3: 5 коэффициентын үржвэр</td>
+<td><code>KeyError</code>: тохиргоонд байхгүй утга</td>
+</tr>
+<tr class="odd">
+<td><code>quote(req)</code></td>
+<td>Алхам 1–6, мянгат руу бөөрөнхийлсөн үнэ</td>
+<td><code>ValueError</code>: буруу оролт, тодорхойгүй add-on</td>
+</tr>
+</tbody>
+</table>
+<p>Docstring-ууд Google хэв маягтай: <code>Args</code>,
+<code>Attributes</code>, <code>Raises</code>, мөн <code>quote</code>-ийн
+жишээ нь <strong>doctest</strong> болж ажилладаг.</p>
+<h2 id="docstring-ийн-аудит-bhatti-ийн-5-зарчим">Docstring-ийн аудит
+(Bhatti-ийн 5 зарчим)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Docstring</th>
+<th>Explained</th>
+<th>Concise</th>
+<th>Clear</th>
+<th>Usable</th>
+<th>Trustworthy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>QuoteRequest</code></td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td><code>base_hours</code></td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr class="odd">
+<td><code>quote</code></td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>5 (doctest-оор шалгагдсан)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Concise 4:</strong> <code>QuoteRequest</code> 13 параметртэй
+тул урт. Хүлээн зөвшөөрсөн.</li>
+<li><strong>Usable 4:</strong> <code>base_hours</code> жишээгүй.
+Дараагийн засварт нэмнэ.</li>
+</ul>
+<h2 id="тестийн-үр-дүн">Тестийн үр дүн</h2>
+<pre class="text"><code>$ python -m pytest -q --doctest-modules uss_quote tests
+............                                                             [100%]
+12 passed</code></pre>
+<p>Тестүүд SRS-ийн шалгах журамтай нэг бүрчлэн таарна: FR-02 (хил),
+FR-03, FR-04, FR-11, FR-12, NFR-02, эх баримтын жишээ (82,000₮) ба
+засварласан тооцоо (142,000₮).</p>
+<h2 id="техникийн-өр">Техникийн өр</h2>
+<p>Кодонд <code>TODO</code> / <code>FIXME</code> байхгүй. Нээлттэй ажлыг
+<a href="w03-srs.html">SRS-ийн нээлттэй асуулт</a> хэсэгт хөтөлнө.</p>
+</div></div><nav class="pnav"><a class="pn prev" href="w05-api.html"><small>← Өмнөх</small>W5 · API · OpenAPI 3.0</a><a class="pn next" href="w07-user-docs.html"><small>Дараах →</small>W7 · Хэрэглэгчийн баримт</a></nav></main></div></body></html>

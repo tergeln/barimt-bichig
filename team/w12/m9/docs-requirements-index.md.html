@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>docs/requirements/index.md · barimt-bichig</title><link rel="stylesheet" href="../../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item on" href="../index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../../project/index.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../../index.html">barimt-bichig</a> / <a href="../work.html">Week 12 · M9 Docs-as-Code</a> / <a href="index.html">M9_docs_as_code</a> / <b>docs/requirements/index.md</b></div><div class="box"><div class="box-h"><span>📝 <b>docs/requirements/index.md</b></span><span class="acts"><a class="btn" href="../files/_M9_docs_as_code/docs/requirements/index.md" download>Татах</a></span></div><div class="box-b markdown-body"><h1 id="функциональ-шаардлага">Функциональ шаардлага</h1>
+<p>Эдгээр шаардлагыг <code>kitchen/inventory.py</code>-ийн одоогийн
+кодоос гаргаж, мөр бүрийг код болон doctest-ээр баталгаажуулсан. Шинэ
+шаардлага нэмэхэд энэ хүснэгтийг merge request-ээр шинэчилнэ.</p>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Шаардлага</th>
+<th>Код дахь эх сурвалж</th>
+<th>Шалгах арга</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FR-01</td>
+<td>Систем нь түүхий эдийг нэр, хэмжээ, нэгж, доод түвшинтэй
+бүртгэнэ.</td>
+<td><code>InventoryManager.add_item</code></td>
+<td><code>add_item("Гурил", 10, "kg", min_level=2)</code> дараа
+<code>get_item("Гурил").quantity == 10</code></td>
+</tr>
+<tr class="even">
+<td>FR-02</td>
+<td>Бүртгэлтэй нэрийг дахин нэмэхэд зөвхөн хэмжээ нэмэгдэнэ;
+<code>unit</code>, <code>min_level</code> өөрчлөгдөхгүй.</td>
+<td><code>add_item</code>, <code>else</code> салбар</td>
+<td>Дахин нэмээд <code>unit</code>, <code>min_level</code> хэвээр
+байгааг шалгана</td>
+</tr>
+<tr class="odd">
+<td>FR-03</td>
+<td><code>quantity &lt;= 0</code> бол бүртгэлийг
+<code>ValueError</code>-оор татгалзана.</td>
+<td><code>add_item</code></td>
+<td><code>add_item("Гурил", 0, "kg")</code> нь
+<code>ValueError</code></td>
+</tr>
+<tr class="even">
+<td>FR-04</td>
+<td>Нэрийг том/жижиг үсэг, эхэн ба төгсгөлийн зайнаас үл хамааран ижил
+гэж үзнэ.</td>
+<td><code>_normalize</code>: <code>strip().casefold()</code></td>
+<td><code>get_item("  гурил ")</code> нь <code>"Гурил"</code>-ийг
+буцаана</td>
+</tr>
+<tr class="odd">
+<td>FR-05</td>
+<td>Бүртгэлгүй нэрийг <code>UnknownItemError</code>-оор мэдэгдэнэ.</td>
+<td><code>get_item</code></td>
+<td><code>get_item("Сүү")</code> нь <code>UnknownItemError</code></td>
+</tr>
+<tr class="even">
+<td>FR-06</td>
+<td>Зарцуулалт үлдэгдлийг буцаана; үлдэгдэлтэй тэнцүү хэмжээг зарцуулж
+болно.</td>
+<td><code>consume</code></td>
+<td>10-аас 3.5 зарцуулахад <code>6.5</code>; бүгдийг зарцуулахад
+<code>0</code></td>
+</tr>
+<tr class="odd">
+<td>FR-07</td>
+<td>Нөөц хүрэлцэхгүй бол <code>OutOfStockError</code>,
+<code>amount &lt;= 0</code> бол <code>ValueError</code>.</td>
+<td><code>consume</code></td>
+<td>Үлдэгдлээс их хэмжээгээр дуудна</td>
+</tr>
+<tr class="even">
+<td>FR-08</td>
+<td><code>quantity &lt;= min_level</code> болсон түүхий эдүүдийг нэрээр
+эрэмбэлж буцаана.</td>
+<td><code>low_stock</code></td>
+<td><code>consume</code> хийсний дараа жагсаалтыг шалгана</td>
+</tr>
+</tbody>
+</table>
+<h2 id="дэмжигдээгүй">Дэмжигдээгүй</h2>
+<ul>
+<li>Нэрийн дундах зайг нормчлохгүй: <code>"Гурил  тос"</code> ба
+<code>"Гурил тос"</code> нь өөр түүхий эд.</li>
+<li>Кирилл/латин нэрийг нэгтгэхгүй. Дэлгэрэнгүйг техникийн өр-өөс харна уу.</li>
+</ul>
+</div></div></main></div></body></html>

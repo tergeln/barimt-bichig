@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NFR_review_mn.docx · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item on" href="index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="work.html">Week 11 · AI туршилт</a> / <b>NFR_review_mn.docx</b></div><div class="box"><div class="box-h"><span>📄 <b>NFR_review_mn.docx</b></span><span class="acts"><a class="btn" href="files/NFR_review_mn.docx" download>Татах</a></span></div><div class="box-b markdown-body"><p>SRS v1.0-ийн 3-р хэсэг (NFR-01 – NFR-04)-ийг гүйцэтгэл, аюулгүй
+байдал, найдвартай байдал, засвар үйлчилгээ гэсэн дөрвөн ангиллаар
+хянав. NFR-05 (хүртээмж) нь энэ хяналтын хүрээнд ороогүй.</p>
+<p><strong>Гол дүгнэлт:</strong> NFR бүр өөрийн ангиллын зөвхөн нэг
+нарийн хэсгийг хамарч байна. Мөн функциональ шаардлагуудад орсон
+асинхрон ажил (FR-12, FR-13), webhook, файл байршуулалт, самбарын
+нэвтрэлт, хадгалагдсан дууны бичлэгт чанарын ямар ч зорилт тавигдаагүй
+байна.</p>
+<h1 id="гүйцэтгэл-nfr-01">1. Гүйцэтгэл (NFR-01)</h1>
+<h2 id="одоогийн-шаардлагын-асуудал">Одоогийн шаардлагын асуудал</h2>
+<ul>
+<li><p>5-р хэсгийн peer review (2-р сэтгэгдэл)-д NFR-01-д «100
+хэрэглэгч, 10 мин» нэмсэн гэжээ. Гэвч NFR-01-ийн текстэд зөвхөн 100
+зэрэгцээ хэрэглэгч гэж байгаа бөгөөд хугацаа алга. Баримт бичиг
+өөртэйгөө зөрчилдөж байна.</p></li>
+<li><p>«p95 &lt; 2000 мс» гэхэд хугацааг хаанаас хаана хүртэл хэмжихийг
+заагаагүй (файл байршуулах хугацаа орох эсэх).</p></li>
+<li><p>Ачааллын үеийн алдааны түвшний хязгаар байхгүй. Хүсэлтийн 20%-ийг
+хурдан алдаатай буцаадаг систем ч тестийг давна.</p></li>
+<li><p>3-р хэсэгт 2000 мс хязгаарыг Stripe, Apache, Akamai-аас ≥ 2 эх
+сурвалжаар үндэслэнэ гэсэн боловч иш татлага огт алга.</p></li>
+</ul>
+<h2 id="дутуу-зүйлс">Дутуу зүйлс</h2>
+<ul>
+<li><p><strong>Асинхрон ажил:</strong> FR-03 нь 10 MB хүртэл (WAV-аар
+ойролцоогоор 1 минут) файл хүлээн авна. Эдгээр нь queued → processing →
+done (FR-13) замаар явдаг ч хэр удаан явахыг хязгаарлаагүй.</p></li>
+<li><p><strong>Нэвтрүүлэх чадвар:</strong> Тогтвортой секунд тутмын
+хүсэлтийн тооны зорилт алга.</p></li>
+<li><p><strong>Самбар:</strong> Хөрвүүлгийн түүх (FR-08), график (FR-10)
+хуудасны ачаалах хугацааны зорилт алга.</p></li>
+</ul>
+<h2 id="санал-болгож-буй-найруулга">Санал болгож буй найруулга</h2>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 57%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>ID</strong></th>
+<th><strong>Шаардлага ба хязгаар</strong></th>
+<th><strong>Шалгах арга</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NFR-01 (засвар)</td>
+<td>10 секундээс богино дууны хөрвүүлэгт p95 &lt; 2000 мс, p99 &lt; 4000
+мс байна. Хугацааг сервер хүсэлтийг бүрэн хүлээн авснаас хариуны эхний
+байтыг илгээх хүртэл хэмжинэ. 100 зэрэгцээ хэрэглэгч, 10 минут, алдааны
+түвшин &lt; 1%.</td>
+<td>k6 ачааллын тест, production-тэй ижил орчинд</td>
+</tr>
+<tr class="even">
+<td>NFR-06</td>
+<td>10–60 секундийн дууны ажлын 95% нь илгээснээс хойш 30 секундийн
+дотор done төлөвт хүрнэ.</td>
+<td>k6 тест, ажлын төлвийн лог</td>
+</tr>
+<tr class="odd">
+<td>NFR-07</td>
+<td>Систем 10 минутын турш секундэд ≥ 50 хүсэлтийг NFR-01-ийг
+зөрчихгүйгээр тогтвортой боловсруулна.</td>
+<td>k6 тогтвортой ачааллын тест</td>
+</tr>
+<tr class="even">
+<td>NFR-08</td>
+<td>Самбарын хуудас 4G холболтоор үндсэн агуулгаа 2.5 секундээс бага
+хугацаанд (LCP) харуулна.</td>
+<td>Lighthouse</td>
+</tr>
+</tbody>
+</table>
+<h1 id="найдвартай-байдал-nfr-02">2. Найдвартай байдал (NFR-02)</h1>
+<h2 id="одоогийн-шаардлагын-асуудал-1">Одоогийн шаардлагын асуудал</h2>
+<p>99.9% хүртээмж бол зөв зорилт бөгөөд 43.2 минутын тооцоо зөв. Гэвч
+«зогсолт» гэж юуг хэлэхийг тодорхойлоогүй: 5xx хариу тооцогдох эсэх,
+мониторинг хэр давтамжтай, хаанаас шалгах, төлөвлөгөөт засвар 43.2
+минутад орох эсэх. Үүнгүйгээр нэг сарыг хоёр хүн хэмжихэд өөр өөр үр дүн
+гарна.</p>
+<h2 id="дутуу-зүйлс-1">Дутуу зүйлс</h2>
+<ul>
+<li><p><strong>Сэргээлтийн зорилт:</strong> Түлхүүр, хөрвүүлгийн түүх,
+үнэлгээг нөөцлөх, сэргээх зорилт (RTO/RPO) алга.</p></li>
+<li><p><strong>Гацсан ажил:</strong> processing төлөвт гацсан ажилд юу
+болохыг заагаагүй. FR-13-д failed төлөв байгаа ч ажил заавал тэнд хүрнэ
+гэсэн баталгаа алга.</p></li>
+<li><p><strong>Webhook хүргэлт:</strong> FR-12-ын мэдэгдэл илгээх үед
+хүлээн авах сервер унтарсан бол юу болохыг заагаагүй.</p></li>
+<li><p><strong>Давхар ажил:</strong> Клиент timeout-ийн дараа файлаа
+дахин илгээвэл давхар ажил үүснэ.</p></li>
+</ul>
+<h2 id="санал-болгож-буй-найруулга-1">Санал болгож буй найруулга</h2>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 57%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>ID</strong></th>
+<th><strong>Шаардлага ба хязгаар</strong></th>
+<th><strong>Шалгах арга</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NFR-02 (засвар)</td>
+<td>API сар бүр 99.9% хүртээмжтэй байна (≤ 43.2 мин/30 хоног). Зогсолтын
+тодорхойлолт: 3 мониторинг байршлын 2-оос нь health check амжилтгүй
+болсон (60 секунд тутам шалгана) эсвэл хүсэлтийн &gt; 5% нь 5xx буцаасан
+минутыг зогсолт гэж тооцно. ≥ 48 цагийн өмнө зарласан төлөвлөгөөт засвар
+тооцогдохгүй.</td>
+<td>Uptime мониторинг (3 байршил)</td>
+</tr>
+<tr class="even">
+<td>NFR-09</td>
+<td>Өгөгдлийг өдөр бүр нөөцөлнө. RPO ≤ 24 цаг, RTO ≤ 4 цаг. Сэргээлтийг
+улирал бүр туршина.</td>
+<td>Сэргээлтийн туршилтын тайлан</td>
+</tr>
+<tr class="odd">
+<td>NFR-10</td>
+<td>processing төлөвт 5 минутаас удаан байгаа ажил алдааны кодтойгоор
+failed болно. Ямар ч ажил эцсийн бус төлөвт 10 минутаас удаан
+үлдэхгүй.</td>
+<td>Fault injection тест</td>
+</tr>
+<tr class="even">
+<td>NFR-11</td>
+<td>Webhook амжилтгүй бол систем exponential backoff-оор 24 цагийн дотор
+≥ 5 удаа дахин оролдоно.</td>
+<td>Туршилтын сервер унтраах тест</td>
+</tr>
+<tr class="odd">
+<td>NFR-12</td>
+<td>Idempotency-Key толгойтой хүсэлт 24 цагийн дотор давхар ажил
+үүсгэхгүй.</td>
+<td>Ижил түлхүүрээр 2 удаа илгээх тест</td>
+</tr>
+</tbody>
+</table>
+<h1 id="аюулгүй-байдал-nfr-03">3. Аюулгүй байдал (NFR-03)</h1>
+<h2 id="одоогийн-шаардлагын-асуудал-2">Одоогийн шаардлагын асуудал</h2>
+<ul>
+<li><p>SSL Labs нь зөвхөн TLS-ийг шалгадаг. API түлхүүр хэрхэн
+хадгалагдаж байгааг шалгаж чадахгүй тул NFR-03-ийн тал нь шалгах аргагүй
+байна.</p></li>
+<li><p>SHA-256 нь түлхүүр урт, санамсаргүй байж л тохиромжтой. FR-01-д
+32 тэмдэгт гэсэн боловч хэрхэн үүсгэхийг заагаагүй. Криптографын аюулгүй
+санамсаргүй генератор (CSPRNG), ≥ 128 бит энтропи шаардах хэрэгтэй.
+HMAC-SHA-256 (серверийн нууц түлхүүртэй) ашиглахыг авч үзнэ үү.</p></li>
+</ul>
+<h2 id="дутуу-зүйлс-2">Дутуу зүйлс</h2>
+<ul>
+<li><p><strong>Самбарын нэвтрэлт:</strong> Самбарт нэвтрэлт байгаа ч
+нууц үг хадгалах, MFA, brute-force хамгаалалтын шаардлага алга.</p></li>
+<li><p><strong>Хадгалсан өгөгдөл:</strong> Дууны бичлэг, хөрвүүлэгт
+хадгалах үеийн шифрлэлт, хадгалах хугацааны шаардлага алга. Амьтны
+бичлэгт ихэвчлэн хүний дуу ар талд нь орсон байдаг тул хувь хүний
+мэдээлэл болно.</p></li>
+<li><p><strong>Файл байршуулалт:</strong> FR-06 файлыг форматаар нь
+татгалздаг ч өргөтгөлөөр биш бодит агуулгаар (magic bytes) шалгах
+шаардлага алга. Хэт том файлыг бүрэн уншихаас өмнө татгалзах шаардлага
+алга.</p></li>
+<li><p><strong>Webhook:</strong> URL-д хязгаар байхгүй тул хэрэглэгч
+webhook-ийг серверийн дотоод сүлжээ рүү чиглүүлж болно (SSRF). Мөн
+payload гарын үсэггүй тул хүлээн авагч нь Corg.ly-аас ирсэн эсэхийг
+шалгаж чадахгүй.</p></li>
+<li><p><strong>Лог дахь нууц мэдээлэл:</strong> API түлхүүр, дууны
+өгөгдлийг лог руу бичихийг хориглоогүй.</p></li>
+</ul>
+<h2 id="санал-болгож-буй-найруулга-2">Санал болгож буй найруулга</h2>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 57%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>ID</strong></th>
+<th><strong>Шаардлага ба хязгаар</strong></th>
+<th><strong>Шалгах арга</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NFR-03 (салгасан)</td>
+<td>Бүх холболт TLS 1.2+ байна. API түлхүүрийг CSPRNG-ээр (≥ 128 бит)
+үүсгэж, хэрэглэгчид зөвхөн нэг удаа харуулж, зөвхөн HMAC-SHA-256
+хэлбэрээр хадгална.</td>
+<td>SSL Labs (A дүн); код хяналт, өгөгдлийн санд ил түлхүүр байхгүйг
+шалгах</td>
+</tr>
+<tr class="even">
+<td>NFR-13</td>
+<td>Самбарын нууц үгийг Argon2id эсвэл bcrypt-ээр хэшилнэ. 15 минутад 10
+удаа буруу нэвтэрвэл бүртгэл түгжигдэнэ. MFA ашиглах боломжтой.</td>
+<td>Код хяналт, нэвтрэлтийн тест</td>
+</tr>
+<tr class="odd">
+<td>NFR-14</td>
+<td>Дууны бичлэг, хөрвүүлгийг хадгалахдаа AES-256-аар шифрлэнэ. Дууны
+бичлэгийг 30 хоногийн дараа устгана. FR-09-өөр устгасан өгөгдөл нөөцөөс
+35 хоногийн дотор устана.</td>
+<td>Тохиргооны аудит, устгалын тест</td>
+</tr>
+<tr class="even">
+<td>NFR-15</td>
+<td>Байршуулсан файлыг magic bytes-аар шалгана. 10 MB-аас том файлыг
+бүрэн уншихаас өмнө HTTP 413-аар татгалзана.</td>
+<td>Нэр нь солигдсон файл, 11 MB файлын тест</td>
+</tr>
+<tr class="odd">
+<td>NFR-16</td>
+<td>Webhook URL нь HTTPS байх ёстой бөгөөд дотоод/хувийн IP руу чиглэж
+болохгүй. Payload бүрийг HMAC-аар гарын үсэглэнэ.</td>
+<td>SSRF тест (127.0.0.1, 10.x URL)</td>
+</tr>
+<tr class="even">
+<td>NFR-17</td>
+<td>CI-ийн OWASP ZAP скан, хамаарлын (dependency) сканд high/critical
+олдвор 0 байна. Лог API түлхүүр агуулахгүй.</td>
+<td>CI тайлан, лог хайлт</td>
+</tr>
+</tbody>
+</table>
+<h1 id="засвар-үйлчилгээ-nfr-04">4. Засвар үйлчилгээ (NFR-04)</h1>
+<h2 id="одоогийн-шаардлагын-асуудал-3">Одоогийн шаардлагын асуудал</h2>
+<ul>
+<li><p>Coverage тайлан нь зөвхөн тестийн хамрах хүрээг хэмждэг,
+cyclomatic complexity-г хэмждэггүй. Тиймээс complexity-д шалгах арга
+алга. SonarQube эсвэл lizard гэх мэт хэрэгслийг нэрлэж, хязгаар нь функц
+бүрт хамаарна гэж заана уу.</p></li>
+<li><p>80% нь мөрийн (line) эсвэл салбарын (branch) хамрах хүрээ эсэхийг
+заана уу. Branch coverage нь илүү хүчтэй сонголт.</p></li>
+</ul>
+<h2 id="дутуу-зүйлс-3">Дутуу зүйлс</h2>
+<ul>
+<li><p><strong>API хувилбар:</strong> API нь /v1/ ашигладаг ч эвдэх
+өөрчлөлт, хуучирсан хувилбарыг хэрхэн зохицуулахыг заагаагүй.</p></li>
+<li><p><strong>Баримт бичиг:</strong> API баримт бичиг кодтой нийцтэй
+байх шаардлага алга.</p></li>
+<li><p><strong>Ажиглалт (observability):</strong> Request ID, бүтэцтэй
+лог, хэмжүүр (metrics) байхгүй бол алдааг оношлоход маш хэцүү.</p></li>
+<li><p><strong>Загварын өөрчлөлт:</strong> Хөрвүүлгийн загвар цаг
+хугацааны явцад өөрчлөгдөнө. Эдгээр өөрчлөлт API-г эвдэхгүй байх, ямар
+загвар хөрвүүлсэн нь мөрдөгдөх шаардлага алга.</p></li>
+</ul>
+<h2 id="санал-болгож-буй-найруулга-3">Санал болгож буй найруулга</h2>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 57%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>ID</strong></th>
+<th><strong>Шаардлага ба хязгаар</strong></th>
+<th><strong>Шалгах арга</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NFR-04 (засвар)</td>
+<td>Branch coverage ≥ 80%, функц бүрийн cyclomatic complexity ≤ 10.
+Linting алдаа 0.</td>
+<td>CI gate, SonarQube</td>
+</tr>
+<tr class="even">
+<td>NFR-18</td>
+<td>Эвдэх өөрчлөлтийг зөвхөн шинэ үндсэн хувилбараар (/v2) гаргана.
+Хуучин хувилбарыг deprecated болсноос хойш ≥ 6 сар дэмжинэ. Deprecated
+endpoint нь Deprecation толгой илгээнэ.</td>
+<td>Хувилбарын бодлогын хяналт, API тест</td>
+</tr>
+<tr class="odd">
+<td>NFR-19</td>
+<td>OpenAPI тодорхойлолтыг кодоос үүсгэх эсвэл CI-д contract тестээр
+шалгана. Тодорхойлолт ба кодын зөрүү build-ийг унагана.</td>
+<td>CI contract тест</td>
+</tr>
+<tr class="even">
+<td>NFR-20</td>
+<td>Хариу бүр X-Request-ID агуулна. Лог бүр уг ID-тай бүтэцтэй JSON
+байна. Хариу бүр хөрвүүлгийг гаргасан загварын хувилбарыг заана.</td>
+<td>Лог, хариуны шалгалт</td>
+</tr>
+<tr class="odd">
+<td>NFR-21</td>
+<td>Байршуулалт автоматжсан бөгөөд өмнөх хувилбар руу буцаах нь 15
+минутаас бага хугацаа шаардана.</td>
+<td>Rollback туршилт</td>
+</tr>
+</tbody>
+</table>
+<h1 id="анхааруулга">5. Анхааруулга</h1>
+<p>Дээрх тодорхой тоонууд (30 секунд, 30 хоног, RTO 4 цаг гэх мэт) нь
+стандарт биш, харин эхлэх боломжийн утгууд юм. NFR-01-ийн нэгэн адил
+SRS-ийн эцсийн хувилбарт тус бүрийг үндэслэл эсвэл эх сурвалжаар
+баталгаажуулах шаардлагатай.</p>
+</div></div></main></div></body></html>

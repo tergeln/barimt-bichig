@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>W4 · Архитектур · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../team/w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../team/w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../../team/w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../index.html"><span class="fold">📂</span>USS үнийн санал</a><a class="t-sub" href="../calculator.html">🧮 Тооцоолуур</a><a class="t-sub" href="w01-persona.html">W1 · Persona ба уншигч</a><a class="t-sub" href="w02-srs-plan.html">W2 · SRS загвар ба traceability</a><a class="t-sub" href="w03-srs.html">W3 · SRS v1.0</a><a class="t-sub on" href="w04-architecture.html">W4 · Архитектур</a><a class="t-sub" href="w05-api.html">W5 · API · OpenAPI 3.0</a><a class="t-sub" href="w06-code.html">W6 · Код ба docstring</a><a class="t-sub" href="w07-user-docs.html">W7 · Хэрэглэгчийн баримт</a><a class="t-sub" href="w09-dod-retro.html">W9 · DoD ба retrospective</a><a class="t-sub" href="w10-diagrams.html">W10 · Диаграмууд</a><a class="t-sub" href="w11-verify.html">W11 · Загварын шалгалт</a><a class="t-sub" href="w12-pipeline.html">W12 · Docs-as-code pipeline</a><a class="t-sub" href="../sources/index.html">📚 Эх сурвалж</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="../index.html">Миний төсөл</a> / <b>W4 · Архитектур</b></div><div class="phead"><span class="tag proj">Төсөл</span> <b>USS үнийн санал</b> <span class="muted">· Rule-Based Price Quote</span></div><h1 class="ptitle"><span class="wk-badge">W4</span>Архитектур</h1><div class="box"><div class="box-h"><span>📝 <b>docs/w04-architecture.md</b></span><span class="acts"><a class="btn" href="../files/uss-price-quote-repo.zip" download>Репо татах</a></span></div><div class="box-b markdown-body">
+<p><strong>Уншигч:</strong> хөгжүүлэгч. <strong>Зорилго:</strong> систем
+юунаас бүрдэх, яагаад ингэж шийдсэнийг тайлбарлах.</p>
+<h2 id="arc42-1--зорилго-ба-чанарын-зорилт">arc42 §1 · Зорилго ба
+чанарын зорилт</h2>
+<ul>
+<li><strong>Зорилго:</strong> хэрэглэгч газар дээр үнэлгээгүйгээр 2
+минутад ил тод үнэ авна.</li>
+<li><strong>Чанарын зорилт:</strong> (1) ил тод байдал: задаргаа
+нийлбэртэйгээ таарна, (2) засварлах: тарифыг кодгүйгээр солино, (3)
+хурд: 2 секундэд үнэ.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Оролцогч</th>
+<th>Хүлээлт</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Сараа (хэрэглэгч)</td>
+<td>Хурдан, ойлгомжтой үнэ</td>
+</tr>
+<tr class="even">
+<td>Ганаа (USS менежер)</td>
+<td>Нэг ижил, ашигтай үнэ; тариф өөрөө солих</td>
+</tr>
+<tr class="odd">
+<td>Туяа (цэвэрлэгч)</td>
+<td>Ажлын бодит хугацаа</td>
+</tr>
+</tbody>
+</table>
+<h2 id="arc42-3--хүрээ-ба-орчин-c4-context">arc42 §3 · Хүрээ ба орчин
+(C4 Context)</h2>
+<div class="diag"><img src="../diagrams/c4-context.svg" alt="C4 Context"></div>
+<table>
+<thead>
+<tr class="header">
+<th>Гадны оролцогч / систем</th>
+<th>Өгөгдлийн урсгал</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Хэрэглэгч (Сараа)</td>
+<td>9 оролт → үнэ, задаргаа</td>
+</tr>
+<tr class="even">
+<td>USS менежер (Ганаа)</td>
+<td>Тариф, коэффициент → тохиргоо</td>
+</tr>
+<tr class="odd">
+<td>Цэвэрлэгч (Туяа)</td>
+<td>← ажлын хугацаа</td>
+</tr>
+<tr class="even">
+<td>Google Maps</td>
+<td>Хаяг → бүс</td>
+</tr>
+<tr class="odd">
+<td>SMS үйлчилгээ</td>
+<td>← захиалгын баталгаа</td>
+</tr>
+<tr class="even">
+<td>QPay</td>
+<td>Төлбөр (дараагийн хувилбар)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="arc42-5--building-block-c4-container">arc42 §5 · Building Block
+(C4 Container)</h2>
+<div class="diag"><img src="../diagrams/c4-container.svg" alt="C4 Container"></div>
+<table>
+<thead>
+<tr class="header">
+<th>Блок</th>
+<th>Хангах шаардлага</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Веб апп</td>
+<td>FR-01, 02, 14, NFR-01, NFR-04</td>
+</tr>
+<tr class="even">
+<td>Quote API</td>
+<td>FR-15, NFR-05</td>
+</tr>
+<tr class="odd">
+<td>Pricing engine (<code>uss_quote</code>)</td>
+<td>FR-03..13, NFR-02</td>
+</tr>
+<tr class="even">
+<td>Тохиргоо (YAML)</td>
+<td>NFR-03</td>
+</tr>
+<tr class="odd">
+<td>Админ самбар</td>
+<td>NFR-03</td>
+</tr>
+<tr class="even">
+<td>PostgreSQL</td>
+<td>FR-15</td>
+</tr>
+</tbody>
+</table>
+<p>Бүх 15 FR + 5 NFR блоктой холбогдсон, <strong>orphan
+байхгүй</strong>.</p>
+<h2 id="adr-001--issa-ийн-аргачлалаар-цаг-тооцох">ADR-001 · ISSA-ийн
+аргачлалаар цаг тооцох</h2>
+<ul>
+<li><strong>Status:</strong> Accepted</li>
+<li><strong>Context:</strong> USS-ийн ажилтнууд үнийг туршлагаар
+таамаглаж, нэг гэрт өөр өөр үнэ гаргадаг (Ганаа #1).</li>
+<li><strong>Decision:</strong> Цагийг ISSA-ийн «ажлын хэмжээ ÷
+production rate» томьёогоор, USS-ийн датаас гаргасан хурдаар
+тооцно.</li>
+<li><strong>Consequences:</strong> + Олон улсын стандарттай,
+тайлбарлахад хялбар. − Production rate-ыг USS-ийн бодит датагаар
+тохируулах шаардлагатай.</li>
+</ul>
+<h2 id="adr-002--өрөөний-нэмэгдэлтэй-тооцоо-сонголт-2">ADR-002 · Өрөөний
+нэмэгдэлтэй тооцоо (сонголт 2)</h2>
+<ul>
+<li><strong>Status:</strong> Accepted, USS батлах хүлээгдэж байна</li>
+<li><strong>Context:</strong> Зөвхөн м²-ээр тооцвол олон өрөөтэй жижиг
+байрны ажлыг дутуу үнэлнэ (Туяа #1).</li>
+<li><strong>Decision:</strong> м² ÷ rate дээр унтлагын өрөө бүрт 20 мин,
+угаалгын өрөө бүрт 30 мин нэмнэ. Сонголт 1-ийг тохиргоогоор унтраах
+боломжтой.</li>
+<li><strong>Consequences:</strong> + Бодит ажилд ойр. − Үнэ сонголт
+1-ээс ~70% өндөр гарна (82,000₮ → 142,000₮), USS-тэй тулгах
+хэрэгтэй.</li>
+</ul>
+<h2 id="adr-003--эхлээд-дүрмийн-загвар-ml-дараа">ADR-003 · Эхлээд
+дүрмийн загвар, ML дараа</h2>
+<ul>
+<li><strong>Status:</strong> Accepted</li>
+<li><strong>Context:</strong> USS-ийн захиалгын дата цөөн, бүтэцгүй.
+Хэрэглэгч үнэ хэрхэн гарсныг харах ёстой (Сараа #3).</li>
+<li><strong>Decision:</strong> Тайлбарлагдахуйц дүрмийн загвар ашиглана.
+Дата хангалттай хуримтлагдсаны дараа коэффициентуудыг регрессээр
+тохируулна.</li>
+<li><strong>Consequences:</strong> + Задаргаа бүрэн ил тод, шалгах
+хялбар. − Нарийвчлал коэффициентын таамгаас хамаарна.</li>
+</ul>
+</div></div><nav class="pnav"><a class="pn prev" href="w03-srs.html"><small>← Өмнөх</small>W3 · SRS v1.0</a><a class="pn next" href="w05-api.html"><small>Дараах →</small>W5 · API · OpenAPI 3.0</a></nav></main></div></body></html>

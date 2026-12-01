@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>W2 · SRS загвар ба traceability · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../team/w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../team/w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../../team/w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../index.html"><span class="fold">📂</span>USS үнийн санал</a><a class="t-sub" href="../calculator.html">🧮 Тооцоолуур</a><a class="t-sub" href="w01-persona.html">W1 · Persona ба уншигч</a><a class="t-sub on" href="w02-srs-plan.html">W2 · SRS загвар ба traceability</a><a class="t-sub" href="w03-srs.html">W3 · SRS v1.0</a><a class="t-sub" href="w04-architecture.html">W4 · Архитектур</a><a class="t-sub" href="w05-api.html">W5 · API · OpenAPI 3.0</a><a class="t-sub" href="w06-code.html">W6 · Код ба docstring</a><a class="t-sub" href="w07-user-docs.html">W7 · Хэрэглэгчийн баримт</a><a class="t-sub" href="w09-dod-retro.html">W9 · DoD ба retrospective</a><a class="t-sub" href="w10-diagrams.html">W10 · Диаграмууд</a><a class="t-sub" href="w11-verify.html">W11 · Загварын шалгалт</a><a class="t-sub" href="w12-pipeline.html">W12 · Docs-as-code pipeline</a><a class="t-sub" href="../sources/index.html">📚 Эх сурвалж</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="../index.html">Миний төсөл</a> / <b>W2 · SRS загвар ба traceability</b></div><div class="phead"><span class="tag proj">Төсөл</span> <b>USS үнийн санал</b> <span class="muted">· Rule-Based Price Quote</span></div><h1 class="ptitle"><span class="wk-badge">W2</span>SRS загвар ба traceability</h1><div class="box"><div class="box-h"><span>📝 <b>docs/w02-srs-plan.md</b></span><span class="acts"><a class="btn" href="../files/uss-price-quote-repo.zip" download>Репо татах</a></span></div><div class="box-b markdown-body">
+<p><strong>Уншигч:</strong> хөгжүүлэгч, шалгагч.
+<strong>Зорилго:</strong> SRS-ийн бүтэц ба шаардлага бүрийн эх
+сурвалжийг тогтоох.</p>
+<h2 id="ieee-830-бүлгүүдийг-төсөлд-буулгах">IEEE-830 бүлгүүдийг төсөлд
+буулгах</h2>
+<table>
+<thead>
+<tr class="header">
+<th>IEEE-830 бүлэг</th>
+<th>Агуулга</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.1 Purpose</td>
+<td>Үнийн санал модулийн зорилго</td>
+<td>complete</td>
+</tr>
+<tr class="even">
+<td>1.2 Scope</td>
+<td>Оролт, тооцоо, задаргаа; төлбөр хүрээнээс гадуур</td>
+<td>complete</td>
+</tr>
+<tr class="odd">
+<td>1.3 Definitions</td>
+<td>Production rate, коэффициент, add-on</td>
+<td>complete (<a href="w07-user-docs.html">лавлах</a>)</td>
+</tr>
+<tr class="even">
+<td>1.4 References</td>
+<td>ISSA 540, ISSA ажлын цаг, CIMS, USS загвар</td>
+<td>complete</td>
+</tr>
+<tr class="odd">
+<td>1.5 Overview</td>
+<td>SRS-ийн бүтэц</td>
+<td>complete</td>
+</tr>
+<tr class="even">
+<td>2.1 Product perspective</td>
+<td>USS-ийн одоогийн захиалгын процесст нэмэгдэнэ</td>
+<td>complete (<a href="w04-architecture.html">C4</a>)</td>
+</tr>
+<tr class="odd">
+<td>2.2 Product functions</td>
+<td>6 алхам</td>
+<td>complete</td>
+</tr>
+<tr class="even">
+<td>2.3 User characteristics</td>
+<td>3 persona</td>
+<td>complete (<a href="w01-persona.html">W1</a>)</td>
+</tr>
+<tr class="odd">
+<td>2.4 Constraints</td>
+<td>Тариф ба коэффициентыг USS тогтооно</td>
+<td>complete</td>
+</tr>
+<tr class="even">
+<td>2.5 Assumptions</td>
+<td>Коэффициент таамаг утга</td>
+<td>planned (USS дата)</td>
+</tr>
+<tr class="odd">
+<td>3.1 External interfaces</td>
+<td>REST API</td>
+<td>complete (<a href="w05-api.html">OpenAPI</a>)</td>
+</tr>
+<tr class="even">
+<td>3.2 Functional requirements</td>
+<td>15 FR</td>
+<td>complete</td>
+</tr>
+<tr class="odd">
+<td>3.3 Performance</td>
+<td>NFR-01</td>
+<td>complete</td>
+</tr>
+<tr class="even">
+<td>3.4 Design constraints</td>
+<td>Python, тохиргоо YAML-д</td>
+<td>complete</td>
+</tr>
+<tr class="odd">
+<td>3.5 Software attributes</td>
+<td>NFR-02..05</td>
+<td>complete</td>
+</tr>
+<tr class="even">
+<td>3.6 Other</td>
+<td>n-a: хууль эрх зүйн тусгай шаардлага байхгүй</td>
+<td>n-a</td>
+</tr>
+</tbody>
+</table>
+<h2 id="srs-хүрээний-charter">SRS хүрээний charter</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Оруулсан</th>
+<th>Хассан (шалтгаан)</th>
+<th>Хойшлуулсан</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>9 оролт, 6 алхмын тооцоо, задаргаа, захиалга үүсгэх</td>
+<td>ML-ээр үнэ таамаглах (дата хангалтгүй)</td>
+<td>QPay төлбөр</td>
+</tr>
+<tr class="even">
+<td>Тохиргоогоор тариф солих</td>
+<td>Газар дээрх үнэлгээ (зорилгын эсрэг)</td>
+<td>Цэвэрлэгч хуваарилах, үнэлгээ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="traceability-matrix-8-багана">Traceability matrix (8
+багана)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Source</th>
+<th>Owner</th>
+<th>Verification</th>
+<th>Dependency</th>
+<th>Risk</th>
+<th>Status</th>
+<th>Last reviewed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FR-01</td>
+<td>Сараа #3, загвар алхам 1</td>
+<td>Тэргэл</td>
+<td>Test</td>
+<td>—</td>
+<td>Бага</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="even">
+<td>FR-02</td>
+<td>Загвар алхам 1</td>
+<td>Тэргэл</td>
+<td>Test (хил)</td>
+<td>—</td>
+<td>Бага</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="odd">
+<td>FR-03</td>
+<td>Загвар алхам 2, сонголт 2</td>
+<td>Тэргэл</td>
+<td>Test</td>
+<td>FR-04</td>
+<td><strong>Өндөр</strong> (шалгалт #1)</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="even">
+<td>FR-04</td>
+<td>ISSA, загвар алхам 2</td>
+<td>Тэргэл</td>
+<td>Test</td>
+<td>FR-01</td>
+<td>Бага</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="odd">
+<td>FR-05</td>
+<td>Туяа #1</td>
+<td>Тэргэл</td>
+<td>Test</td>
+<td>FR-04</td>
+<td>Дунд (таамаг утга)</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="even">
+<td>FR-06</td>
+<td>Туяа #1</td>
+<td>Тэргэл</td>
+<td>Test</td>
+<td>FR-04</td>
+<td>Дунд</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="odd">
+<td>FR-07</td>
+<td>Загвар алхам 3</td>
+<td>Тэргэл</td>
+<td>Test</td>
+<td>FR-04</td>
+<td>Дунд</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="even">
+<td>FR-08</td>
+<td>Загвар алхам 3</td>
+<td>Тэргэл</td>
+<td>Test</td>
+<td>FR-04</td>
+<td>Дунд</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="odd">
+<td>FR-09</td>
+<td>Загвар алхам 3, Google Maps</td>
+<td>Тэргэл</td>
+<td>Test</td>
+<td>Maps</td>
+<td>Дунд</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="even">
+<td>FR-10</td>
+<td>Ганаа #2, загвар алхам 4</td>
+<td>Тэргэл</td>
+<td>Test</td>
+<td>FR-05..09</td>
+<td><strong>Өндөр</strong> (шалгалт #2, #3)</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="odd">
+<td>FR-11</td>
+<td>Туяа #2, загвар алхам 5</td>
+<td>Тэргэл</td>
+<td>Test</td>
+<td>—</td>
+<td>Бага</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="even">
+<td>FR-12</td>
+<td>Загвар алхам 5</td>
+<td>Тэргэл</td>
+<td>Test</td>
+<td>FR-10</td>
+<td>Бага</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="odd">
+<td>FR-13</td>
+<td>Загвар алхам 6</td>
+<td>Тэргэл</td>
+<td>Test</td>
+<td>FR-10..12</td>
+<td>Бага</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="even">
+<td>FR-14</td>
+<td>Сараа #3</td>
+<td>Тэргэл</td>
+<td>Inspection</td>
+<td>FR-13</td>
+<td>Бага</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="odd">
+<td>FR-15</td>
+<td>Сараа #1</td>
+<td>Тэргэл</td>
+<td>Test</td>
+<td>FR-13</td>
+<td>Дунд</td>
+<td>Planned</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="even">
+<td>NFR-01</td>
+<td>Сараа #1</td>
+<td>Тэргэл</td>
+<td>Analysis</td>
+<td>—</td>
+<td>Бага</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="odd">
+<td>NFR-02</td>
+<td>Сараа #2</td>
+<td>Тэргэл</td>
+<td>Test</td>
+<td>FR-14</td>
+<td>Бага</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="even">
+<td>NFR-03</td>
+<td>Ганаа #3</td>
+<td>Тэргэл</td>
+<td>Inspection</td>
+<td>—</td>
+<td>Бага</td>
+<td>Done</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="odd">
+<td>NFR-04</td>
+<td>Сараа #1</td>
+<td>Тэргэл</td>
+<td>Test (хэрэглэгч)</td>
+<td>—</td>
+<td>Дунд</td>
+<td>Planned</td>
+<td>2026-12-01</td>
+</tr>
+<tr class="even">
+<td>NFR-05</td>
+<td>Хууль, итгэл</td>
+<td>Тэргэл</td>
+<td>Inspection</td>
+<td>—</td>
+<td>Дунд</td>
+<td>Planned</td>
+<td>2026-12-01</td>
+</tr>
+</tbody>
+</table>
+</div></div><nav class="pnav"><a class="pn prev" href="w01-persona.html"><small>← Өмнөх</small>W1 · Persona ба уншигч</a><a class="pn next" href="w03-srs.html"><small>Дараах →</small>W3 · SRS v1.0</a></nav></main></div></body></html>

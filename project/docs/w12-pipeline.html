@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>W12 · Docs-as-code pipeline · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../team/w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../team/w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../../team/w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../index.html"><span class="fold">📂</span>USS үнийн санал</a><a class="t-sub" href="../calculator.html">🧮 Тооцоолуур</a><a class="t-sub" href="w01-persona.html">W1 · Persona ба уншигч</a><a class="t-sub" href="w02-srs-plan.html">W2 · SRS загвар ба traceability</a><a class="t-sub" href="w03-srs.html">W3 · SRS v1.0</a><a class="t-sub" href="w04-architecture.html">W4 · Архитектур</a><a class="t-sub" href="w05-api.html">W5 · API · OpenAPI 3.0</a><a class="t-sub" href="w06-code.html">W6 · Код ба docstring</a><a class="t-sub" href="w07-user-docs.html">W7 · Хэрэглэгчийн баримт</a><a class="t-sub" href="w09-dod-retro.html">W9 · DoD ба retrospective</a><a class="t-sub" href="w10-diagrams.html">W10 · Диаграмууд</a><a class="t-sub" href="w11-verify.html">W11 · Загварын шалгалт</a><a class="t-sub on" href="w12-pipeline.html">W12 · Docs-as-code pipeline</a><a class="t-sub" href="../sources/index.html">📚 Эх сурвалж</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="../index.html">Миний төсөл</a> / <b>W12 · Docs-as-code pipeline</b></div><div class="phead"><span class="tag proj">Төсөл</span> <b>USS үнийн санал</b> <span class="muted">· Rule-Based Price Quote</span></div><h1 class="ptitle"><span class="wk-badge">W12</span>Docs-as-code pipeline</h1><div class="box"><div class="box-h"><span>📝 <b>docs/w12-pipeline.md</b></span><span class="acts"><a class="btn" href="../files/uss-price-quote-repo.zip" download>Репо татах</a></span></div><div class="box-b markdown-body">
+<p><strong>Уншигч:</strong> хөгжүүлэгч. <strong>Зорилго:</strong>
+баримтыг код шиг шалгаж, автоматаар нийтлэх.</p>
+<p>Төслийн бүх баримт Markdown (<code>docs/</code>), диаграм Mermaid
+кодоор, API нь YAML-аар репод хадгалагдана.</p>
+<h2 id="бүтэц">Бүтэц</h2>
+<pre class="text"><code>uss-price-quote/
+├── uss_quote/          # код (W6)
+├── tests/              # тест
+├── openapi.yaml        # API (W5)
+├── docs/               # Markdown баримт (W1–W12)
+│   └── diagrams/       # Mermaid (.mmd) → SVG
+├── mkdocs.yml          # сайт
+├── .vale.ini           # хэв маягийн шалгалт
+└── .github/workflows/docs.yml</code></pre>
+<h2 id="pipeline-ийн-алхам">Pipeline-ийн алхам</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Алхам</th>
+<th>Команд</th>
+<th>Унавал</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Тест</td>
+<td><code>pytest --doctest-modules</code></td>
+<td>Merge хаагдана</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>API шалгах</td>
+<td><code>openapi-spec-validator openapi.yaml</code></td>
+<td>Merge хаагдана</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Диаграм</td>
+<td><code>mmdc -i *.mmd -o *.svg</code></td>
+<td>Merge хаагдана</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Сайт</td>
+<td><code>mkdocs build --strict</code></td>
+<td>Merge хаагдана</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Хэв маяг</td>
+<td><code>vale docs/</code></td>
+<td>Merge хаагдана</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Холбоос</td>
+<td><code>lychee --offline site/</code></td>
+<td>Merge хаагдана</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Нийтлэх</td>
+<td>GitHub Pages (зөвхөн <code>main</code>)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="локал-шалгалтын-үр-дүн">Локал шалгалтын үр дүн</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Алхам</th>
+<th>Үр дүн</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>pytest</td>
+<td>✅ 12 passed</td>
+</tr>
+<tr class="even">
+<td>openapi-spec-validator</td>
+<td>✅ алдаагүй</td>
+</tr>
+<tr class="odd">
+<td>mmdc</td>
+<td>✅ 5 SVG</td>
+</tr>
+<tr class="even">
+<td>mkdocs build --strict</td>
+<td>✅ сэрэмжлүүлэггүй</td>
+</tr>
+<tr class="odd">
+<td>vale</td>
+<td>✅ 12 файлд 0 алдаа</td>
+</tr>
+<tr class="even">
+<td>lychee --offline</td>
+<td>✅ 257 холбоос, 0 эвдэрсэн</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Локал үр дүн. GitHub Actions дээр хараахан ажиллуулаагүй.</p>
+</blockquote>
+<h2 id="ai-ашиглалтын-дүрэм">AI ашиглалтын дүрэм</h2>
+<p>AI нь зөвхөн ноорог бичнэ. Тоо, томьёо бүрийг тест эсвэл эх
+сурвалжаар шалгаж, <a href="w11-verify.html">W11</a>-д тэмдэглэнэ. AI-ийн
+ноорог шууд <code>main</code> руу нэгтгэгдэхгүй.</p>
+</div></div><nav class="pnav"><a class="pn prev" href="w11-verify.html"><small>← Өмнөх</small>W11 · Загварын шалгалт</a><a class="pn next" href="../sources/index.html"><small>Дараах →</small>📚 Эх сурвалж</a></nav></main></div></body></html>

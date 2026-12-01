@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rule_based_price_quote.docx · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../team/w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../team/w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../../team/w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../index.html"><span class="fold">📂</span>USS үнийн санал</a><a class="t-sub" href="../calculator.html">🧮 Тооцоолуур</a><a class="t-sub" href="../docs/w01-persona.html">W1 · Persona ба уншигч</a><a class="t-sub" href="../docs/w02-srs-plan.html">W2 · SRS загвар ба traceability</a><a class="t-sub" href="../docs/w03-srs.html">W3 · SRS v1.0</a><a class="t-sub" href="../docs/w04-architecture.html">W4 · Архитектур</a><a class="t-sub" href="../docs/w05-api.html">W5 · API · OpenAPI 3.0</a><a class="t-sub" href="../docs/w06-code.html">W6 · Код ба docstring</a><a class="t-sub" href="../docs/w07-user-docs.html">W7 · Хэрэглэгчийн баримт</a><a class="t-sub" href="../docs/w09-dod-retro.html">W9 · DoD ба retrospective</a><a class="t-sub" href="../docs/w10-diagrams.html">W10 · Диаграмууд</a><a class="t-sub" href="../docs/w11-verify.html">W11 · Загварын шалгалт</a><a class="t-sub" href="../docs/w12-pipeline.html">W12 · Docs-as-code pipeline</a><a class="t-sub on" href="index.html">📚 Эх сурвалж</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="../index.html">Миний төсөл</a> / <a href="index.html">Эх сурвалж</a> / <b>Rule_based_price_quote.docx</b></div><div class="phead"><span class="tag proj">Төсөл</span> <b>USS үнийн санал</b> <span class="muted">· Rule-Based Price Quote</span></div><div class="box"><div class="box-h"><span>📄 <b>Rule_based_price_quote.docx</b></span><span class="acts"><a class="btn" href="../files/Rule_based_price_quote.docx" download>Татах</a></span></div><div class="box-b markdown-body"><p><strong>USS Цэвэрлэгээний компаниас дараах өгөгдлийг
+авах:</strong></p>
+<ul>
+<li><p>Сүүлийн N захиалга</p></li>
+<li><p>Үнэ</p></li>
+<li><p>м²</p></li>
+<li><p>Өрөөний тоо</p></li>
+<li><p>Цэвэрлэгээний төрөл</p></li>
+<li><p>Цаг зарцуулсан хугацаа</p></li>
+<li><p>Хэдэн ажилтан ажилласан</p></li>
+<li><p>Байршил</p></li>
+<li><p>Нэмэлт үйлчилгээ</p></li>
+</ul>
+<p><strong>Алхам 1 — Хэрэглэгчээс цуглуулах мэдээлэл:</strong></p>
+<ul>
+<li><p>Үйлчилгээний төрөл – Энгийн / Их цэвэрлэгээ / Нүүлгэлт / Засварын
+дараах / Цонх / Гал тогоо / 00 гэсэн 7 сонголт</p></li>
+<li><p>Талбай м2</p></li>
+<li><p>Орон сууцны төрөл</p></li>
+<li><p>Өрөөний тоо ( Унтлаганы өрөө + угаалгын өрөө</p></li>
+<li><p>Бохирдол</p></li>
+<li><p>Тэжээвэр амьтан</p></li>
+<li><p>Давтамж</p></li>
+<li><p>Хаяг</p></li>
+<li><p>Огноо</p></li>
+</ul>
+<p><strong>Алхам 2 — Цэвэрлэгээний үндсэн цагийг тооцоолох</strong></p>
+<p><strong>ISSA (Worldwide Cleaning Industry Association)</strong> нь
+цэвэрлэгээ, ариун цэвэр, facility management-ийн салбарын дэлхийн
+хэмжээний холбоо юм. Цэвэрлэгээний салбарын шилдэг туршлага,
+стандартуудыг боловсруулдаг.</p>
+<p>Уг холбооны аргачлалд цэвэрлэгээ хийхэд хэдэн цаг хэрэгтэй вэ? Гэсэн
+асуултад хариулах ёстой. Уг холбооны аргачлалын дагуу</p>
+<p><strong>Cleaning Time</strong> = Workload / Production Rate</p>
+<ul>
+<li><p>Шал, өрөө, оффис гэх мэт талбайгаар хэмжигдэх ажлуудад м2-р
+тооцдог:</p>
+<ul>
+<li><p>Minutes = (Square Feet ÷ Production Rate) × 60 = 1,000 sq ft ÷
+5,355 sq ft/hr × 60<br />
+= 11.2 минут</p></li>
+</ul></li>
+<li><p>Fixture based – суултуур, толь, угаалтуур цэвэрлэх</p>
+<ul>
+<li><p>10 fixtures × 3 minutes = 30 minutes</p></li>
+</ul></li>
+</ul>
+<p>Бид USS дата дээр үндэслэн нэг цагт хэдэн м2-г цэвэрлэх боломжтой
+production rate-г тооцоолох боломжтой.</p>
+<table>
+<colgroup>
+<col style="width: 48%" />
+<col style="width: 51%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Service Type</strong></th>
+<th><strong>Production Rate (m²/цаг)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Энгийн цэвэрлэгээ</td>
+<td><mark>35</mark></td>
+</tr>
+<tr class="even">
+<td>Хүнд цэвэрлэгээ</td>
+<td><mark>20</mark></td>
+</tr>
+<tr class="odd">
+<td>Нүүлтийн дараах цэвэрлэгээ</td>
+<td><mark>15</mark></td>
+</tr>
+<tr class="even">
+<td>Барилгын дараах цэвэрлэгээ</td>
+<td><mark>10</mark></td>
+</tr>
+<tr class="odd">
+<td>Цонх угаах</td>
+<td><mark>6 windows/цаг</mark></td>
+</tr>
+<tr class="even">
+<td>Гал тогооны гүн цэвэрлэгээ</td>
+<td><mark>1 kitchen/цаг</mark></td>
+</tr>
+<tr class="odd">
+<td>Ванны гүн цэвэрлэгээ</td>
+<td><mark>2 bathrooms/цаг</mark></td>
+</tr>
+</tbody>
+</table>
+<p>Манай тохиолдолд цэвэрлэгээний үндсэн цагийг тооцоолох дараах 2
+options байна.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Зөвхөн м2-д суурилсан</th>
+<th>Үндсэн м2 + өрөөний нэмэгдэл /унтлагын өрөө 20 минут, ванны өрөө 30
+минут/</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td colspan="2">Жишээ: 80 м2, 2 унтлагын өрөө, 2 банны өрөөтэй</td>
+</tr>
+<tr class="even">
+<td>80/35 = 2.29 цаг</td>
+<td>80/35 = 2.29 + 3*0.20 + 2*0.30 = 3.49 цаг</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Алхам 3 — Цагийг тухайн гэрийн нөхцөлд тааруулан нэмж
+тохируулах</strong></p>
+<p>Цаг × Бохирдол × Тэжээвэр амьтан × Орон сууцны төрөл× Яаралтай эсэх ×
+Хаягийн алслагдалт</p>
+<p>Үнэ нэмэгдэх хүчин зүйлс:</p>
+<table>
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 25%" />
+<col style="width: 47%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Хүчин зүйл</strong></th>
+<th><strong>Үнэ нэмэгдэх</strong></th>
+<th><strong>Логик</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Бохирдлын түвшин</strong></td>
+<td><mark>0-50%</mark></td>
+<td>Их бохирдсон гэр илүү цаг шаарддаг</td>
+</tr>
+<tr class="even">
+<td><strong>Тэжээвэр амьтан</strong></td>
+<td><mark>0-15%</mark></td>
+<td>Үс, бохирдол нэмэгдэнэ</td>
+</tr>
+<tr class="odd">
+<td><strong>Орон сууцны төрөл</strong></td>
+<td><mark>0-15%</mark></td>
+<td>Хаус: олон давхар</td>
+</tr>
+<tr class="even">
+<td><strong>Яаралтай захиалга</strong></td>
+<td><mark>0-50%</mark></td>
+<td>Яаралтай захиалга нэмэгдэлтэй</td>
+</tr>
+<tr class="odd">
+<td><strong>Хаягийн алслагдалт</strong></td>
+<td><mark>0-20%</mark></td>
+<td>Хан-Уул дүүрэг → Налайх руу</td>
+</tr>
+</tbody>
+</table>
+<p>Бид USS дата дээр үндэслэн эсвэл тэдний хүссэнээр үнэ нэмэгдэх
+multiplier-г тооцоолох боломжтой.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Зөвхөн м2-д суурилсан</th>
+<th>Үндсэн м2 + өрөөний нэмэгдэл /унтлагын өрөө 20 минут, ванны өрөө 30
+минут/</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td colspan="2">Жишээ: 80 м2, 2 унтлагын өрөө, 2 банны өрөөтэй</td>
+</tr>
+<tr class="even">
+<td>80/35 = 2.29 цаг</td>
+<td>80/35 = 2.29 + 3*0.20 + 2*0.30 = 3.49 цаг</td>
+</tr>
+<tr class="odd">
+<td colspan="2">Нэмэгдэл жишээ: Бохирдлын түвшин дунд – 1.25, 1 мууртай
+– 1.15, apartment, scheduled, төвийн бүсэд</td>
+</tr>
+<tr class="even">
+<td>2.29*1.25*1.15 = 3.29 цаг</td>
+<td>3.49*1.25*1.15 = 5 цаг</td>
+</tr>
+<tr class="odd">
+<td>3.29*25000 = 82250 төг</td>
+<td>5*25000 = 125000 төг</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Алхам 4 — Үндсэн үнэ тооцоолох</strong></p>
+<p>Үнэ = Тааруулсан цаг × <mark>25,000₮ (нэг цэвэрлэгчийн нэг цагийн
+зардал)</mark></p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 15%" />
+<col style="width: 51%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Бүрэлдэхүүн</strong></th>
+<th><strong>Эзлэх хувь</strong></th>
+<th><strong>Утга</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Цэвэрлэгчийн цалин</td>
+<td><mark>56%</mark></td>
+<td><mark>14,300₮ (burdened labor — таx, ndsh-тэй)</mark></td>
+</tr>
+<tr class="even">
+<td>Бодис, материал</td>
+<td><mark>3%</mark></td>
+<td><mark>750₮ (саван, бээлий, шил арчигч)</mark></td>
+</tr>
+<tr class="odd">
+<td>Үйл ажиллагааны зардал</td>
+<td><mark>16%</mark></td>
+<td><mark>4,000₮ (тээвэр, оффис, маркетинг)</mark></td>
+</tr>
+<tr class="even">
+<td>Компанийн ашиг</td>
+<td><mark>25%</mark></td>
+<td><mark>Sustainable бизнесийн норм</mark></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Эх сурвалж:</strong> Universal Service Pricing Formula (Labor
++ Materials + Overhead) / (1 − Margin).</p>
+<p>Бид USS -н тооцдог нэг цэвэрлэгчийн нэг цагийн зардалд үндэслэнэ.</p>
+<p><strong>Үндсэн үнийн жишээ хүснэгт (энгийн цэвэрлэгээ):</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 15%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Талбай</strong></th>
+<th><strong>Цаг</strong></th>
+<th><strong>Үндсэн үнэ</strong></th>
+<th><strong>Цаг</strong></th>
+<th><strong>Үндсэн үнэ</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>80 м² (3 өрөө) – үндсэн</td>
+<td>2.3 цаг</td>
+<td>57,000₮</td>
+<td>3.5 цаг</td>
+<td>87,000₮</td>
+</tr>
+<tr class="even">
+<td><p>+ бохирдлын түвшин – дунд</p>
+<p>+ 1 мууртай</p></td>
+<td>3.29 цаг</td>
+<td>82,000 ₮</td>
+<td>5 цаг</td>
+<td>125,000 ₮</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Алхам 5 — Хямдрал болон нэмэлт үйлчилгээ</strong></p>
+<ul>
+<li><p>Давтан захиалгын хямдрал 5–15% (долоо хоног / 2 долоо хоног / сар
+бүр)</p></li>
+<li><p>Нэмэлт: хөргөгч 25к, цонх 5к, балкон 15к, угаалга 15к гэх
+мэт</p></li>
+</ul>
+<p><strong>Нэмэлт үйлчилгээ (Add-ons)- Цэвэрлэгээний үндсэн ажилд
+орохгүй боловч хүсвэл нэмж захиалж болох тогтсон үнэтэй
+үйлчилгээ:</strong></p>
+<table>
+<colgroup>
+<col style="width: 61%" />
+<col style="width: 17%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Нэмэлт үйлчилгээ</strong></th>
+<th><strong>Үнэ</strong></th>
+<th><strong>Нэмэх цаг</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Хөргөгчийн доторх цэвэрлэгээ</td>
+<td><mark>25,000₮</mark></td>
+<td><mark>+30 мин</mark></td>
+</tr>
+<tr class="even">
+<td>Зуухны доторх цэвэрлэгээ</td>
+<td><mark>20,000₮</mark></td>
+<td><mark>+30 мин</mark></td>
+</tr>
+<tr class="odd">
+<td>Тавиурын доторх цэвэрлэгээ</td>
+<td><mark>20,000₮</mark></td>
+<td><mark>+30 мин</mark></td>
+</tr>
+<tr class="even">
+<td>Цонх (1 цонх)</td>
+<td><mark>5,000₮</mark></td>
+<td><mark>+10 мин</mark></td>
+</tr>
+<tr class="odd">
+<td>Балкон</td>
+<td><mark>15,000₮</mark></td>
+<td><mark>+30 мин</mark></td>
+</tr>
+<tr class="even">
+<td>Хивс цэвэрлэгээ (1 м²)</td>
+<td><mark>8,000₮</mark></td>
+<td><mark>—</mark></td>
+</tr>
+<tr class="odd">
+<td>Хувцас угаах + индүүдэх (1 ачаа)</td>
+<td><mark>15,000₮</mark></td>
+<td><mark>+1 цаг</mark></td>
+</tr>
+<tr class="even">
+<td>Эйр кондишн (1 ширхэг)</td>
+<td><mark>25,000₮</mark></td>
+<td><mark>+30 мин</mark></td>
+</tr>
+</tbody>
+</table>
+<p>Бид USS -н датанд үндэслэн нэмэлт үйлчилгээнүүдийн үнийг тооцоолох
+боломжтой.</p>
+<p><strong>Алхам 6 —</strong>Эцсийн үнэ хэрэглэгчдэд харагдана.</p>
+<p><strong>Үнэ тогтоохдоо</strong></p>
+<p>Эцсийн үнэ = (Цэвэрлэгээний үндсэн цаг × Нэмэлт тохируулга × Нэг
+цэвэрлэгчийн нэг цагийн зардал) + Нэмэлт үйлчилгээ – Давтамжийн
+хямдрал</p>
+</div></div></main></div></body></html>

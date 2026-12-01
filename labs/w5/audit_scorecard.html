@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>audit_scorecard.md · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item on" href="index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../team/w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../team/w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../../team/w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="work.html">Week 5 · OpenAPI ба кодын жишээ</a> / <b>audit_scorecard.md</b></div><div class="box"><div class="box-h"><span>📝 <b>audit_scorecard.md</b></span><span class="acts"><a class="btn" href="files/audit_scorecard.md" download>Татах</a></span></div><div class="box-b markdown-body"><h1 id="кодын-жишээний-аудитын-хүснэгт-bhatti-ийн-5-зарчим">Кодын
+жишээний аудитын хүснэгт (Bhatti-ийн 5 зарчим)</h1>
+<p>Оноо: 1-ээс 5 одоор.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Кодын жишээ</th>
+<th>Explained</th>
+<th>Concise</th>
+<th>Clear</th>
+<th>Usable</th>
+<th>Trustworthy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>POST /v1/pets/upload-photo</td>
+<td>5★</td>
+<td>5★</td>
+<td>5★</td>
+<td>5★</td>
+<td>3★</td>
+</tr>
+<tr class="even">
+<td>POST /v1/audio/translate-bark</td>
+<td>5★</td>
+<td>5★</td>
+<td>5★</td>
+<td>5★</td>
+<td>3★</td>
+</tr>
+<tr class="odd">
+<td>POST /v1/webhooks/subscribe</td>
+<td>5★</td>
+<td>5★</td>
+<td>5★</td>
+<td>5★</td>
+<td>3★</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Дундаж оноо: (5+5+5+5+3) / 5 = 4.6 / 5.0 (92%)</strong>.
+Шаардлага болох 4.0-ээс өндөр.</p>
+<h2 id="оноо-өгсөн-шалтгаан">Оноо өгсөн шалтгаан</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Зарчим</th>
+<th>Юу хийсэн</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Explained</td>
+<td>Жишээ бүрийн өмнө 1-2 өгүүлбэрээр юу хийдэг, ямар оролт хэрэгтэйг
+бичсэн.</td>
+</tr>
+<tr class="even">
+<td>Concise</td>
+<td><code>import</code> болон тохиргооны кодыг хасч, зөвхөн хүсэлт
+илгээх хэсгийг үлдээсэн.</td>
+</tr>
+<tr class="odd">
+<td>Clear</td>
+<td><code>auth_token</code>, <code>pet_response</code>,
+<code>bark_response</code> зэрэг тодорхой нэр ашигласан.</td>
+</tr>
+<tr class="even">
+<td>Usable</td>
+<td><code>foo</code>, <code>bar</code>, <code>test</code> ашиглаагүй.
+<code>corgi_98231</code>, <code>einstein.jpg</code>,
+<code>hooks.example.mn</code> гэх мэт бодит утга ашигласан.</td>
+</tr>
+<tr class="odd">
+<td>Trustworthy</td>
+<td>Хариуг спекийн жишээнээс авсан. Сервер жишээ тул бодит хүсэлт илгээж
+шалгаагүй. Иймээс 5★ биш 3★ өгсөн.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="trustworthy-г-5-болгох-арга">Trustworthy-г 5★ болгох арга</h2>
+<ol type="1">
+<li>Жинхэнэ эсвэл mock сервер асаах.</li>
+<li>Жишээ бүрийг ажиллуулж, бодит хариуг <code>code_samples.md</code>
+дотор солих.</li>
+<li>Webhook жишээн дээр статус 201 гарсныг баталгаажуулах.</li>
+<li>Бонус (+10%): нэг жишээг <code>pytest</code> болгож CI-д
+холбох.</li>
+</ol>
+</div></div></main></div></body></html>

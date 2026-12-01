@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>W7 · Хэрэглэгчийн баримт · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../team/w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../team/w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../../team/w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../index.html"><span class="fold">📂</span>USS үнийн санал</a><a class="t-sub" href="../calculator.html">🧮 Тооцоолуур</a><a class="t-sub" href="w01-persona.html">W1 · Persona ба уншигч</a><a class="t-sub" href="w02-srs-plan.html">W2 · SRS загвар ба traceability</a><a class="t-sub" href="w03-srs.html">W3 · SRS v1.0</a><a class="t-sub" href="w04-architecture.html">W4 · Архитектур</a><a class="t-sub" href="w05-api.html">W5 · API · OpenAPI 3.0</a><a class="t-sub" href="w06-code.html">W6 · Код ба docstring</a><a class="t-sub on" href="w07-user-docs.html">W7 · Хэрэглэгчийн баримт</a><a class="t-sub" href="w09-dod-retro.html">W9 · DoD ба retrospective</a><a class="t-sub" href="w10-diagrams.html">W10 · Диаграмууд</a><a class="t-sub" href="w11-verify.html">W11 · Загварын шалгалт</a><a class="t-sub" href="w12-pipeline.html">W12 · Docs-as-code pipeline</a><a class="t-sub" href="../sources/index.html">📚 Эх сурвалж</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="../index.html">Миний төсөл</a> / <b>W7 · Хэрэглэгчийн баримт</b></div><div class="phead"><span class="tag proj">Төсөл</span> <b>USS үнийн санал</b> <span class="muted">· Rule-Based Price Quote</span></div><h1 class="ptitle"><span class="wk-badge">W7</span>Хэрэглэгчийн баримт</h1><div class="box"><div class="box-h"><span>📝 <b>docs/w07-user-docs.md</b></span><span class="acts"><a class="btn" href="../files/uss-price-quote-repo.zip" download>Репо татах</a></span></div><div class="box-b markdown-body">
+<p><strong>Уншигч:</strong> хэрэглэгч (Сараа) ба USS менежер (Ганаа).
+<strong>Зорилго:</strong> үнэ авах, тохиргоо солих.</p>
+<h2 id="заавар--анхны-үнээ-2-минутад-авах">Заавар · Анхны үнээ 2 минутад
+авах</h2>
+<p><strong>Урьдчилсан нөхцөл:</strong> гэрийнхээ талбай (м²) ба өрөөний
+тоог мэдэх.</p>
+<ol type="1">
+<li><a
+href="../calculator.html">Тооцоолуурыг</a>
+нээнэ.</li>
+<li><strong>Үйлчилгээний төрөл</strong>-өөс «Энгийн цэвэрлэгээ»-г
+сонгоно.</li>
+<li><strong>Талбай</strong>-д <code>80</code> гэж бичнэ.</li>
+<li><strong>Унтлагын өрөө</strong> <code>2</code>, <strong>угаалгын
+өрөө</strong> <code>2</code> гэж бичнэ.</li>
+<li><strong>Бохирдол</strong>-оос «Дунд»-ыг сонгоно.</li>
+<li><strong>Тэжээвэр амьтан</strong>-аас «1 ширхэг»-ийг сонгоно.</li>
+<li><strong>Хэзээ</strong> ба <strong>байршил</strong>-ыг сонгоно.</li>
+<li>Доор гарсан <strong>эцсийн үнэ</strong> ба 6 алхмын задаргааг
+уншина.</li>
+</ol>
+<p><strong>Үр дүн:</strong> 142,000₮, ойролцоогоор 5 цаг 41 минут.</p>
+<h2 id="хэрхэн-хийх-1--хөргөгч-цонх-нэмэх">«Хэрхэн хийх» 1 · Хөргөгч,
+цонх нэмэх</h2>
+<p>Цэвэрлэгээнд хөргөгчийн дотор эсвэл цонх нэмэх бол:</p>
+<ol type="1">
+<li><strong>Нэмэлт үйлчилгээ</strong> хэсгээс «Хөргөгчийн дотор»-ыг
+чагтална.</li>
+<li>«Цонх»-ыг чагтлаад тоог нь бичнэ.</li>
+</ol>
+<p><strong>Шалгах:</strong> задаргааны 4-р алхамд «+35,000₮» (хөргөгч +
+2 цонх) харагдана.</p>
+<h2 id="хэрхэн-хийх-2--тогтмол-захиалгын-хямдрал-авах">«Хэрхэн хийх» 2 ·
+Тогтмол захиалгын хямдрал авах</h2>
+<p>Долоо хоног, 2 долоо хоног эсвэл сар бүр цэвэрлүүлэх бол:</p>
+<ol type="1">
+<li><strong>Давтамж</strong>-аас хүссэн хугацааг сонгоно.</li>
+</ol>
+<p><strong>Шалгах:</strong> задаргааны 5-р алхамд хямдрал (5%, 10% эсвэл
+15%) хасагдсан байна.</p>
+<h2 id="хэрхэн-хийх-3--тарифаа-өөрчлөх-uss-менежер">«Хэрхэн хийх» 3 ·
+Тарифаа өөрчлөх (USS менежер)</h2>
+<p>Цагийн тариф эсвэл коэффициент өөрчлөгдвөл:</p>
+<ol type="1">
+<li><code>uss_quote/config.py</code> файлыг нээнэ.</li>
+<li><code>HOURLY_RATE</code> эсвэл <code>MULTIPLIERS</code> доторх утгыг
+солино.</li>
+<li><code>python -m pytest</code> ажиллуулна.</li>
+</ol>
+<p><strong>Шалгах:</strong> тест улаан болбол тестийн хүлээгдэж буй
+үнийг шинэ тарифтай тааруулна.</p>
+<h2 id="лавлах--тохиргооны-утгууд">Лавлах · Тохиргооны утгууд</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Нэр</th>
+<th>Утга</th>
+<th>Тайлбар</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Тариф</td>
+<td>25,000₮/цаг</td>
+<td>Нэг цэвэрлэгчийн нэг цаг</td>
+</tr>
+<tr class="even">
+<td>Энгийн / Их / Нүүлгэлт / Засварын дараах</td>
+<td>35 / 20 / 15 / 10 м²/цаг</td>
+<td>Production rate</td>
+</tr>
+<tr class="odd">
+<td>Цонх / Гал тогоо / 00</td>
+<td>6 / 1 / 2 ширхэг/цаг</td>
+<td>Production rate</td>
+</tr>
+<tr class="even">
+<td>Унтлагын / угаалгын өрөө</td>
+<td>+20 / +30 мин</td>
+<td>Өрөөний нэмэгдэл</td>
+</tr>
+<tr class="odd">
+<td>Бохирдол</td>
+<td>×1.0 / 1.25 / 1.5</td>
+<td>Бага / дунд / өндөр</td>
+</tr>
+<tr class="even">
+<td>Тэжээвэр амьтан</td>
+<td>×1.0 / 1.15</td>
+<td>Байхгүй / байгаа</td>
+</tr>
+<tr class="odd">
+<td>Орон сууц</td>
+<td>×1.0 / 1.15</td>
+<td>Байр / хаус</td>
+</tr>
+<tr class="even">
+<td>Яаралтай</td>
+<td>×1.0 / 1.25 / 1.5</td>
+<td>Төлөвлөсөн / маргааш / өнөөдөр</td>
+</tr>
+<tr class="odd">
+<td>Байршил</td>
+<td>×1.0 / 1.1 / 1.2</td>
+<td>Төв / зах / алслагдсан</td>
+</tr>
+<tr class="even">
+<td>Давтамж</td>
+<td>0 / 5 / 10 / 15%</td>
+<td>Нэг удаа / сар / 2 долоо хоног / долоо хоног</td>
+</tr>
+</tbody>
+</table>
+<p>API-ийн лавлах: <a href="w05-api.html">W5</a>.</p>
+<h2 id="microcopy--3-засвар">Microcopy · 3 засвар</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Цэг</th>
+<th>Өмнө</th>
+<th>Дараа</th>
+<th>Үг</th>
+<th>Дүрэм</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Алдааны мессеж</td>
+<td>«Invalid input: area_m2 out of range»</td>
+<td>«Талбай 1–1000 м² байх ёстой. Тоогоо шалгана уу.»</td>
+<td>5 → 7</td>
+<td>Юу болсон + юу хийх; мэргэжлийн үггүй</td>
+</tr>
+<tr class="even">
+<td>Хоосон төлөв</td>
+<td>«—»</td>
+<td>«Талбайгаа оруулахад үнэ энд гарна.»</td>
+<td>1 → 5</td>
+<td>Хоосон төлөвт 1 өгүүлбэр, 1 үйлдэл</td>
+</tr>
+<tr class="odd">
+<td>Цэвэрлэгч завгүй</td>
+<td>«409 slot_taken»</td>
+<td>«Энэ цагт цэвэрлэгч завгүй байна. Өөр цаг сонгоно уу.»</td>
+<td>2 → 8</td>
+<td>Үр дагавар + сэргээх үйлдэл</td>
+</tr>
+</tbody>
+</table>
+</div></div><nav class="pnav"><a class="pn prev" href="w06-code.html"><small>← Өмнөх</small>W6 · Код ба docstring</a><a class="pn next" href="w09-dod-retro.html"><small>Дараах →</small>W9 · DoD ба retrospective</a></nav></main></div></body></html>

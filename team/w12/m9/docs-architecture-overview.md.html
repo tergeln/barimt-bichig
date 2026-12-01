@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>docs/architecture/overview.md · barimt-bichig</title><link rel="stylesheet" href="../../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item on" href="../index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../../project/index.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../../index.html">barimt-bichig</a> / <a href="../work.html">Week 12 · M9 Docs-as-Code</a> / <a href="index.html">M9_docs_as_code</a> / <b>docs/architecture/overview.md</b></div><div class="box"><div class="box-h"><span>📝 <b>docs/architecture/overview.md</b></span><span class="acts"><a class="btn" href="../files/_M9_docs_as_code/docs/architecture/overview.md" download>Татах</a></span></div><div class="box-b markdown-body"><h1 id="архитектурын-тойм">Архитектурын тойм</h1>
+<h2 id="модулийн-бүтэц">Модулийн бүтэц</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Файл</th>
+<th>Үүрэг</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>kitchen/__init__.py</code></td>
+<td>Нийтийн API-г экспортлоно: <code>InventoryManager</code>,
+<code>InventoryItem</code>, <code>OutOfStockError</code>,
+<code>UnknownItemError</code></td>
+</tr>
+<tr class="even">
+<td><code>kitchen/inventory.py</code></td>
+<td>Агуулахын логик. Өгөгдлийг санах ойд (<code>dict</code>) хадгална;
+өгөгдлийн сан, файл ашиглахгүй</td>
+</tr>
+<tr class="odd">
+<td><code>tests/test_ai_hallucinations.py</code></td>
+<td>AI-ийн docstring дахь ghost API-г илрүүлэх тест</td>
+</tr>
+<tr class="even">
+<td><code>docs/source/</code></td>
+<td>Sphinx autodoc тохиргоо (docstring лавлах)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="классын-диаграм">Классын диаграм</h2>
+<p>Эх файл: <code>class-diagram.mmd</code></p>
+<pre class="mermaid"><code>classDiagram
+    class InventoryManager {
+        -dict~str, InventoryItem~ _items
+        +add_item(name, quantity, unit, min_level=0.0) InventoryItem
+        +get_item(name) InventoryItem
+        +consume(name, amount) float
+        +low_stock() list~InventoryItem~
+        -_normalize(name)$ str
+    }
+    class InventoryItem {
+        +str name
+        +float quantity
+        +str unit
+        +float min_level = 0.0
+    }
+    class UnknownItemError
+    class OutOfStockError
+    KeyError &lt;|-- UnknownItemError
+    ValueError &lt;|-- OutOfStockError
+    InventoryManager &quot;1&quot; o-- &quot;*&quot; InventoryItem
+    InventoryManager ..&gt; UnknownItemError : шиднэ
+    InventoryManager ..&gt; OutOfStockError : шиднэ</code></pre>
+<h2 id="шийдвэрүүд">Шийдвэрүүд</h2>
+<ul>
+<li><strong>Санах ойд хадгалах:</strong> Одоогийн хувилбар нь
+хадгалалтгүй. Програм дуусахад өгөгдөл устна.</li>
+<li><strong>Нэр нормчлол:</strong> <code>strip().casefold()</code>.
+Дэлгэрэнгүй: шаардлага
+FR-04.</li>
+</ul>
+<p>Баримт бичгийн pipeline-ийн бүтцийг docs-as-code pipeline хуудаснаас харна
+уу.</p>
+</div></div></main></div></body></html>

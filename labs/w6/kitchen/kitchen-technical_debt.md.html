@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>kitchen/technical_debt.md · barimt-bichig</title><link rel="stylesheet" href="../../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item on" href="../index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../../team/w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../../team/w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../../team/w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../../../team/w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../../project/index.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../../index.html">barimt-bichig</a> / <a href="../work.html">Week 6 · GitLab ба кодын баримтжуулалт</a> / <a href="index.html">kitchen</a> / <b>kitchen/technical_debt.md</b></div><div class="box"><div class="box-h"><span>📝 <b>kitchen/technical_debt.md</b></span><span class="acts"><a class="btn" href="../files/_kitchen/kitchen/technical_debt.md" download>Татах</a></span></div><div class="box-b markdown-body"><h1 id="техникийн-өр-todofixme--gitlab-issues-us-64">Техникийн өр:
+TODO/FIXME → GitLab Issues (US-6.4)</h1>
+<p>Шалгах команд: <code>grep -rnE "TODO|FIXME" kitchen/</code></p>
+<table>
+<thead>
+<tr class="header">
+<th>Хуучин коммент</th>
+<th>GitLab Issue</th>
+<th>Шинэ формат</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code># TODO: нэр нормчлол сайжруулах</code></td>
+<td><strong>#12</strong> «Кирилл/латин галиг нэгтгэх»</td>
+<td><code># TODO(#12): Кирилл/латин галигийг нэгтгэх…</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Issue #12 загвар (GitLab дээр үүсгэх):</strong></p>
+<ul>
+<li><strong>Гарчиг:</strong> Нэр нормчлолд кирилл/латин галиг
+дэмжих</li>
+<li><strong>Тайлбар:</strong> <code>InventoryManager._normalize</code>
+одоо зөвхөн <code>casefold()</code> хийдэг. «Guril» ба «Гурил» ижил гэж
+тооцогдохгүй.</li>
+<li><strong>Хүлээгдэх үр дүн:</strong> Галигийн хүснэгтээр нормчилдог,
+тестүүд нэмэгдсэн.</li>
+<li><strong>Labels:</strong> <code>tech-debt</code>,
+<code>inventory</code> · <strong>Sprint:</strong> 7</li>
+</ul>
+<blockquote>
+<p>⚠️ <code>#12</code> нь жишээ дугаар. GitLab дээр Issue үүсгэсний
+дараа бодит дугаараар <code>kitchen/inventory.py</code> дахь коммент
+болон энэ хүснэгтийг солино.</p>
+</blockquote>
+</div></div></main></div></body></html>

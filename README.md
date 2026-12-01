@@ -1,3 +1,35 @@
 # barimt-bichig
 
-ICSI438 хийсэн ажил: https://tergeln.github.io/barimt-bichig/
+ICSI438 Программ хангамжийн төслийн баримт бичиг · Монгол Улсын Их Сургууль
+Н.Тэргэл (23b1num0048) · Багш: Ph.D. Батням Баттулга
+
+**Сайт:** https://tergeln.github.io/barimt-bichig/
+
+## Бүтэц
+
+```text
+barimt-bichig/
+├── index.html          # нүүр хуудас
+├── labs/               # лабораторийн даалгавар (өөрөө хийсэн)
+│   └── w1 … w7/
+│       ├── index.html  # 📋 Даалгавар: юу хийх ёстой байсан
+│       ├── work.html   # ✅ Хийсэн ажил
+│       ├── *.html      # тайлан бүр хуудас хэлбэрээр
+│       └── files/      # эх файлууд (docx, pdf, md, zip)
+├── team/               # багийн даалгавар (w9 … w12), бүтэц нь labs/-тай ижил
+├── project/            # миний төсөл: USS үнийн санал
+│   ├── index.html      # тойм
+│   ├── calculator.html # үнийн тооцоолуур
+│   ├── docs/           # W1–W12 баримтууд
+│   ├── diagrams/       # C4, sequence, ER, BPMN (SVG)
+│   ├── sources/        # эх сурвалж (загвар, судалгаа, ISSA)
+│   └── files/          # татах файлууд, кодын репо (zip)
+├── handouts/           # багшийн даалгаврын бичгүүд
+└── assets/             # нийтлэг CSS, зураг
+```
+
+| Ангилал | Тоо | Хаана |
+|---|---|---|
+| Лаб | 7 | `labs/w1` … `labs/w7` |
+| Баг | 4 | `team/w9` … `team/w12` |
+| Төсөл | 1 | `project/` |

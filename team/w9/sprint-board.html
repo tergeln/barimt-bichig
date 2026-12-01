@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>sprint-board.md · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item on" href="index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="work.html">Week 9 · Mini-Sprint: ADR, DoD, Retro</a> / <b>sprint-board.md</b></div><div class="box"><div class="box-h"><span>📝 <b>sprint-board.md</b></span><span class="acts"><a class="btn" href="files/sprint-board.md" download>Татах</a></span></div><div class="box-b markdown-body"><h1 id="sprint-самбар--week-09-mini-sprint-icsi438">Sprint самбар — Week
+09 Mini-Sprint (ICSI438)</h1>
+<p><strong>Төсөл:</strong> Caipora Labs / USS — Агуулах, бараа
+материалын автоматжуулалт (баримт таних хэсэг) <strong>Огноо:</strong>
+2026-10-20</p>
+<h2 id="1-багийн-үүрэг-role-matrix">1. Багийн үүрэг (Role matrix)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Үүрэг</th>
+<th>Хариуцах зүйл</th>
+<th>Нэр</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Product Owner (PO)</td>
+<td>Баримтжуулалтын хамрах хүрээ, ач холбогдлын дараалал, Sprint
+Review-д хүлээн авалт</td>
+<td>[Нэр бөглөнө]</td>
+</tr>
+<tr class="even">
+<td>Scrum Master / Timekeeper</td>
+<td>Timebox-ийг мөрдүүлэх, дуусахаас 2 минутын өмнө дохио өгөх, Retro
+удирдах</td>
+<td>[Нэр бөглөнө]</td>
+</tr>
+<tr class="odd">
+<td>Dev / Technical Writer</td>
+<td>Markdown-аар бичих, DoD томьёолох, GitLab руу commit хийх</td>
+<td>[Нэр бөглөнө]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-sprint-goal">2. Sprint Goal</h2>
+<blockquote>
+<p><strong>«Манай төслийн баримтжуулалт хураангуй, уншигчид тохирсон,
+DoD-д нийцсэн (done) байна.»</strong></p>
+</blockquote>
+<p>Энэ спринтийн хүрээнд дараах нэг баримтыг дуусгана: <strong>ADR-001 —
+Баримт таних хосолмол шийдэл (Donut үндсэн + ARRS нөөц)</strong>.</p>
+<h2 id="3-backlog--doc-task-шошготой-3-user-story">3. Backlog —
+<code>doc-task</code> шошготой 3 user story</h2>
+<p>Story Point нь Fibonacci (1, 2, 3, 5, 8) дарааллаар.</p>
+<h3 id="doc-1--баримт-таних-загвар-сонгосон-шийдвэрийг-adr-болгох">DOC-1
+— Баримт таних загвар сонгосон шийдвэрийг ADR болгох</h3>
+<ul>
+<li><strong>Шошго:</strong> <code>doc-task</code> • <strong>Story
+Points:</strong> 5 • <strong>Төлөв:</strong> Closed / Done</li>
+<li><strong>Өгүүлбэр:</strong> Хөгжүүлэгчийн хувьд би «Donut үндсэн +
+ARRS нөөц» гэсэн шийдвэр яагаад гарсныг нэг хуудсан ADR-аас харахыг
+хүсэж байна, ингэснээр архитектурын шийдвэрийг дахин маргахгүйгээр
+хэрэгжүүлж эхэлнэ.</li>
+<li><strong>Хүлээн авах шалгуур:</strong>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="" />ADR нь Status, Date,
+Author, Context, Decision Outcome, Consequences хэсэгтэй</label></li>
+<li><label><input type="checkbox" checked="" />Сонгосон хувилбар ба
+татгалзсан хувилбарыг тоон үзүүлэлтээр (нарийвчлал, хурд)
+үндэслэсэн</label></li>
+<li><label><input type="checkbox" checked="" />Бүх тоо тайлангийн эх
+сурвалжтай тулгагдсан</label></li>
+</ul></li>
+</ul>
+<h3
+id="doc-2--багийн-definition-of-done-бичиг-баримтжуулалтын-ажилд-зориулах">DOC-2
+— Багийн Definition of Done бичиг баримтжуулалтын ажилд зориулах</h3>
+<ul>
+<li><strong>Шошго:</strong> <code>doc-task</code> • <strong>Story
+Points:</strong> 2 • <strong>Төлөв:</strong> Closed / Done</li>
+<li><strong>Өгүүлбэр:</strong> Багийн гишүүний хувьд би баримт бичгийг
+хэзээ «дууссан» гэж үзэхээ тодорхой шалгуураар тохиролцохыг хүсэж байна,
+ингэснээр хянан үзэлт субъектив байхаа болино.</li>
+<li><strong>Хүлээн авах шалгуур:</strong>
+<ul class="task-list">
+<li><label><input type="checkbox"
+checked="" /><code>docs/definition-of-done.md</code> репозиторт
+байна</label></li>
+<li><label><input type="checkbox" checked="" />Баримтжуулалтад
+тусгайлсан ≥ 3 шалгуур (энд 4) агуулна</label></li>
+<li><label><input type="checkbox" checked="" />Шалгуур бүр шалгах
+боломжтой (тийм/үгүй гэж хариулагдана)</label></li>
+</ul></li>
+</ul>
+<h3
+id="doc-3--спринтийн-retrospective-тэмдэглэл-ба-орхиж-болох-баримт-шинжилгээ">DOC-3
+— Спринтийн Retrospective тэмдэглэл ба «орхиж болох баримт»
+шинжилгээ</h3>
+<ul>
+<li><strong>Шошго:</strong> <code>doc-task</code> • <strong>Story
+Points:</strong> 3 • <strong>Төлөв:</strong> Closed / Done</li>
+<li><strong>Өгүүлбэр:</strong> PO-ийн хувьд би аль баримт илүүдэл
+байсныг тодорхойлохыг хүсэж байна, ингэснээр дараагийн долоо хоногт
+хоосон баримтжуулалтад цаг үрэхгүй.</li>
+<li><strong>Хүлээн авах шалгуур:</strong>
+<ul class="task-list">
+<li><label><input type="checkbox"
+checked="" /><code>docs/retrospective-w09.md</code> репозиторт
+байна</label></li>
+<li><label><input type="checkbox" checked="" />Retro-ийн 3 асуултад
+хариулсан</label></li>
+<li><label><input type="checkbox" checked="" />Ирэх долоо хоногийн 1
+тодорхой үйлдэл заасан</label></li>
+<li><label><input type="checkbox" checked="" />Заавал хариулах асуултад
+Rüping-ийн «Just Enough Documentation»-ээр үндэслэсэн</label></li>
+</ul></li>
+</ul>
+<p><strong>Нийт:</strong> 5 + 2 + 3 = 10 Story Point.</p>
+<h2 id="4-90-минутын-хуваарь-timebox-ийн-бүртгэл">4. 90 минутын хуваарь
+(Timebox-ийн бүртгэл)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Timebox</th>
+<th>Үе шат</th>
+<th>Гарц</th>
+<th>Төлөв</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>00–10</td>
+<td>Kick-off ба Sprint Goal</td>
+<td>Role matrix, Sprint Goal (дээр)</td>
+<td>Дууссан</td>
+</tr>
+<tr class="even">
+<td>10–25</td>
+<td>Sprint Planning</td>
+<td>3 <code>doc-task</code> story, Fibonacci тооцоо</td>
+<td>Дууссан</td>
+</tr>
+<tr class="odd">
+<td>25–55</td>
+<td>DoD ба ноорог</td>
+<td><code>definition-of-done.md</code>, ADR-ийн ноорог</td>
+<td>Дууссан</td>
+</tr>
+<tr class="even">
+<td>55–75</td>
+<td>Эцэслэх ба peer review</td>
+<td>ADR-001 DoD-оор шалгагдсан</td>
+<td>Дууссан</td>
+</tr>
+<tr class="odd">
+<td>75–85</td>
+<td>Sprint Review</td>
+<td>2 минутын демо, санал хүсэлт</td>
+<td>[Бодит санал хүсэлтийг бөглөнө]</td>
+</tr>
+<tr class="even">
+<td>85–90</td>
+<td>Retrospective</td>
+<td><code>retrospective-w09.md</code></td>
+<td>Дууссан</td>
+</tr>
+</tbody>
+</table>
+</div></div></main></div></body></html>

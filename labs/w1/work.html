@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 1 · Баримтжуулгын төрөл ба Persona · Хийсэн ажил · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item on" href="index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../../team/w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../../team/w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../../team/w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="index.html">Week 1 · Баримтжуулгын төрөл ба Persona</a> / <b>Хийсэн ажил</b></div><h2 class="fh"><span class="tag lab">Лаб</span> Week 1 · Баримтжуулгын төрөл ба Persona</h2><div class="tabs"><a class="" href="index.html">📋 Даалгавар</a><a class="on" href="work.html">✅ Хийсэн ажил</a></div><div class="box"><table class="list"><tr><td><a href="Week01_Barimtjuulga_MN.html">📄 Week01_Barimtjuulga_MN.docx</a></td><td class="muted"></td></tr></table></div><div class="box"><div class="box-h"><span>📄 <b>Week01_Barimtjuulga_MN.docx</b></span><span class="acts"><a class="btn" href="files/Week01_Barimtjuulga_MN.docx" download>Татах</a></span></div><div class="box-b markdown-body"><h1 id="us-1.1-баримтжуулгын-4-төрлийн-харьцуулалтын-матриц">US-1.1 —
+Баримтжуулгын 4 төрлийн харьцуулалтын матриц</h1>
+<p>Доорх матриц Stripe, MDN Web Docs, FastAPI гэсэн гурван бодит
+open-source/платформ дахь баримтжуулгыг Chinchilla-гийн 2-р бүлэгт
+заасан 4 төрлөөр ангилсан болно.</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 24%" />
+<col style="width: 37%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Баримтжуулгын төрөл</strong></th>
+<th><strong>Stripe</strong></th>
+<th><strong>MDN Web Docs</strong></th>
+<th><strong>FastAPI</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Эхлэл заавар (Getting Started)</strong></td>
+<td>Ямар асуултад хариулдаг: "Данс хэрхэн үүсгэж, эхний API түлхүүрээ
+авах вэ?" Байршил: docs.stripe.com/get-started хуудас, «Quickstart» цэс
+дор.</td>
+<td>Ямар асуултад хариулдаг: "Вэб хөгжүүлэлтийг эхлээд хаанаас сурч
+эхлэх вэ?" Байршил: developer.mozilla.org/docs/Learn буланд байрлах
+эхлэгчдэд зориулсан гарын авлага.</td>
+<td>Ямар асуултад хариулдаг: "FastAPI-г суулгаад анхны сервэрээ хэрхэн
+ажиллуулах вэ?" Байршил: fastapi.tiangolo.com/#installation болон эхний
+хуудасны жишээ код.</td>
+</tr>
+<tr class="even">
+<td><strong>Гарын авлага (Tutorial)</strong></td>
+<td>Ямар асуултад хариулдаг: "Төлбөр хүлээн авах бүрэн урсгалыг хэрхэн
+угсрах вэ?" Байршил: docs.stripe.com/payments/accept-a-payment гэсэн
+алхам алхмаар заавартай хуудас.</td>
+<td>Ямар асуултад хариулдаг: "Анхны интерактив вэб апп-аа хэрхэн бүтээх
+вэ?" Байршил: Learn web development хэсгийн «Building forms»,
+«JavaScript basics» гэх мэт дараалсан модулиуд.</td>
+<td>Ямар асуултад хариулдаг: "CRUD API-г мэдээллийн сантай хэрхэн холбож
+бичих вэ?" Байршил: fastapi.tiangolo.com/tutorial/ дэх дараалсан бүлгүүд
+(Path Params-с SQL Databases хүртэл).</td>
+</tr>
+<tr class="odd">
+<td><strong>Лавлах (Reference)</strong></td>
+<td>Ямар асуултад хариулдаг: "Charge объектын бүх талбарууд юу вэ?"
+Байршил: docs.stripe.com/api дахь объект бүрийн параметр, талбарын
+жагсаалт.</td>
+<td>Ямар асуултад хариулдаг: "Array.prototype.map()-ийн параметр, буцаах
+утга нь юу вэ?" Байршил:
+developer.mozilla.org/docs/Web/JavaScript/Reference доtorх API лавлах
+хуудсууд.</td>
+<td>Ямар асуултад хариулдаг: "Depends() функцийн бүх аргумент юу вэ?"
+Байршил: fastapi.tiangolo.com/reference/ дэх модуль тус бүрийн
+auto-generated лавлах.</td>
+</tr>
+<tr class="even">
+<td><strong>API баримтжуулга (API Docs)</strong></td>
+<td>Ямар асуултад хариулдаг: "POST /v1/charges endpoint рүү ямар header,
+body явуулах вэ?" Байршил: docs.stripe.com/api дахь endpoint тус бүрийн
+интерактив curl/SDK жишээ.</td>
+<td>Ямар асуултад хариулдаг: "Fetch API-ийн Response объектын метод,
+event юу вэ?" Байршил: MDN дэх Web APIs хэсгийн интерфэйс тус бүрийн
+методын жагсаалт.</td>
+<td>Ямар асуултад хариулдаг: "Миний бичсэн FastAPI сервэрийн
+endpoint-уудыг хэрхэн турших вэ?" Байршил: сервэр ажиллуулах үед
+автоматаар үүсэх /docs (Swagger UI) хуудас.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="us-1.2-хэрэглэгчийн-persona-карт-studyhub-төсөл">US-1.2 —
+Хэрэглэгчийн Persona карт (StudyHub төсөл)</h1>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 70%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Нэр</strong></td>
+<td>Наран</td>
+</tr>
+<tr class="even">
+<td><strong>Зохиомол компани</strong></td>
+<td>EduLoop LLC — их сургуулиудад зориулсан хичээлийн удирдлагын систем
+хөгжүүлдэг стартап</td>
+</tr>
+<tr class="odd">
+<td><strong>Техникийн үүрэг</strong></td>
+<td>Backend хөгжүүлэгч (Junior–Mid), StudyHub API-г бусад системтэй
+интеграцчилах ажил хариуцна</td>
+</tr>
+<tr class="even">
+<td><strong>Өдөр тутмын хэрэгсэл</strong></td>
+<td>VS Code, Postman, GitHub, Docker, Slack, Node.js/Express</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="бодит-хөгжүүлэгчийн-бэрхшээл-community-feedback-с-сэдэвлэв"><em>3
+бодит хөгжүүлэгчийн бэрхшээл (community feedback-с сэдэвлэв)</em></h3>
+<ul>
+<li><p>«Хариулт JSON-ы бүтэц баримт бичигт бичсэнтэй яг тохирохгүй байна
+— талбарын нэр өөрчлөгдсөн ч docs шинэчлэгдээгүй» (StackOverflow
+сэтгэгдэл дунд байнга давтагддаг гомдол).</p></li>
+<li><p>«Аутентификацийн урсгалыг ойлгоход хэт олон хуудас хооронд шилжих
+шаардлагатай, нэг дор бүрэн жишээ алга» (Sentry issue тайланд бичигдсэн
+хэрэглэгчийн санал).</p></li>
+<li><p>«Алдааны кодуудын жагсаалт байгаа ч алдаа бодитоор гарах үед юу
+хийхийг заагаагүй» (компанийн Slack #dev-support сувгийн давтагдсан
+асуулт).</p></li>
+</ul>
+<h3
+id="ярилцлагаас-гарсан-бодит-мэдрэмжийг-илэрхийлсэн-ишлэл-30-минутын-ярилцлага"><em>Ярилцлагаас
+гарсан бодит мэдрэмжийг илэрхийлсэн ишлэл (30 минутын
+ярилцлага)</em></h3>
+<p><em>«Би 20 минут зарцуулаад л endpoint нэгийг ажиллуулж чадсангүй —
+жишээ код байсан ч миний хэрэглэж буй хувилбарт тохирохгүй байсан. Хэрэв
+тэр жишээг шууд copy-paste хийгээд ажиллуулж болдог байсан бол цаг
+хэмнэх байсан» — 30 минутын ярилцлагын үеэр Наран.</em></p>
+<h1 id="us-1.3-curse-of-knowledge-аудит-readme">US-1.3 — "Curse of
+Knowledge" аудит (README)</h1>
+<p>StudyHub API-ийн README-с сонгосон 3 өгүүлбэрийг техникийн бус
+хэрэглэгчээр уншуулж, ойлгомжгүй/жаргон-төвтэй гэж тэмдэглэсэн үр
+дүн:</p>
+<p><strong>1.</strong> "StudyHub нь idempotent PATCH semantics-тай,
+webhook payload-аа HMAC-SHA256-аар sign хийдэг тул client-ууд retry
+хийхдээ duplicate side-effect-ээс ангид байна." <strong>→
+Шалтгаан:</strong> <em>Жаргон-төвтэй: 'idempotent', 'HMAC-SHA256 sign',
+'side-effect' гэсэн нэр томьёог тайлбаргүй хэрэглэсэн тул хамгийн эхний
+холбогдох мэдээлэл (юу хийх вэ) арын хэсэгт нуугдсан.</em></p>
+<p><strong>2.</strong> "Auth хийхийн тулд эхлээд OAuth2 client
+credentials flow-оор token авч, дараа нь refresh token rotation-ыг
+тохируулаарай." <strong>→ Шалтгаан:</strong> <em>Хэт нягт: нэг өгүүлбэрт
+хоёр тусдаа ойлголт (token авах, rotation тохируулах) шатлалгүйгээр
+шахагдсан бөгөөд шинэ хэрэглэгч аль нь эхэлж хийх алхам болохыг
+мэдэхгүй.</em></p>
+<p><strong>3.</strong> "Response schema-г бид OpenAPI spec-даа
+strict-mode-оор validate хийдэг тул extra талбар илгээвэл 422 буцна."
+<strong>→ Шалтгаан:</strong> <em>Хамгийн чухал мэдээлэл (яагаад 422
+алдаа гарч байгаа, үүнийг хэрхэн засах вэ) өгүүлбэрийн эцэст нуугдаж,
+техникийн тайлбар нь эхэнд гарсан — 'хамгийн чухал мэдээллийг эхэнд'
+зарчимд харшилна.</em></p>
+<h3
+id="before-after-диф-хамгийн-чухал-мэдээллийг-эхэнд-зарчмаар-bhatti-х.58"><em>Before
+/ After диф ("хамгийн чухал мэдээллийг эхэнд" зарчмаар, Bhatti
+х.58)</em></h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>ӨМНӨ (Before)</strong></td>
+<td><strong>ДАРАА (After)</strong></td>
+</tr>
+<tr class="even">
+<td>"StudyHub нь idempotent PATCH semantics-тай, webhook payload-аа
+HMAC-SHA256-аар sign хийдэг тул client-ууд retry хийхдээ duplicate
+side-effect-ээс ангид байна."</td>
+<td>"Хэрэв webhook хүсэлт саатвал та аюулгүйгээр давтан явуулж болно —
+StudyHub ижил хүсэлтийг хоёр удаа боловсруулахгүй. Бид үүнийг
+баталгаажуулахын тулд payload бүрийг тусгай гарын үсгээр (HMAC-SHA256)
+баталгаажуулдаг."</td>
+</tr>
+</tbody>
+</table>
+<h1 id="us-1.4-writer-in-the-middle-баг-дахь-үнэ-цэнэ-200-үг">US-1.4 —
+"Writer-in-the-Middle" баг дахь үнэ цэнэ (~200 үг)</h1>
+<p>Баримтжуулгын зохиогч зөвхөн "заавар бичигч" биш, харин багийн олон
+чиглэлийг холбогч "writer-in-the-middle" үүрэгтэй. Маркетингийн хувьд
+тодорхой, ойлгомжтой landing page текст нь эхний харилцан үйлчлэлийн
+хөрвүүлэлтийг нэмэгдүүлдэг — жишээ нь Stripe-ийн Quickstart хуудас.
+Бүтээгдэхүүний баг персонагийн бодит хэрэгцээг тусгасан баримтжуулгаас
+feature roadmap-даа санаа авдаг. Борлуулалтын багт API лавлах баримт нь
+техникийн шийдвэр гаргагчдад итгэл төрүүлэх нотолгоо болдог. Дэмжлэгийн
+багийн хувьд сайн FAQ, troubleshooting хуудас нь давтагдсан ticket-ийн
+тоог бууруулдаг. DevRel-ийн хувьд tutorial, blog нь хөгжүүлэгчдийн
+нийгэмлэгийг татах гол хэрэгсэл болдог. Инженерийн багт дотоод README,
+architecture doc нь шинэ гишүүдийн onboarding хугацааг богиносгодог.
+Эцэст нь, машин уншигчид (LLM, хайлтын engine) бүтэцлэгдсэн, тодорхой
+markup-той баримтжуулгаас илүү сайн мэдээлэл гаргаж авдаг тул энэ нь 7
+дахь "хэрэглэгч" болдог. Persona тодорхойлохдоо зөвхөн шууд API дуудагч
+"end user"-ийг бус, харин тэдний гаргасан бүтээгдэхүүнийг эцсийн
+байдлаар ашиглах "end-end user"-ийг ч мөн тооцох ёстой — учир нь тэдний
+туршлага буруу баримтжуулгаас улбаалсан алдаагаар доройтож
+болзошгүй.</p>
+<h1
+id="mandatory-literature-lab-exercise-ue-1-corg.ly-case-study-roleplay">Mandatory
+literature lab exercise (UE-1) — Corg.ly Case Study Roleplay</h1>
+<p>Bhatti-гийн Corg.ly кейс судалгаанд (х.1–2) дүрд орж, Pet Translation
+API-ийн launch-ийг бэлдэж буй Charlotte-ийн үүрэгт гүйцэтгэсэн
+даалгавар.</p>
+<h2
+id="хэсэг-а-persona-карт-pet-translation-api-ийн-зорилтот-хөгжүүлэгч">Хэсэг
+А — Persona карт (Pet Translation API-ийн зорилтот хөгжүүлэгч)</h2>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 70%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Нэр</strong></td>
+<td>Билгүүн</td>
+</tr>
+<tr class="even">
+<td><strong>Компани</strong></td>
+<td>PetConnect — гэрийн тэжээвэр амьтдын клиник удирдах платформ
+хөгжүүлдэг</td>
+</tr>
+<tr class="odd">
+<td><strong>Техникийн үүрэг</strong></td>
+<td>Full-stack хөгжүүлэгч, Corg.ly Pet Translation API-г клиникийн
+апп-даа нэгтгэх ажилтай</td>
+</tr>
+<tr class="even">
+<td><strong>Өдөр тутмын хэрэгсэл</strong></td>
+<td>IntelliJ IDEA, Postman, Jira, GitLab</td>
+</tr>
+<tr class="odd">
+<td><strong>Гол бэрхшээл</strong></td>
+<td>Аудио форматын шаардлага тодорхойгүй, алдааны кодын жагсаалт
+байхгүй, жишээ хариу хуучирсан</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="хэсэг-б-curse-of-knowledge-аудит-corg.ly-api-readme-с-3-өгүүлбэр">Хэсэг
+Б — Curse of Knowledge аудит (Corg.ly API README-с 3 өгүүлбэр)</h2>
+<ul>
+<li><p>1. "Corg.ly ашиглахын өмнө та audio stream-ээ base64-руу encode
+хийж, sample rate-аа confirm хийх ёстой." — 'encode', 'sample rate'
+гэсэн техникийн нэр томьёог тайлбаргүй хэрэглэсэн.</p></li>
+<li><p>2. "Translation confidence score нь 0.0-ээс 1.0 хооронд буцах ба
+энэ нь model-ийн internal certainty-г илэрхийлнэ." — Дундад зэргийн
+developer 'model-ийн certainty' гэдгийг хэрхэн ашиглахаа мэдэхгүй,
+практик жишээгүй.</p></li>
+<li><p>3. "Хэрэв та webhook-оо тохируулаагүй бол translation нь
+synchronous horе буцна." — Өгүүлбэрийн бүтэц эргэлзээтэй ('synchronous
+horе' гэдэг нь тайлбаргүй буюу алдаатай хэвлэгдсэн мэт), уншигч юу
+болохыг мэдэхгүй.</p></li>
+</ul>
+<h2
+id="хэсэг-в-writer-in-the-middle-рефлекси-charlotte-ийн-launch-байр-сууринаас">Хэсэг
+В — Writer-in-the-Middle рефлекси (Charlotte-ийн launch байр
+сууринаас)</h2>
+<p>Charlotte-ийн байрлалд орж бодоход, launch-ийн өмнөх хугацааны дарамт
+дор баримтжуулгыг "дараа засна" гэж хойшлуулах хандлага хамгийн том
+эрсдэл юм. Writer-in-the-middle хувьд намайг API багийн техникийн
+нарийвчлал болон эхний удаагийн хэрэглэгчийн ойлгомжтой байдлын хооронд
+гүүр болохыг шаарддаг. Хэрэв би зөвхөн инженерийн үзэгдэлээр бичвэл
+(Chinchilla, х.5), борлуулалт, дэмжлэгийн баг мөн адил бэрхшээлтэй
+тулгарна — учир нь тэд ч мөн адил баримтжуулгаас хамаардаг "дотоод
+хэрэглэгч" юм. Иймд launch-ийн өмнө хамгийн наад зах нь Getting Started
+болон Reference хэсгийг curse-of-knowledge аудит хийж, бодит
+хэрэглэгчээр давхар шалгуулах шаардлагатай гэж дүгнэж байна.</p>
+</div></div><nav class="pnav"><a class="pn prev" href="../../index.html"><small>← Өмнөх</small>README</a><a class="pn next" href="../w2/index.html"><small>Дараах →</small>Week 2 · SRS загвар ба Traceability</a></nav></main></div></body></html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>adr-001-hybrid-ocr.md · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item on" href="index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../../index.html">barimt-bichig</a> / <a href="work.html">Week 9 · Mini-Sprint: ADR, DoD, Retro</a> / <b>adr-001-hybrid-ocr.md</b></div><div class="box"><div class="box-h"><span>📝 <b>adr-001-hybrid-ocr.md</b></span><span class="acts"><a class="btn" href="files/adr-001-hybrid-ocr.md" download>Татах</a></span></div><div class="box-b markdown-body"><h1
+id="adr-001-баримт-таних-хосолмол-шийдэл--donut-үндсэн--arrsyolov4-s-нөөц">ADR-001:
+Баримт таних хосолмол шийдэл — Donut (үндсэн) + ARRS/YOLOv4-s
+(нөөц)</h1>
+<ul>
+<li><strong>Status:</strong> Proposed | <strong>Date:</strong>
+2026-10-20 | <strong>Author:</strong> Н.Тэргэл, Caipora Labs
+дадлагжигч</li>
+</ul>
+<p><strong>Уншигч ба зорилго:</strong> Хөгжүүлэгч болон Product Owner.
+Агуулахын системд нийлүүлэгчийн баримтыг унших загварыг яагаад ингэж
+сонгосныг тайлбарлана.</p>
+<h2 id="context--problem-statement">Context &amp; Problem Statement</h2>
+<p>USS нийлүүлэгчийн нэхэмжлэх, баримтыг ажилтнуудаараа гараар шивдэг
+тул удаан бөгөөд алдаа гардаг. Уламжлалт OCR хоолой (OCR Detection →
+Recognition → NLP) нь GPU ихтэй, OCR-ийн алдаа дараагийн шат руу
+дамждаг, хэл бүрт тусад нь сургах шаардлагатай. Нэг загвар нь бүх
+баримтад (хэвлэмэл, гар бичмэл, бүдэг зураг) найдвартай ажиллахгүй
+эрсдэлтэй.</p>
+<h2 id="decision-outcome">Decision Outcome</h2>
+<p><strong>Chosen Option:</strong> Хосолмол хоолой —
+<strong>Donut</strong> үндсэн engine, <strong>ARRS/YOLOv4-s</strong>
+нөөц (fallback). Donut-ийн итгэлцлийн түвшин (confidence) бага гарвал
+(бүдэг зураг, гар бичмэл, шинэ формат) систем ARRS/YOLOv4-s руу
+автоматаар шилжиж дахин боловсруулна.</p>
+<p>Сонголтын үндэслэл:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Үзүүлэлт</th>
+<th>Donut</th>
+<th>ARRS / YOLOv4-s</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OCR хэрэгтэй юу</td>
+<td>Үгүй (end-to-end)</td>
+<td>Тийм (OCR + deep learning)</td>
+</tr>
+<tr class="even">
+<td>Нарийвчлал</td>
+<td>95.30% (RVL-CDIP), 91.6% F1 (CORD)</td>
+<td>99.39% хэвлэмэл, 80.93% гар бичмэл</td>
+</tr>
+<tr class="odd">
+<td>Хурд</td>
+<td>752 мс</td>
+<td>— (эх сурвалжид өгөөгүй)</td>
+</tr>
+<tr class="even">
+<td>Давуу тал</td>
+<td>Олон хэл, хурдан, OCR-гүй</td>
+<td>Тэмдэгт түвшний өндөр нарийвчлал</td>
+</tr>
+</tbody>
+</table>
+<p>Татгалзсан хувилбарууд: уламжлалт OCR + LayoutLM (BERT 89.81%,
+LayoutLM 91.78%, LayoutLMv2 95.25%; 1392–1489 мс, OCR шаарддаг,
+Donut-аас удаан); ганц загвар (нөгөөгийн сул талыг нөхөхгүй).</p>
+<h2 id="consequences">Consequences</h2>
+<ul>
+<li><strong>Positive:</strong> Олон хэлний дэмжлэг, OCR-гүй хурдан
+боловсруулалт; гар бичмэл, чанар муутай зурганд fallback-аар
+хамгаалалттай.</li>
+<li><strong>Trade-offs / Risks:</strong> Хоёр загвар ажиллуулах нь
+системийн цогц байдлыг нэмнэ. Эрдэм шинжилгээний тоо нь лабораторийн
+орчных тул бодит рестораны баримт дээр шууд хамаарахгүй, итгэлцлийн
+босго ба fallback-ийг бодит өгөгдөл дээр тохируулах шаардлагатай.
+<strong>Итгэлцлийн босгын тоон утга одоогоор тодорхойлогдоогүй (нээлттэй
+асуулт).</strong></li>
+</ul>
+<h2 id="эх-сурвалж">Эх сурвалж</h2>
+<p>Kim et al. (2022) — Donut; Lin et al. (2022) — ARRS; Н.Тэргэл,
+Дадлагын тайлан §4.2.3–4.2.4, §7.2, §7.4.</p>
+</div></div></main></div></body></html>

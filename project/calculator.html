@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Тооцоолуур · barimt-bichig</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="../index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../labs/w1/index.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="../labs/w2/index.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="../labs/w3/index.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="../labs/w4/index.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="../labs/w5/index.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="../labs/w6/index.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="../labs/w7/index.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../team/w9/index.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="../team/w10/index.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="../team/w11/index.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="../team/w12/index.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="index.html"><span class="fold">📂</span>USS үнийн санал</a><a class="t-sub on" href="calculator.html">🧮 Тооцоолуур</a><a class="t-sub" href="docs/w01-persona.html">W1 · Persona ба уншигч</a><a class="t-sub" href="docs/w02-srs-plan.html">W2 · SRS загвар ба traceability</a><a class="t-sub" href="docs/w03-srs.html">W3 · SRS v1.0</a><a class="t-sub" href="docs/w04-architecture.html">W4 · Архитектур</a><a class="t-sub" href="docs/w05-api.html">W5 · API · OpenAPI 3.0</a><a class="t-sub" href="docs/w06-code.html">W6 · Код ба docstring</a><a class="t-sub" href="docs/w07-user-docs.html">W7 · Хэрэглэгчийн баримт</a><a class="t-sub" href="docs/w09-dod-retro.html">W9 · DoD ба retrospective</a><a class="t-sub" href="docs/w10-diagrams.html">W10 · Диаграмууд</a><a class="t-sub" href="docs/w11-verify.html">W11 · Загварын шалгалт</a><a class="t-sub" href="docs/w12-pipeline.html">W12 · Docs-as-code pipeline</a><a class="t-sub" href="sources/index.html">📚 Эх сурвалж</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="../handouts/index.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
+<main><div class="crumbs"><a href="../index.html">barimt-bichig</a> / <a href="index.html">Миний төсөл</a> / <b>Тооцоолуур</b></div><div class="phead"><span class="tag proj">Төсөл</span> <b>USS үнийн санал</b> <span class="muted">· Rule-Based Price Quote</span></div><h1 class="ptitle">🧮 Үнийн тооцоолуур</h1><p class="muted">Утга өөрчлөхөд үнэ шууд шинэчлэгдэнэ. Python модуль <code>uss_quote</code>-тай ижил дүрэм.</p><div class="box"><div class="box-h"><span><b>🧮 Цэвэрлэгээний үнэ тооцоолох</b></span><span class="muted" style="font-size:12px">USS-ийн 6 алхамтай загвар</span></div>
+<div class="box-b calc">
+<form id="q" onsubmit="return false">
+<div class="grid">
+<label>Үйлчилгээний төрөл<select id="svc">
+<option value="std">Энгийн цэвэрлэгээ (35 м²/цаг)</option>
+<option value="deep">Их цэвэрлэгээ (20 м²/цаг)</option>
+<option value="move">Нүүлгэлтийн дараах (15 м²/цаг)</option>
+<option value="build">Засварын дараах (10 м²/цаг)</option>
+<option value="win">Цонх угаах (6 цонх/цаг)</option>
+<option value="kit">Гал тогооны гүн цэвэрлэгээ (1/цаг)</option>
+<option value="bath">00 / ванны өрөө (2/цаг)</option>
+</select></label>
+<label id="l-area">Талбай (м²)<input id="area" type="number" min="1" max="1000" value="80"></label>
+<label id="l-count" hidden><span id="countLbl">Тоо</span><input id="count" type="number" min="1" max="50" value="1"></label>
+<label>Орон сууцны төрөл<select id="home"><option value="1">Орон сууц (байр)</option><option value="1.15">Хувийн байшин (хаус) +15%</option></select></label>
+<label id="l-bed">Унтлагын өрөө<input id="bed" type="number" min="0" max="10" value="2"></label>
+<label id="l-bath">Угаалгын өрөө<input id="bathN" type="number" min="0" max="10" value="2"></label>
+<label>Бохирдол<select id="dirt"><option value="1">Бага</option><option value="1.25" selected>Дунд +25%</option><option value="1.5">Өндөр +50%</option></select></label>
+<label>Тэжээвэр амьтан<select id="pet"><option value="1">Байхгүй</option><option value="1.15" selected>1 ширхэг +15%</option><option value="1.15">2+ ширхэг +15%</option></select></label>
+<label>Хэзээ<select id="urg"><option value="1">Төлөвлөсөн (2+ хоногийн дараа)</option><option value="1.25">Маргааш +25%</option><option value="1.5">Өнөөдөр (24 цагт) +50%</option></select></label>
+<label>Байршил<select id="zone"><option value="1">Төвийн бүс</option><option value="1.1">Захын дүүрэг +10%</option><option value="1.2">Алслагдсан (Налайх г.м.) +20%</option></select></label>
+<label>Давтамж<select id="freq"><option value="0">Нэг удаа</option><option value="0.05">Сар бүр −5%</option><option value="0.10">2 долоо хоног бүр −10%</option><option value="0.15">Долоо хоног бүр −15%</option></select></label>
+<label>Тооцох арга<select id="opt"><option value="2c">м² + өрөөний нэмэгдэл (засварласан)</option><option value="1">Зөвхөн м²</option><option value="2o">м² + өрөө (эх баримтын 0.20/0.30)</option></select></label>
+</div>
+<fieldset><legend>Нэмэлт үйлчилгээ</legend><div class="addons" id="addons"></div></fieldset>
+</form>
+<div class="result">
+<div class="total"><span>Эцсийн үнэ</span><b id="final">—</b><small id="dur"></small></div>
+<ol class="steps" id="steps"></ol>
+<p class="muted note">Коэффициентууд нь загварын хүрээнд (бохирдол 0–50%, амьтан 0–15%, орон сууц 0–15%, яаралтай 0–50%, алслагдал 0–20%) тавьсан таамаг утга. USS-ийн датагаар баталгаажуулна.</p>
+</div></div></div>
+<style>
+.calc .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 18px}
+.calc label{display:flex;flex-direction:column;font-weight:600;font-size:13.5px;gap:5px}
+.calc label[hidden]{display:none}
+.calc input,.calc select{font:inherit;font-weight:400;padding:7px 10px;border:1px solid var(--bd);border-radius:6px;background:#fff}
+.calc fieldset{border:1px solid var(--bd);border-radius:6px;margin:18px 0 0;padding:10px 14px}
+.calc legend{font-weight:600;font-size:13.5px;padding:0 6px}
+.addons{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 18px}
+.addons label{flex-direction:row;align-items:center;font-weight:400;gap:8px}
+.addons input[type=number]{width:60px;padding:3px 6px}
+.result{margin-top:22px;border-top:1px solid var(--bd);padding-top:18px}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;background:#f0faf4;border:1px solid #b7e2c7;border-radius:8px;padding:14px 18px}
+.total span{font-weight:600;color:var(--proj)}.total b{font-size:30px;color:var(--proj)}.total small{color:var(--mut)}
+.steps{padding-left:22px;margin:16px 0 8px}.steps li{margin:8px 0;line-height:1.5}.steps .f{color:var(--mut);font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.note{font-size:12.5px}
+</style>
+<script>
+(function(){
+var RATE=25000;
+var PR={std:35,deep:20,move:15,build:10};
+var UNIT={win:["Цонхны тоо",6],kit:["Гал тогооны тоо",1],bath:["Ванны өрөөний тоо",2]};
+var ADD=[["fridge","Хөргөгчийн дотор",25000,30,0],["oven","Зуухны дотор",20000,30,0],["cab","Тавиурын дотор",20000,30,0],["win","Цонх (ширхэг)",5000,10,1],["balc","Балкон",15000,30,0],["rug","Хивс (м²)",8000,0,1],["laund","Угаалга + индүү (ачаа)",15000,60,1],["ac","Эйр кондишн (ширхэг)",25000,30,1]];
+var box=document.getElementById("addons");
+ADD.forEach(function(a){var l=document.createElement("label");
+ l.innerHTML='<input type="checkbox" data-k="'+a[0]+'"> '+a[1]+' <span class="muted">'+a[2].toLocaleString("en-US")+'₮</span>'+(a[4]?' <input type="number" min="1" value="1" data-n="'+a[0]+'">':'');box.appendChild(l);});
+function $(i){return document.getElementById(i)}
+function f2(x){return (Math.round(x*100)/100).toFixed(2)}
+function mnt(x){return Math.round(x).toLocaleString("en-US")+"₮"}
+function hm(h){var m=Math.round(h*60);return Math.floor(m/60)+" цаг "+(m%60)+" мин"}
+function calc(){
+ var s=$("svc").value, isArea=!!PR[s];
+ $("l-area").hidden=!isArea;$("l-bed").hidden=!isArea;$("l-bath").hidden=!isArea;
+ $("l-count").hidden=isArea; if(!isArea)$("countLbl").textContent=UNIT[s][0];
+ var steps=[],base,opt=$("opt").value;
+ if(isArea){
+  var a=Math.max(0,+$("area").value||0),b=+$("bed").value||0,w=+$("bathN").value||0;
+  var h0=a/PR[s];
+  if(opt==="1"){base=h0;steps.push("<b>Үндсэн цаг:</b> "+a+" м² ÷ "+PR[s]+" м²/цаг = <b>"+f2(base)+" цаг</b>");}
+  else{var bm=opt==="2c"?20/60:0.20,wm=opt==="2c"?30/60:0.30;base=h0+b*bm+w*wm;
+   steps.push("<b>Үндсэн цаг:</b> "+a+" ÷ "+PR[s]+" + "+b+"×"+f2(bm)+" + "+w+"×"+f2(wm)+" = <b>"+f2(base)+" цаг</b>"+(opt==="2o"?' <span class="f">(эх баримтын утга)</span>':' <span class="f">(унтлагын 20 мин, ванны 30 мин)</span>'));}
+ }else{var c=Math.max(0,+$("count").value||0);base=c/UNIT[s][1];
+  steps.push("<b>Үндсэн цаг:</b> "+c+" ÷ "+UNIT[s][1]+"/цаг = <b>"+f2(base)+" цаг</b>");}
+ var m=[["Бохирдол",+$("dirt").value],["Амьтан",+$("pet").value],["Орон сууц",+$("home").value],["Яаралтай",+$("urg").value],["Байршил",+$("zone").value]];
+ var mult=m.reduce(function(p,x){return p*x[1]},1),adj=base*mult;
+ steps.push("<b>Нөхцөлд тааруулах:</b> "+f2(base)+m.map(function(x){return " × "+x[1]}).join("")+' <span class="f">('+m.map(function(x){return x[0]}).join(", ")+")</span> = <b>"+f2(adj)+" цаг</b>");
+ var lab=adj*RATE;
+ steps.push("<b>Үндсэн үнэ:</b> "+f2(adj)+" цаг × "+mnt(RATE)+" = <b>"+mnt(lab)+"</b>");
+ var addP=0,addM=0,names=[];
+ document.querySelectorAll("#addons input[type=checkbox]").forEach(function(cb){if(!cb.checked)return;var k=cb.dataset.k,a=ADD.filter(function(x){return x[0]===k})[0];var n=1;var ni=document.querySelector('[data-n="'+k+'"]');if(ni)n=Math.max(1,+ni.value||1);addP+=a[2]*n;addM+=a[3]*n;names.push(a[1]+(n>1?" ×"+n:""))});
+ steps.push("<b>Нэмэлт үйлчилгээ:</b> "+(names.length?names.join(", ")+" = <b>+"+mnt(addP)+"</b>":"байхгүй"));
+ var d=+$("freq").value,disc=lab*d;
+ steps.push("<b>Давтамжийн хямдрал:</b> "+(d?"үндсэн үнийн "+Math.round(d*100)+"% = <b>−"+mnt(disc)+"</b>":"нэг удаагийн, хямдралгүй"));
+ var raw=lab+addP-disc,fin=Math.round(raw/1000)*1000;
+ steps.push("<b>Эцсийн үнэ:</b> "+mnt(lab)+" + "+mnt(addP)+" − "+mnt(disc)+" = "+mnt(raw)+" → мянгат руу <b>"+mnt(fin)+"</b>");
+ $("final").textContent=mnt(fin);
+ $("dur").textContent="Ойролцоогоор "+hm(adj+addM/60)+" (1 цэвэрлэгч)";
+ $("steps").innerHTML=steps.map(function(x){return"<li>"+x+"</li>"}).join("");
+}
+document.getElementById("q").addEventListener("input",calc);calc();
+})();
+</script>
+<nav class="pnav"><a class="pn prev" href="index.html"><small>← Өмнөх</small>📌 Тойм</a><a class="pn next" href="docs/w01-persona.html"><small>Дараах →</small>W1 · Persona ба уншигч</a></nav></main></div></body></html>
