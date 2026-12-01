@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICSI438: Хийсэн ажлын нэгдсэн хуудас</title>
+<style>
+:root{--lab:#B85A12;--team:#1F5FBF;--proj:#2E7D5B;--ink:#1d2330;--mut:#5b6475;--bg:#f6f4ef;--card:#fff;--line:#e3dfd6}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{padding:48px 24px 28px;max-width:980px;margin:0 auto}
+header h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:2px 0;color:var(--mut)}
+nav{position:sticky;top:0;background:rgba(246,244,239,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+nav div{max-width:980px;margin:0 auto;padding:10px 24px;display:flex;gap:10px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:14px;padding:6px 14px;border-radius:999px;color:#fff}
+nav .l{background:var(--lab)}nav .t{background:var(--team)}nav .p{background:var(--proj)}
+main{max-width:980px;margin:0 auto;padding:0 24px 64px}
+section{margin-top:40px;scroll-margin-top:60px}
+section h2{font-size:22px;margin:0 0 4px}section>p.sub{margin:0 0 16px;color:var(--mut)}
+.lab-h{color:var(--lab)}.team-h{color:var(--team)}.proj-h{color:var(--proj)}
+.item{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.wk{flex:0 0 52px;height:52px;border-radius:10px;color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+.lab .wk{background:var(--lab)}.team .wk{background:var(--team)}
+.b h3{margin:0 0 4px;font-size:17px}.b p{margin:0 0 6px;color:var(--mut);font-size:14.5px}.b p.who{color:var(--team);font-weight:600}
+.fs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+a.f{font-size:13.5px;text-decoration:none;color:var(--ink);background:#f1eee6;border:1px solid var(--line);padding:5px 11px;border-radius:8px}
+a.f:hover{background:#e8e3d6}
+.lab a.f{border-left:3px solid var(--lab)}.team a.f{border-left:3px solid var(--team)}
+.proj-box{background:var(--card);border:2px dashed var(--proj);border-radius:12px;padding:20px;color:var(--mut)}
+.proj-box b{color:var(--proj)}
+footer{max-width:980px;margin:0 auto;padding:0 24px 40px;color:var(--mut);font-size:13px}
+</style></head><body>
+<header>
+<h1>Хийсэн ажлын нэгдсэн хуудас</h1>
+<p>ICSI438 Программ хангамжийн төслийн баримт бичиг · Монгол Улсын Их Сургууль</p>
+<p>Н.Тэргэл (23b1num0048) · Багш: Ph.D. Батням Баттулга</p>
+</header>
+<nav><div><a class="l" href="#lab">Лаб (8)</a><a class="t" href="#team">Баг (3)</a><a class="p" href="#proj">Төсөл</a></div></nav>
+<main>
+<section id="lab"><h2 class="lab-h">Лабораторийн даалгавар</h2><p class="sub">Өөрөө хийсэн ажил, долоо хоног тус бүрээр.</p><article class="item lab"><div class="wk">1</div><div class="b"><h3>Баримтжуулгын төрөл ба Persona</h3><p>US-1.1 харьцуулалтын матриц (Stripe, MDN, FastAPI), US-1.2 Persona карт</p><div class="fs"><a class="f" href="files/w1/Week01_Barimtjuulga_MN.docx" download>Тайлан (.docx)</a></div></div></article><article class="item lab"><div class="wk">2</div><div class="b"><h3>SRS загвар ба Traceability</h3><p>IEEE-830 mapping хүснэгт, SRS загвар, traceability matrix</p><div class="fs"><a class="f" href="files/w2/23b1num0048_lab2.docx" download>Тайлан (.docx)</a><a class="f" href="files/w2/23b1num0048_lab2.pdf" download>PDF</a></div></div></article><article class="item lab"><div class="wk">3</div><div class="b"><h3>SRS: Corg.ly API</h3><p>15 функциональ шаардлага, NFR, шалгах журам</p><div class="fs"><a class="f" href="files/w3/23b1num0048_lab3.docx" download>Тайлан (.docx)</a><a class="f" href="files/w3/23b1num0048_lab3.pdf" download>PDF</a></div></div></article><article class="item lab"><div class="wk">4</div><div class="b"><h3>arc42, C4, ADR</h3><p>arc42 хэсгүүд, C4 загвар, архитектурын шийдвэр</p><div class="fs"><a class="f" href="files/w4/23b1num0048_lab4.docx" download>Тайлан (.docx)</a><a class="f" href="files/w4/23b1num0048_lab4.pdf" download>PDF</a></div></div></article><article class="item lab"><div class="wk">5</div><div class="b"><h3>OpenAPI ба кодын жишээ</h3><p>OpenAPI 3.0 тодорхойлолт, Bhatti-ийн 5 зарчмаар аудит, Swagger UI / Redoc сонголт</p><div class="fs"><a class="f" href="files/w5/openapi.yaml" download>openapi.yaml</a><a class="f" href="files/w5/code_samples.md" download>code_samples.md</a><a class="f" href="files/w5/audit_scorecard.md" download>audit_scorecard.md</a><a class="f" href="files/w5/decision_report.md" download>decision_report.md</a></div></div></article><article class="item lab"><div class="wk">6</div><div class="b"><h3>GitLab ба кодын баримтжуулалт</h3><p>Гар бичсэн ба AI docstring-ийн харьцуулалт, Sphinx, AI хуурамч зүйлийн тест</p><div class="fs"><a class="f" href="files/w6/Sprint06.pdf" download>Тайлан (PDF)</a><a class="f" href="files/w6/kitchen.zip" download>kitchen төсөл (.zip)</a><a class="f" href="https://gitlab.com/tergeln/kitchen" target="_blank" rel="noopener">Репо: tergeln/kitchen ↗</a></div></div></article><article class="item lab"><div class="wk">7</div><div class="b"><h3>Заавар, лавлах, microcopy</h3><p>US-7.1 заавар, US-7.2 «хэрхэн хийх», US-7.3 API лавлах, US-7.4 microcopy</p><div class="fs"><a class="f" href="files/w7/UE-7_full_mn.docx" download>Тайлан (.docx)</a></div></div></article><article class="item lab"><div class="wk">9</div><div class="b"><h3>Mini-Sprint: ADR, DoD, Retro</h3><p>ADR-001 (Donut + ARRS), багийн Definition of Done, спринтийн самбар, Retro</p><div class="fs"><a class="f" href="files/w9/adr-001-hybrid-ocr.md" download>adr-001-hybrid-ocr.md</a><a class="f" href="files/w9/definition-of-done.md" download>definition-of-done.md</a><a class="f" href="files/w9/sprint-board.md" download>sprint-board.md</a><a class="f" href="files/w9/retrospective-w09.md" download>retrospective-w09.md</a><a class="f" href="https://gitlab.com/tergeln/week9" target="_blank" rel="noopener">Репо: tergeln/week9 ↗</a></div></div></article></section>
+<section id="team"><h2 class="team-h">Багийн даалгавар</h2><p class="sub">Багийн бүрэлдэхүүн: Н.Тэргэл, Б.Намуундарь, Ж.Энхмэнд, А.Баясгалан.</p><article class="item team"><div class="wk">10</div><div class="b"><h3>M8 диаграмын багц</h3><p>C4 контекст, C4 контейнер, sequence, ER, BPMN. Issue #4-#8, MR !4.</p><p class="who">Тэргэл = Product Owner · Баясгалан = Scrum Master · Намуундарь = US-1/2/3 · Энхмэнд = US-4/5, README</p><div class="fs"><a class="f" href="files/w10/23B1NUM0048_w10.docx" download>Багийн тайлан (.docx)</a><a class="f" href="https://gitlab.com/tergeln/week9/-/tree/main/docs/diagrams" target="_blank" rel="noopener">Диаграмууд (GitLab) ↗</a></div></div></article><article class="item team"><div class="wk">11</div><div class="b"><h3>AI туршилт: хүний чанар ба AI-ийн хязгаар</h3><p>NFR шалгалт, release notes, README-ийн API хэсгийг кодтой тулган баталгаажуулсан. Гурван AI: Claude, ChatGPT, Gemini.</p><p class="who">Гурвуулаа: Тэргэл (Claude) · Намуундарь (ChatGPT) · Энхмэнд (Gemini)</p><div class="fs"><a class="f" href="files/w11/week11.docx" download>Багийн тайлан (.docx)</a><a class="f" href="files/w11/Team_prompt_compare.docx" download>Prompt харьцуулалт (.docx)</a><a class="f" href="files/w11/week11_tergel.docx" download>Тэргэлийн тайлан (.docx)</a><a class="f" href="files/w11/Week11_AI_tailan.docx" download>AI тайлан (.docx)</a><a class="f" href="files/w11/NFR_review_mn.docx" download>NFR шалгалт (.docx)</a><a class="f" href="https://gitlab.com/tergeln/kitchen/-/merge_requests/1" target="_blank" rel="noopener">README, MR !1 (GitLab) ↗</a></div></div></article><article class="item team"><div class="wk">12</div><div class="b"><h3>M9: Docs-as-Code pipeline</h3><p>MkDocs сайт, Mermaid, Sphinx, Vale, lychee, GitLab CI, Pages, tag-тай хувилбар, хүний хяналттай AI ноорог.</p><p class="who">Тэргэл бэлтгэсэн. Локал дээр шалгасан.</p><div class="fs"><a class="f" href="files/w12/M9_tailan.docx" download>Тайлан (.docx)</a><a class="f" href="files/w12/M9_docs_as_code.zip" download>M9 багц, 24 файл (.zip)</a></div></div></article></section>
+<section id="proj"><h2 class="proj-h">Миний төсөл</h2><div class="proj-box"><b>[Төслийн нэр]</b><br>Төслийн тайлбар, хийсэн ажил, репо холбоос энд орно.</div></section>
+</main>
+<footer>Файл бүр дээр дарж татаж авна. «↗» тэмдэгтэй холбоос GitLab руу очно.</footer>
+</body></html>
