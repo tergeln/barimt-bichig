@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 3 · SRS: Corg.ly API · Хийсэн ажил · barimt-bichig</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
 <header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="../../index.html" class="repo"><b>ICSI438</b><span class="sep">/</span>Программ хангамжийн баримт бичиг</a><span class="sp"></span><span class="who-h">Н.Тэргэл · 23b1num0048</span></header>
 <div class="wrap"><nav class="side"><a class="t-item" href="../../index.html"><span>Нүүр</span></a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="../w1/index.html"><span class="num">W1</span><span>Баримтжуулгын төрөл ба Persona</span></a><a class="t-item" href="../w2/index.html"><span class="num">W2</span><span>SRS загвар ба Traceability</span></a><a class="t-item on" href="index.html"><span class="num">W3</span><span>SRS: Corg.ly API</span></a><a class="t-item" href="../w4/index.html"><span class="num">W4</span><span>arc42, C4, ADR</span></a><a class="t-item" href="../w5/index.html"><span class="num">W5</span><span>OpenAPI ба кодын жишээ</span></a><a class="t-item" href="../w6/index.html"><span class="num">W6</span><span>GitLab ба кодын баримтжуулалт</span></a><a class="t-item" href="../w7/index.html"><span class="num">W7</span><span>Заавар, лавлах, microcopy</span></a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="../../team/w9/index.html"><span class="num">W9</span><span>Mini-Sprint: ADR, DoD, Retro</span></a><a class="t-item" href="../../team/w10/index.html"><span class="num">W10</span><span>M8 диаграмын багц</span></a><a class="t-item" href="../../team/w11/index.html"><span class="num">W11</span><span>AI туршилт</span></a><a class="t-item" href="../../team/w12/index.html"><span class="num">W12</span><span>M9 Docs-as-Code</span></a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="../../project/index.html"><span>USS үнийн санал</span></a><div class="t-sec hand">Эх материал</div><a class="t-item" href="../../handouts/index.html"><span>Багшийн даалгаврын бичгүүд</span></a></nav>
-<main><div class="crumbs"><a href="../../index.html">Нүүр</a> <span class="cs">›</span> <a href="index.html">Week 3 · SRS: Corg.ly API</a></div><h1 class="ptitle"><span class="tag lab">Лаб</span>Week 3 · SRS: Corg.ly API</h1><div class="tabs"><a class="" href="index.html">Даалгавар</a><a class="on" href="work.html">Хийсэн ажил</a></div><div class="box"><div class="box-h"><span class="fname"><span class="ft ft-docx">DOCX</span>23b1num0048_lab3.docx</span><span class="acts"><a class="btn" href="files/23b1num0048_lab3.docx" download>Татах</a></span></div><div class="box-b markdown-body"><h1 id="товч-тойм"><strong>1. Товч тойм</strong></h1>
+<main><div class="crumbs"><a href="../../index.html">Нүүр</a> <span class="cs">›</span> <a href="index.html">Week 3 · SRS: Corg.ly API</a></div><h1 class="ptitle"><span class="tag lab">Лаб</span>Week 3 · SRS: Corg.ly API</h1><div class="tabs"><a class="" href="index.html">Даалгавар</a><a class="on" href="work.html">Хийсэн ажил</a></div><div class="box"><div class="box-h"><span class="fname"><span class="ft ft-docx">DOCX</span>23b1num0048_lab3_v1.1.docx</span><span class="acts"><a class="btn" href="files/23b1num0048_lab3_v1.1.docx" download>Татах</a></span></div><div class="box-b markdown-body"><h1 id="товч-тойм"><strong>1. Товч тойм</strong></h1>
 <p>Corg.ly API нь гэрийн тэжээвэр амьтны дуу авиаг текст болгон
 хөрвүүлнэ. Хамрах хүрээ: REST API ба хөгжүүлэгчийн самбар. Зэрэглэл:
 Must &gt; Should &gt; Could.</p>
@@ -150,7 +150,7 @@ mock)</td>
 <td>NFR-01</td>
 <td>Гүйцэтгэл</td>
 <td>10 секундээс богино дууны хөрвүүлэг p95 &lt; 2000 мс байна (100
-зэрэгцээ хэрэглэгч).</td>
+зэрэгцээ хэрэглэгч, 10 минутын турш).</td>
 <td>k6 ачааллын тест</td>
 </tr>
 <tr class="even">
@@ -186,7 +186,9 @@ mock)</td>
 үндэслэж иш татна.</p>
 <h1 id="хүн-ба-ai-ийн-харьцуулалт-3-ялгаа"><strong>4. Хүн ба AI-ийн
 харьцуулалт (3 ялгаа)</strong></h1>
-<p>Доорх нь жишээ. Өөрийн бодит GPT-4/Claude хариугаар солино.</p>
+<p>AI: Claude Opus 5.5, 2026-11-17 (11-р долоо хоногийн туршилт 1, яг
+энэ SRS дээр). Бүтэн гаралт: NFR_review_mn.docx. ChatGPT, Gemini-ийн
+гаралттай харьцуулалт: Team_prompt_compare.docx.</p>
 <table>
 <colgroup>
 <col style="width: 5%" />
@@ -205,21 +207,25 @@ mock)</td>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>"The API shall respond quickly."</td>
-<td>Хэмжигдэхүйц хязгааргүй</td>
-<td>p95 &lt; 2000 мс (NFR-01)</td>
+<td>«NFR-09: Өгөгдлийг өдөр бүр нөөцөлнө. RPO ≤ 24 цаг, RTO ≤ 4
+цаг.»</td>
+<td>Эх сурвалжгүй тоо: оролцогч тал RPO/RTO-г тогтоогоогүй</td>
+<td>SRS-д оруулаагүй; «[TBD: оролцогч тал]» гэж нээлттэй асуулт
+болгосон</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>"Handle errors appropriately."</td>
-<td>Тодорхойгүй, шалгах боломжгүй</td>
-<td>Формат буруу бол HTTP 415 (FR-06)</td>
+<td>«NFR-14: … AES-256-аар шифрлэнэ. Дууны бичлэгийг 30 хоногийн дараа
+устгана.»</td>
+<td>Шаардаагүй стандарт ба хадгалах хугацааг зохиосон</td>
+<td>NFR-03 (TLS 1.2+, SHA-256) хэвээр; хадгалах хугацааг [TBD]</td>
 </tr>
 <tr class="odd">
 <td>3</td>
-<td>"UI must be beautiful and secure."</td>
-<td>FR ба NFR холилдсон</td>
-<td>NFR-03 ба NFR-05 болгон салгав</td>
+<td>«NFR-01: peer review-д „10 мин“ нэмсэн гэсэн ч текстэд
+байхгүй.»</td>
+<td>AI зөв: миний ноорог өөртэйгөө зөрчилдсөн</td>
+<td>NFR-01-д «10 минутын турш» гэж нэмсэн</td>
 </tr>
 </tbody>
 </table>
@@ -261,11 +267,202 @@ v1.0</strong></h1>
 </tr>
 </tbody>
 </table>
-<h1 id="definition-of-done"><strong>6. Definition of Done</strong></h1>
+<h1 id="мөрдөх-матриц-traceability"><strong>6. Мөрдөх матриц
+(Traceability)</strong></h1>
+<p>Шаардлага бүрийн эх сурвалж, зэрэглэл, шалгах арга, хариуцагч ба
+тестийг нэг мөрөнд холбов. Тест бүрийн алхам нь 2–3-р хэсгийн «Шалгах
+журам» баганад байна.</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 23%" />
+<col style="width: 11%" />
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>ID</strong></th>
+<th><strong>Эх сурвалж (үндэслэл)</strong></th>
+<th><strong>Зэрэглэл</strong></th>
+<th><strong>Шалгах арга</strong></th>
+<th><strong>Хариуцагч</strong></th>
+<th><strong>Тест</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>FR-01</td>
+<td>Corg.ly кейс: хөгжүүлэгчийн бүртгэл, эхний алхам</td>
+<td>Must</td>
+<td>Test</td>
+<td>Backend (API)</td>
+<td>T-01</td>
+</tr>
+<tr class="even">
+<td>FR-02</td>
+<td>API нэвтрэлт; HTTP 401 (RFC 9110)</td>
+<td>Must</td>
+<td>Test</td>
+<td>Backend (API)</td>
+<td>T-02</td>
+</tr>
+<tr class="odd">
+<td>FR-03</td>
+<td>Corg.ly кейс: үндсэн функц, дуу → текст</td>
+<td>Must</td>
+<td>Test</td>
+<td>Backend (ML)</td>
+<td>T-03</td>
+</tr>
+<tr class="even">
+<td>FR-04</td>
+<td>Corg.ly кейс: хөрвүүлгийн найдвартай байдал</td>
+<td>Must</td>
+<td>Test</td>
+<td>Backend (ML)</td>
+<td>T-04</td>
+</tr>
+<tr class="odd">
+<td>FR-05</td>
+<td>Corg.ly кейс: дэмжих амьтны төрөл</td>
+<td>Should</td>
+<td>Test</td>
+<td>Backend (API)</td>
+<td>T-05</td>
+</tr>
+<tr class="even">
+<td>FR-06</td>
+<td>Файлын формат; HTTP 415 (RFC 9110)</td>
+<td>Must</td>
+<td>Test</td>
+<td>Backend (API)</td>
+<td>T-06</td>
+</tr>
+<tr class="odd">
+<td>FR-07</td>
+<td>Хүсэлтийн хязгаар; HTTP 429 (RFC 6585), peer review №1</td>
+<td>Must</td>
+<td>Test</td>
+<td>Backend (API)</td>
+<td>T-07</td>
+</tr>
+<tr class="even">
+<td>FR-08</td>
+<td>Хөгжүүлэгчийн самбар: түүх харах</td>
+<td>Should</td>
+<td>Test</td>
+<td>Frontend (самбар)</td>
+<td>T-08</td>
+</tr>
+<tr class="odd">
+<td>FR-09</td>
+<td>Хэрэглэгч өөрийн өгөгдлийг устгах эрх</td>
+<td>Should</td>
+<td>Test</td>
+<td>Backend (API)</td>
+<td>T-09</td>
+</tr>
+<tr class="even">
+<td>FR-10</td>
+<td>Хөгжүүлэгчийн самбар: хэрэглээний хяналт</td>
+<td>Should</td>
+<td>Test</td>
+<td>Frontend (самбар)</td>
+<td>T-10</td>
+</tr>
+<tr class="odd">
+<td>FR-11</td>
+<td>Монгол ба англи хэлтэй хэрэглэгч</td>
+<td>Should</td>
+<td>Test</td>
+<td>Backend (ML)</td>
+<td>T-11</td>
+</tr>
+<tr class="even">
+<td>FR-12</td>
+<td>Урт ажлын мэдэгдэл (webhook)</td>
+<td>Could</td>
+<td>Test</td>
+<td>Backend (API)</td>
+<td>T-12</td>
+</tr>
+<tr class="odd">
+<td>FR-13</td>
+<td>Асинхрон ажлын төлөв</td>
+<td>Must</td>
+<td>Test</td>
+<td>Backend (API)</td>
+<td>T-13</td>
+</tr>
+<tr class="even">
+<td>FR-14</td>
+<td>Түлхүүр солих (OWASP API Security)</td>
+<td>Should</td>
+<td>Test</td>
+<td>Backend (API)</td>
+<td>T-14</td>
+</tr>
+<tr class="odd">
+<td>FR-15</td>
+<td>Загварын чанарын санал хүсэлт</td>
+<td>Could</td>
+<td>Test</td>
+<td>Frontend (самбар)</td>
+<td>T-15</td>
+</tr>
+<tr class="even">
+<td>NFR-01</td>
+<td>Гүйцэтгэл; peer review №2</td>
+<td>Must</td>
+<td>Test (k6)</td>
+<td>DevOps</td>
+<td>T-16</td>
+</tr>
+<tr class="odd">
+<td>NFR-02</td>
+<td>Найдвартай байдал (99.9% SLA)</td>
+<td>Must</td>
+<td>Analysis (uptime)</td>
+<td>DevOps</td>
+<td>T-17</td>
+</tr>
+<tr class="even">
+<td>NFR-03</td>
+<td>Аюулгүй байдал (TLS, түлхүүрийн хэш)</td>
+<td>Must</td>
+<td>Inspection (SSL Labs)</td>
+<td>DevOps</td>
+<td>T-18</td>
+</tr>
+<tr class="odd">
+<td>NFR-04</td>
+<td>Засвар үйлчилгээ (тестийн хамрах хүрээ)</td>
+<td>Must</td>
+<td>Analysis (CI coverage)</td>
+<td>Backend (API)</td>
+<td>T-19</td>
+</tr>
+<tr class="even">
+<td>NFR-05</td>
+<td>Хүртээмж (WCAG 2.1 AA)</td>
+<td>Must</td>
+<td>Test (axe, Lighthouse)</td>
+<td>Frontend (самбар)</td>
+<td>T-20</td>
+</tr>
+</tbody>
+</table>
+<p>Тэмдэглэл: «Эх сурвалж» нь шаардлага гарсан баримт эсвэл стандарт;
+ярилцлага хийгээгүй. Энэ бие даасан лабд бүх хариуцагчийн үүргийг
+Н.Тэргэл гүйцэтгэнэ.</p>
+<h1 id="definition-of-done"><strong>7. Definition of Done</strong></h1>
 <ul>
 <li><p>SRS v1.0 workspace-д нийтлэгдсэн</p></li>
 <li><p>Хүн-AI харьцуулалтын хүснэгт байршуулсан</p></li>
 <li><p>Peer review-ийн ≥ 3 сэтгэгдэлд хариулсан</p></li>
 <li><p>Шаардлагын ≥ 80% туршилтаар баталгаажсан</p></li>
+<li><p>Мөрдөх матриц 20 шаардлагыг бүгдийг хамарсан</p></li>
 </ul>
 </div></div><nav class="pnav"><a class="pn prev" href="../w2/index.html"><small>← Өмнөх</small>Week 2 · SRS загвар ба Traceability</a><a class="pn next" href="../w4/index.html"><small>Дараах →</small>Week 4 · arc42, C4, ADR</a></nav></main></div></body></html>
