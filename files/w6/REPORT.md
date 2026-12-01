@@ -13,7 +13,7 @@
 | US-6.1 Docstring | Нийтийн тэмдэгт бүр: тайлбар, параметр, буцаах утга, алдаа, жишээ; дотоод функцийг тайлбарласан | `kitchen/inventory.py`: 4 класс, 4 метод, бүгд жишээтэй; `_normalize`-д «нийтийн API-д орохгүй» коммент | ✅ |
 | US-6.2 CI/CD | Sphinx build CI-д, `-W`, GitLab Pages | `.gitlab-ci.yml`; `audit/sphinx_build.log` (build succeeded); сайт дээрх холбоос | ✅ |
 | US-6.3 AI аудит | Гар ба AI diff, 5 зарчмын аудит, ≥1 зохиомол API | `audit/manual_vs_ai.diff`, `bhatti_audit_table.md` (8 засвар), 6 hallucination | ✅ |
-| US-6.4 TODO → Issue | TODO-г Issue болгож `TODO(#N)` хэлбэрт | `technical_debt.md`, `TODO(#1)` | ⚠️ Issue #1-ийг GitLab дээр үүсгэх |
+| US-6.4 TODO → Issue | TODO-г Issue болгож `TODO(#N)` хэлбэрт | `technical_debt.md`, `TODO(#1)`, [Issue #1](https://gitlab.com/tergeln/kitchen/-/issues/1) | ✅ |
 
 ## UE-6 · 4 үе шат
 
@@ -42,7 +42,7 @@ $ python -m pytest --doctest-modules kitchen tests
 22 passed, 3 xfailed
 ```
 
-- **22 passed:** 8 docstring жишээ (doctest) + 14 үйлдлийн тест (`tests/test_inventory.py`).
+- **22 passed:** 8 docstring жишээ (doctest) + 13 үйлдлийн тест (`tests/test_inventory.py`) + 1 docstring-д зохиомол нэр байхгүйг шалгах тест.
 - **3 xfailed:** AI хувилбарын hallucination-ийг илрүүлдэг тест. `strict=True` тул AI хувилбар «зөв» болж хувирвал тест улаан болно.
 
 ## Сайжруулалт (v0.2)
@@ -50,7 +50,7 @@ $ python -m pytest --doctest-modules kitchen tests
 | Өөрчлөлт | Шалтгаан |
 |---|---|
 | `InventoryItem`, `UnknownItemError`, `OutOfStockError`-д жишээ нэмсэн | US-6.1: docstring бүр жишээтэй байх |
-| `tests/test_inventory.py` (14 тест) нэмсэн | Docstring-ийн мэдэгдэл бүрийг кодоор баталгаажуулах |
+| `tests/test_inventory.py` (13 тест) нэмсэн | Docstring-ийн мэдэгдэл бүрийг кодоор баталгаажуулах |
 | CI нэг job-д `--doctest-modules` + MR дээр ажилладаг болгосон | Merge хийхээс өмнө баригдана |
 | Сайтын нүүр хуудсанд уншигч, суулгах, жишээ, алдааны хүснэгт нэмсэн | Нүүр хуудас хоосон байсан |
 | `TODO(#12)` → `TODO(#1)`, Issue-ийн бүрэн тайлбар | #12 гэж байхгүй issue заасан нь өөрөө «худал коммент» байсан |

@@ -87,7 +87,7 @@ pre.pdft{white-space:pre-wrap;font-size:13px}
 .scard .tag{width:fit-content}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}.lbtn{border:1px solid var(--bd);border-radius:8px;padding:6px 14px;font-weight:600;font-size:13.5px;background:#fff}.lbtn.live{background:var(--team);color:#fff;border-color:var(--team)}.lbtn:hover{text-decoration:none;filter:brightness(.96)}
 </style></head><body>
-<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span><span class="sp"></span><a class="hbtn" href="project-calc.html">🧮 Тооцоолуур</a></header>
+<header class="top"><button class="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="Цэс">☰</button><a href="index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
 <div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="w1.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="w2.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="w3.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="w4.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="w5.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item on" href="w6.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="w7.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="w9.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><a class="t-item" href="w10.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="w11.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item" href="w12.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="project.html"><span class="fold">📁</span>USS үнийн санал</a><div class="t-sec hand">Lab handouts</div><a class="t-item" href="handouts.html"><span class="fold">📋</span>Даалгаврын бичгүүд</a></nav>
 <main><div class="crumbs"><a href="index.html">barimt-bichig</a> / <a href="w6-work.html">Week 6 · GitLab ба кодын баримтжуулалт</a> / <b>REPORT.md</b></div><div class="box"><div class="box-h"><span>📝 <b>REPORT.md</b></span><span class="acts"><a class="btn" href="files/w6/REPORT.md" download>Татах</a></span></div><div class="box-b markdown-body"><h1 id="sprint-06--кодын-баримтжуулалт-ба-ai-аудит">Sprint 06 · Кодын
 баримтжуулалт ба AI аудит</h1>
@@ -137,8 +137,9 @@ hallucination</strong> илрүүлж, тестээр автоматаар ба�
 <tr class="even">
 <td>US-6.4 TODO → Issue</td>
 <td>TODO-г Issue болгож <code>TODO(#N)</code> хэлбэрт</td>
-<td><code>technical_debt.md</code>, <code>TODO(#1)</code></td>
-<td>⚠️ Issue #1-ийг GitLab дээр үүсгэх</td>
+<td><code>technical_debt.md</code>, <code>TODO(#1)</code>, <a
+href="https://gitlab.com/tergeln/kitchen/-/issues/1">Issue #1</a></td>
+<td>✅</td>
 </tr>
 </tbody>
 </table>
@@ -216,8 +217,9 @@ hallucination</strong> илрүүлж, тестээр автоматаар ба�
 <pre class="text"><code>$ python -m pytest --doctest-modules kitchen tests
 22 passed, 3 xfailed</code></pre>
 <ul>
-<li><strong>22 passed:</strong> 8 docstring жишээ (doctest) + 14
-үйлдлийн тест (<code>tests/test_inventory.py</code>).</li>
+<li><strong>22 passed:</strong> 8 docstring жишээ (doctest) + 13
+үйлдлийн тест (<code>tests/test_inventory.py</code>) + 1 docstring-д
+зохиомол нэр байхгүйг шалгах тест.</li>
 <li><strong>3 xfailed:</strong> AI хувилбарын hallucination-ийг
 илрүүлдэг тест. <code>strict=True</code> тул AI хувилбар «зөв» болж
 хувирвал тест улаан болно.</li>
@@ -237,7 +239,7 @@ hallucination</strong> илрүүлж, тестээр автоматаар ба�
 <td>US-6.1: docstring бүр жишээтэй байх</td>
 </tr>
 <tr class="even">
-<td><code>tests/test_inventory.py</code> (14 тест) нэмсэн</td>
+<td><code>tests/test_inventory.py</code> (13 тест) нэмсэн</td>
 <td>Docstring-ийн мэдэгдэл бүрийг кодоор баталгаажуулах</td>
 </tr>
 <tr class="odd">
