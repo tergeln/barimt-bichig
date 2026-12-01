@@ -1,0 +1,238 @@
+openapi: 3.0.3
+info:
+  title: USS Үнийн санал API
+  version: 1.0.0
+  description: |
+    USS цэвэрлэгээний компанийн онлайн үнийн санал. Хэрэглэгч 9 мэдээлэл
+    илгээж, 6 алхамтай дүрмийн загвараар тооцсон үнэ, задаргааг авна.
+servers:
+  - url: https://api.uss.mn/v1
+    description: Production (жишээ хаяг)
+security:
+  - ApiKeyAuth: []
+tags:
+  - name: Quotes
+  - name: Catalog
+  - name: Bookings
+paths:
+  /quotes:
+    post:
+      tags: [Quotes]
+      summary: Үнийн санал тооцох
+      description: Оролтыг шалгаж, 6 алхмаар тооцсон эцсийн үнэ ба задаргааг буцаана. Өгөгдлийг хадгалахгүй (NFR-05).
+      operationId: createQuote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/QuoteRequest' }
+            example:
+              service: standard
+              area_m2: 80
+              bedrooms: 2
+              bathrooms: 2
+              dirt: medium
+              pets: one
+              home: apartment
+              urgency: scheduled
+              zone: central
+              frequency: once
+              addons: { fridge: 1 }
+      responses:
+        '200':
+          description: Тооцсон үнэ
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Quote' }
+              example:
+                base_hours: 3.95
+                multiplier: 1.4375
+                adjusted_hours: 5.68
+                labor_price: 142039
+                addons_price: 25000
+                discount: 0
+                final_price: 167000
+                duration_min: 371
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '500': { $ref: '#/components/responses/ServerError' }
+  /services:
+    get:
+      tags: [Catalog]
+      summary: Үйлчилгээний төрлүүд ба production rate
+      operationId: listServices
+      responses:
+        '200':
+          description: Үйлчилгээний жагсаалт
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Service' }
+              example:
+                - { id: standard, name: Энгийн цэвэрлэгээ, unit: m2, rate_per_hour: 35 }
+                - { id: windows, name: Цонх угаах, unit: piece, rate_per_hour: 6 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '500': { $ref: '#/components/responses/ServerError' }
+  /addons:
+    get:
+      tags: [Catalog]
+      summary: Нэмэлт үйлчилгээний үнэ
+      operationId: listAddons
+      responses:
+        '200':
+          description: Нэмэлт үйлчилгээ
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Addon' }
+              example:
+                - { id: fridge, name: Хөргөгчийн дотор, price: 25000, extra_min: 30 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '500': { $ref: '#/components/responses/ServerError' }
+  /zones:
+    get:
+      tags: [Catalog]
+      summary: Байршлын бүс ба коэффициент
+      operationId: listZones
+      responses:
+        '200':
+          description: Бүсүүд
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Zone' }
+              example:
+                - { id: central, name: Төвийн бүс, multiplier: 1.0 }
+                - { id: remote, name: Алслагдсан, multiplier: 1.2 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '500': { $ref: '#/components/responses/ServerError' }
+  /bookings:
+    post:
+      tags: [Bookings]
+      summary: Үнийн саналаар захиалга үүсгэх (FR-15)
+      operationId: createBooking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BookingRequest' }
+            example:
+              quote: { service: standard, area_m2: 80, bedrooms: 2, bathrooms: 2, dirt: medium, pets: one }
+              date: '2026-12-10'
+              time_slot: '10:00'
+              address: Хан-Уул дүүрэг, 15-р хороо
+              phone: '99112233'
+      responses:
+        '201':
+          description: Захиалга үүссэн
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+              example: { booking_id: USS-2026-00125, final_price: 142000, status: pending }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409':
+          description: Сонгосон цагт цэвэрлэгч байхгүй
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example: { code: slot_taken, message: Энэ цагт цэвэрлэгч завгүй байна. Өөр цаг сонгоно уу. }
+        '500': { $ref: '#/components/responses/ServerError' }
+components:
+  securitySchemes:
+    ApiKeyAuth: { type: apiKey, in: header, name: X-API-Key }
+  responses:
+    BadRequest:
+      description: Буруу оролт
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { code: invalid_area, message: Талбай 1–1000 м² байх ёстой. }
+    Unauthorized:
+      description: API түлхүүр буруу эсвэл байхгүй
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { code: unauthorized, message: API түлхүүрээ шалгана уу. }
+    ServerError:
+      description: Серверийн алдаа
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { code: internal_error, message: Түр алдаа гарлаа. Хэсэг хугацааны дараа дахин оролдоно уу. }
+  schemas:
+    QuoteRequest:
+      type: object
+      required: [service]
+      properties:
+        service: { type: string, enum: [standard, deep, move_out, post_renovation, windows, kitchen, bathroom] }
+        area_m2: { type: number, minimum: 1, maximum: 1000, example: 80 }
+        units: { type: integer, minimum: 1, example: 12 }
+        bedrooms: { type: integer, minimum: 0, example: 2 }
+        bathrooms: { type: integer, minimum: 0, example: 2 }
+        dirt: { type: string, enum: [low, medium, high], default: low }
+        pets: { type: string, enum: [none, one, many], default: none }
+        home: { type: string, enum: [apartment, house], default: apartment }
+        urgency: { type: string, enum: [scheduled, tomorrow, today], default: scheduled }
+        zone: { type: string, enum: [central, outer, remote], default: central }
+        frequency: { type: string, enum: [once, monthly, biweekly, weekly], default: once }
+        addons:
+          type: object
+          additionalProperties: { type: integer, minimum: 1 }
+          example: { fridge: 1, window: 2 }
+    Quote:
+      type: object
+      required: [base_hours, multiplier, adjusted_hours, labor_price, addons_price, discount, final_price, duration_min]
+      properties:
+        base_hours: { type: number, example: 3.95 }
+        multiplier: { type: number, example: 1.4375 }
+        adjusted_hours: { type: number, example: 5.68 }
+        labor_price: { type: number, example: 142039 }
+        addons_price: { type: integer, example: 25000 }
+        discount: { type: number, example: 0 }
+        final_price: { type: integer, example: 167000 }
+        duration_min: { type: integer, example: 371 }
+    Service:
+      type: object
+      properties:
+        id: { type: string, example: standard }
+        name: { type: string, example: Энгийн цэвэрлэгээ }
+        unit: { type: string, enum: [m2, piece] }
+        rate_per_hour: { type: number, example: 35 }
+    Addon:
+      type: object
+      properties:
+        id: { type: string, example: fridge }
+        name: { type: string, example: Хөргөгчийн дотор }
+        price: { type: integer, example: 25000 }
+        extra_min: { type: integer, example: 30 }
+    Zone:
+      type: object
+      properties:
+        id: { type: string, example: central }
+        name: { type: string, example: Төвийн бүс }
+        multiplier: { type: number, example: 1.0 }
+    BookingRequest:
+      type: object
+      required: [quote, date, time_slot, address, phone]
+      properties:
+        quote: { $ref: '#/components/schemas/QuoteRequest' }
+        date: { type: string, format: date }
+        time_slot: { type: string, example: '10:00' }
+        address: { type: string }
+        phone: { type: string, pattern: '^[0-9]{8}$' }
+    Booking:
+      type: object
+      properties:
+        booking_id: { type: string, example: USS-2026-00125 }
+        final_price: { type: integer, example: 142000 }
+        status: { type: string, enum: [pending, confirmed, cancelled] }
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string, example: invalid_area }
+        message: { type: string, example: Талбай 1–1000 м² байх ёстой. }
