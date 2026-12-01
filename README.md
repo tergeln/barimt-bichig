@@ -19,6 +19,7 @@ barimt-bichig/
 ├── team/               # багийн даалгавар (w9 … w12), бүтэц нь labs/-тай ижил
 ├── project/            # миний төсөл: USS үнийн санал
 │   ├── index.html      # тойм
+│   ├── about.html      # төслийн тухай
 │   ├── calculator.html # үнийн тооцоолуур
 │   ├── docs/           # W1–W12 баримтууд
 │   ├── diagrams/       # C4, sequence, ER, BPMN (SVG)
