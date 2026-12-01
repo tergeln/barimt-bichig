@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><title>README.md</title><style>body{font-family:Inter,system-ui,"Segoe UI",sans-serif;max-width:860px;margin:0 auto;padding:24px;line-height:1.6;color:#1d2330}
+pre{background:#f4f2ec;padding:14px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+code{background:#f4f2ec;padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}td,th{border:1px solid #d9d4c7;padding:6px 10px;text-align:left;vertical-align:top}th{background:#f4f2ec}
+h1,h2,h3{line-height:1.25}.path{color:#5b6475;font-size:13px;margin-bottom:12px}a{color:#1F5FBF}</style></head><body><div class="path">M9_docs_as_code/README.md</div><h1 id="kitchen-гал-тогооны-агуулахын-модуль">Kitchen: гал тогооны
+агуулахын модуль</h1>
+<p>Тогооны түүхий эдийн нөөцийг бүртгэх, зарцуулах, дуусч буй түүхий
+эдийг илрүүлэх Python модуль.</p>
+<p>Баримт бичгийн сайт (GitLab Pages): <a
+href="https://kitchen-fd6fdb.gitlab.io">kitchen-fd6fdb.gitlab.io</a></p>
+<h2 id="хавтасны-бүтэц">Хавтасны бүтэц</h2>
+<pre class="text"><code>kitchen/                  Python модуль
+tests/                    pytest тест
+docs/                     Бүх баримт бичиг (Markdown, MkDocs)
+├── requirements/         Шаардлага, техникийн өр
+├── architecture/         Архитектур, Mermaid диаграм (.mmd эх файлтай)
+├── api/                  API лавлах
+├── user-guide/           Хэрэглэгчийн гарын авлага, хувь нэмэр оруулах
+├── project/              AI лог, аудит, ретроспектив, өөрчлөлтийн түүх
+└── source/               Sphinx docstring лавлах (site/reference/ руу build хийгдэнэ)
+styles/Kitchen/           Vale дүрэм: хориотой үг, нэр томьёоны толь
+scripts/ai_doc_draft.py   AI draft pipeline
+mkdocs.yml                Сайтын тохиргоо, навигаци
+.gitlab-ci.yml            test → lint → build → check → deploy</code></pre>
+<h2 id="хувь-нэмэр-оруулах">Хувь нэмэр оруулах</h2>
+<ol type="1">
+<li><p><code>main</code>-ээс салбар үүсгэнэ (<code>main</code>
+хамгаалагдсан, шууд push хийхгүй).</p></li>
+<li><p><code>docs/</code> доторх Markdown-ыг засна, шинэ хуудсыг
+<code>mkdocs.yml</code>-ийн <code>nav</code>-д нэмнэ.</p></li>
+<li><p>Шалгана:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="at">-r</span> requirements-docs.txt</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">mkdocs</span> serve          <span class="co"># http://127.0.0.1:8000</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">vale</span> docs/</span></code></pre></div></li>
+<li><p>Merge request нээж, багийн гишүүнийг reviewer болгоно. Pipeline
+ногоон, reviewer зөвшөөрсний дараа merge.</p></li>
+</ol>
+<p>Дэлгэрэнгүй: <a
+href="docs/user-guide/contributing.md">docs/user-guide/contributing.md</a></p>
+<h2 id="pipeline">Pipeline</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Үе шат</th>
+<th>Job</th>
+<th>MR</th>
+<th><code>main</code></th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>test</td>
+<td><code>docstring-tests</code></td>
+<td>✓</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>lint</td>
+<td><code>vale-lint</code></td>
+<td>✓</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>build</td>
+<td><code>docs-build</code> (MkDocs + Sphinx)</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr class="even">
+<td>check</td>
+<td><code>link-check-internal</code>, <code>link-check-external</code>,
+<code>ai-review-guard</code></td>
+<td>✓</td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>deploy</td>
+<td><code>pages</code></td>
+<td></td>
+<td>✓</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>deploy</td>
+<td><code>docs-snapshot</code></td>
+<td></td>
+<td></td>
+<td>✓</td>
+</tr>
+<tr class="odd">
+<td>ai</td>
+<td><code>ai-doc-draft</code> (гараар)</td>
+<td>✓</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="гадаад-холбоосын-шийдвэр">Гадаад холбоосын шийдвэр</h3>
+<ul>
+<li><strong>Дотоод холбоос</strong> эвдэрвэл pipeline
+<strong>унана</strong> (<code>link-check-internal</code>).</li>
+<li><strong>Гадаад холбоос</strong> эвдэрвэл зөвхөн
+<strong>анхааруулна</strong> (<code>link-check-external</code>,
+<code>allow_failure: true</code>). Шалтгаан: гадаад сайт түр унтарснаас
+болж баримт бичгийн merge хаагдах ёсгүй. Анхааруулгыг долоо хоног бүр
+шалгана.</li>
+</ul>
+<h3 id="ai-draft-pipeline">AI draft pipeline</h3>
+<p><code>ai-doc-draft</code> job нь MR-ийн кодын diff-ээс prompt
+бэлтгэж, ноорог бичүүлээд <strong>Draft</strong> MR нээнэ. Автоматаар
+merge хийхгүй. AI логийн Verify багана бөглөгдөх хүртэл
+<code>ai-review-guard</code> pipeline-ийг унагаана. Тохиргоо:
+<code>scripts/ai_doc_draft.py</code>-ийн эхний тайлбар.</p>
+<h2 id="хувилбар">Хувилбар</h2>
+<p>Баримт бичгийн хувилбарыг tag-аар тэмдэглэнэ:
+<code>v1.0.0-docs</code>. Tag бүрд <code>docs-snapshot</code> job
+хөлдөөсөн хуулбарыг хадгална. Түүх: <a
+href="docs/project/changelog.md">docs/project/changelog.md</a></p>
+<h2 id="тест">Тест</h2>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install pytest</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> doctest kitchen/inventory.py</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pytest tests <span class="at">-v</span></span></code></pre></div>
+<hr />
+<p><em>AI ашигласан тухай: API хэсгийг Claude Opus 5.5 (2026-11-23),
+pipeline-ийн тохиргоог Claude Opus 5.5 (2026-11-30) ноороглосон. Бичлэг:
+<a href="docs/project/ai-log.md">docs/project/ai-log.md</a> (AI-02,
+AI-03).</em></p>
+</body></html>

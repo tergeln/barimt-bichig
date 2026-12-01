@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><title>openapi.yaml</title><style>body{font-family:Inter,system-ui,"Segoe UI",sans-serif;max-width:860px;margin:0 auto;padding:24px;line-height:1.6;color:#1d2330}
+pre{background:#f4f2ec;padding:14px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+code{background:#f4f2ec;padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}td,th{border:1px solid #d9d4c7;padding:6px 10px;text-align:left;vertical-align:top}th{background:#f4f2ec}
+h1,h2,h3{line-height:1.25}.path{color:#5b6475;font-size:13px;margin-bottom:12px}a{color:#1F5FBF}</style></head><body><div class="path">w5/openapi.yaml</div><pre><code>openapi: 3.0.3
+info:
+  title: Corg.ly Pet Onboarding &amp; Translation API
+  version: 1.0.0
+  description: Тэжээвэр амьтныг бүртгэх, дуу хоолойг орчуулах албан ёсны API баримт бичиг.
+  license:
+    name: Apache 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0.html
+servers:
+  - url: https://api.corg.ly/v1
+    description: Production сервер
+security:
+  - BearerAuth: []
+tags:
+  - name: Pets
+    description: Тэжээвэр амьтны бүртгэл
+  - name: Audio
+    description: Дуу хоолойн орчуулга
+  - name: Webhooks
+    description: Үйл явдлын мэдэгдэл
+paths:
+  /pets/upload-photo:
+    post:
+      tags: [Pets]
+      operationId: uploadPetPhoto
+      summary: Тэжээвэр амьтны зураг оруулах
+      description: multipart/form-data ашиглан амьтны зургийг оруулна.
+      parameters:
+        - name: X-Request-Id
+          in: header
+          required: false
+          description: Хүсэлтийг мөрдөхөд ашиглах давтагдахгүй дугаар.
+          schema:
+            type: string
+            example: req_20261005_0001
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [pet_id, photo]
+              properties:
+                pet_id:
+                  type: string
+                  example: corgi_98231
+                photo:
+                  type: string
+                  format: binary
+            encoding:
+              photo:
+                contentType: image/jpeg, image/png
+      responses:
+        &quot;200&quot;:
+          description: Зураг амжилттай орлоо.
+          content:
+            application/json:
+              schema:
+                $ref: &quot;#/components/schemas/PhotoUploadResult&quot;
+              example:
+                pet_id: corgi_98231
+                photo_url: https://media.corg.ly/photos/einstein.jpg
+                uploaded_at: &quot;2026-10-05T12:17:00Z&quot;
+        &quot;400&quot;:
+          $ref: &quot;#/components/responses/BadRequest&quot;
+        &quot;401&quot;:
+          $ref: &quot;#/components/responses/Unauthorized&quot;
+        &quot;413&quot;:
+          description: Зургийн хэмжээ хэт том байна.
+          content:
+            application/json:
+              schema:
+                $ref: &quot;#/components/schemas/Error&quot;
+              example:
+                code: payload_too_large
+                message: Зураг 10 MB-аас хэтрэхгүй байх ёстой.
+        &quot;500&quot;:
+          $ref: &quot;#/components/responses/ServerError&quot;
+  /audio/translate-bark:
+    post:
+      tags: [Audio]
+      operationId: translateBark
+      summary: Хуцах дууны утгыг орчуулах
+      description: Аудио файлыг илгээж, амьтан юу хэлснийг текстээр авна.
+      parameters:
+        - name: language
+          in: query
+          required: false
+          description: Хариуны хэл.
+          schema:
+            type: string
+            enum: [mn, en]
+            default: mn
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [pet_id, audio]
+              properties:
+                pet_id:
+                  type: string
+                  example: corgi_98231
+                audio:
+                  type: string
+                  format: binary
+      responses:
+        &quot;200&quot;:
+          description: Орчуулга амжилттай хийгдлээ.
+          content:
+            application/json:
+              schema:
+                $ref: &quot;#/components/schemas/BarkTranslation&quot;
+              example:
+                pet_id: corgi_98231
+                meaning: Надад хоол өгөөч!
+                confidence: 0.87
+        &quot;400&quot;:
+          $ref: &quot;#/components/responses/BadRequest&quot;
+        &quot;401&quot;:
+          $ref: &quot;#/components/responses/Unauthorized&quot;
+        &quot;422&quot;:
+          description: Аудио файлыг боловсруулах боломжгүй байна.
+          content:
+            application/json:
+              schema:
+                $ref: &quot;#/components/schemas/Error&quot;
+              example:
+                code: unprocessable_audio
+                message: Аудио файлд хуцах дуу олдсонгүй.
+        &quot;500&quot;:
+          $ref: &quot;#/components/responses/ServerError&quot;
+  /webhooks/subscribe:
+    post:
+      tags: [Webhooks]
+      operationId: subscribeWebhook
+      summary: Webhook бүртгүүлэх
+      description: Амьтны үйл явдал болоход таны URL руу мэдэгдэл илгээнэ.
+      parameters:
+        - name: X-Request-Id
+          in: header
+          required: false
+          description: Хүсэлтийг мөрдөхөд ашиглах дугаар.
+          schema:
+            type: string
+            example: req_20261005_0002
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: &quot;#/components/schemas/WebhookSubscribeRequest&quot;
+            example:
+              url: https://hooks.example.mn/corgly/events
+              events: [pet.photo_uploaded, pet.bark_translated]
+      responses:
+        &quot;201&quot;:
+          description: Webhook бүртгэгдлээ.
+          content:
+            application/json:
+              schema:
+                $ref: &quot;#/components/schemas/WebhookSubscription&quot;
+              example:
+                webhook_id: wh_5521
+                url: https://hooks.example.mn/corgly/events
+                events: [pet.photo_uploaded, pet.bark_translated]
+                created_at: &quot;2026-10-05T12:20:00Z&quot;
+        &quot;400&quot;:
+          $ref: &quot;#/components/responses/BadRequest&quot;
+        &quot;401&quot;:
+          $ref: &quot;#/components/responses/Unauthorized&quot;
+        &quot;409&quot;:
+          description: Энэ URL аль хэдийн бүртгэгдсэн байна.
+          content:
+            application/json:
+              schema:
+                $ref: &quot;#/components/schemas/Error&quot;
+              example:
+                code: webhook_exists
+                message: Энэ URL-ээр webhook бүртгэгдсэн байна.
+        &quot;500&quot;:
+          $ref: &quot;#/components/responses/ServerError&quot;
+  /webhooks/unsubscribe:
+    post:
+      tags: [Webhooks]
+      operationId: unsubscribeWebhook
+      summary: Webhook цуцлах
+      description: Бүртгэлтэй webhook-ийг ID-аар нь цуцална.
+      parameters:
+        - name: X-Request-Id
+          in: header
+          required: false
+          description: Хүсэлтийг мөрдөхөд ашиглах дугаар.
+          schema:
+            type: string
+            example: req_20261005_0003
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [webhook_id]
+              properties:
+                webhook_id:
+                  type: string
+                  example: wh_5521
+            example:
+              webhook_id: wh_5521
+      responses:
+        &quot;200&quot;:
+          description: Webhook цуцлагдлаа.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  webhook_id:
+                    type: string
+                    example: wh_5521
+                  status:
+                    type: string
+                    example: cancelled
+              example:
+                webhook_id: wh_5521
+                status: cancelled
+        &quot;400&quot;:
+          $ref: &quot;#/components/responses/BadRequest&quot;
+        &quot;401&quot;:
+          $ref: &quot;#/components/responses/Unauthorized&quot;
+        &quot;404&quot;:
+          description: Webhook олдсонгүй.
+          content:
+            application/json:
+              schema:
+                $ref: &quot;#/components/schemas/Error&quot;
+              example:
+                code: webhook_not_found
+                message: wh_5521 дугаартай webhook олдсонгүй.
+        &quot;500&quot;:
+          $ref: &quot;#/components/responses/ServerError&quot;
+  /pets/{pet_id}:
+    put:
+      tags: [Pets]
+      operationId: updatePetProfile
+      summary: Тэжээвэр амьтны мэдээллийг шинэчлэх
+      description: Амьтны нэр, үүлдэр, зургийн холбоосыг шинэчилнэ.
+      parameters:
+        - name: pet_id
+          in: path
+          required: true
+          description: Амьтны дугаар.
+          schema:
+            type: string
+            example: corgi_98231
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: &quot;#/components/schemas/PetProfile&quot;
+            example:
+              pet_id: corgi_98231
+              pet_name: Einstein
+              breed: Pembroke Welsh Corgi
+              photo_url: https://media.corg.ly/photos/einstein.jpg
+      responses:
+        &quot;200&quot;:
+          description: Мэдээлэл шинэчлэгдлээ.
+          content:
+            application/json:
+              schema:
+                $ref: &quot;#/components/schemas/PetProfile&quot;
+              example:
+                pet_id: corgi_98231
+                pet_name: Einstein
+                breed: Pembroke Welsh Corgi
+                photo_url: https://media.corg.ly/photos/einstein.jpg
+        &quot;400&quot;:
+          $ref: &quot;#/components/responses/BadRequest&quot;
+        &quot;401&quot;:
+          $ref: &quot;#/components/responses/Unauthorized&quot;
+        &quot;404&quot;:
+          description: Амьтан олдсонгүй.
+          content:
+            application/json:
+              schema:
+                $ref: &quot;#/components/schemas/Error&quot;
+              example:
+                code: pet_not_found
+                message: corgi_98231 дугаартай амьтан олдсонгүй.
+        &quot;500&quot;:
+          $ref: &quot;#/components/responses/ServerError&quot;
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Authorization толгойд &quot;Bearer &lt;token&gt;&quot; гэж илгээнэ.
+  schemas:
+    PetProfile:
+      type: object
+      required: [pet_id, pet_name, breed]
+      properties:
+        pet_id:
+          type: string
+          example: corgi_98231
+        pet_name:
+          type: string
+          example: Einstein
+        breed:
+          type: string
+          example: Pembroke Welsh Corgi
+        photo_url:
+          type: string
+          example: https://media.corg.ly/photos/einstein.jpg
+    PhotoUploadResult:
+      type: object
+      required: [pet_id, photo_url]
+      properties:
+        pet_id:
+          type: string
+          example: corgi_98231
+        photo_url:
+          type: string
+          example: https://media.corg.ly/photos/einstein.jpg
+        uploaded_at:
+          type: string
+          format: date-time
+          example: &quot;2026-10-05T12:17:00Z&quot;
+    BarkTranslation:
+      type: object
+      required: [pet_id, meaning]
+      properties:
+        pet_id:
+          type: string
+          example: corgi_98231
+        meaning:
+          type: string
+          example: Надад хоол өгөөч!
+        confidence:
+          type: number
+          example: 0.87
+    WebhookSubscribeRequest:
+      type: object
+      required: [url, events]
+      properties:
+        url:
+          type: string
+          format: uri
+          example: https://hooks.example.mn/corgly/events
+        events:
+          type: array
+          items:
+            type: string
+            enum: [pet.photo_uploaded, pet.bark_translated]
+          example: [pet.photo_uploaded]
+    WebhookSubscription:
+      type: object
+      required: [webhook_id, url, events]
+      properties:
+        webhook_id:
+          type: string
+          example: wh_5521
+        url:
+          type: string
+          example: https://hooks.example.mn/corgly/events
+        events:
+          type: array
+          items:
+            type: string
+          example: [pet.photo_uploaded]
+        created_at:
+          type: string
+          format: date-time
+          example: &quot;2026-10-05T12:20:00Z&quot;
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          example: bad_request
+        message:
+          type: string
+          example: Хүсэлтийн өгөгдөл буруу байна.
+  responses:
+    BadRequest:
+      description: Хүсэлт буруу байна.
+      content:
+        application/json:
+          schema:
+            $ref: &quot;#/components/schemas/Error&quot;
+          example:
+            code: bad_request
+            message: Шаардлагатай талбар дутуу байна.
+    Unauthorized:
+      description: Token буруу эсвэл байхгүй байна.
+      content:
+        application/json:
+          schema:
+            $ref: &quot;#/components/schemas/Error&quot;
+          example:
+            code: unauthorized
+            message: Token хүчингүй байна.
+    ServerError:
+      description: Серверийн дотоод алдаа.
+      content:
+        application/json:
+          schema:
+            $ref: &quot;#/components/schemas/Error&quot;
+          example:
+            code: internal_error
+            message: Серверт алдаа гарлаа. Дахин оролдоно уу.
+</code></pre></body></html>

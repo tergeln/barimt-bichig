@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><title>ai-log.md</title><style>body{font-family:Inter,system-ui,"Segoe UI",sans-serif;max-width:860px;margin:0 auto;padding:24px;line-height:1.6;color:#1d2330}
+pre{background:#f4f2ec;padding:14px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+code{background:#f4f2ec;padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}td,th{border:1px solid #d9d4c7;padding:6px 10px;text-align:left;vertical-align:top}th{background:#f4f2ec}
+h1,h2,h3{line-height:1.25}.path{color:#5b6475;font-size:13px;margin-bottom:12px}a{color:#1F5FBF}</style></head><body><div class="path">M9_docs_as_code/docs/project/ai-log.md</div><h1 id="ai-лог-use--verify--cite">AI лог (Use → Verify → Cite)</h1>
+<p>AI-аар бичсэн текст бүрт нэг бичлэг. Иш татаагүй AI текст хичээлийн
+бодлогыг зөрчинө.</p>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Хэрэгсэл</th>
+<th>Огноо</th>
+<th>Промпт</th>
+<th>Verify (юуг шалгасан)</th>
+<th>Cite (хаана ашигласан)</th>
+<th>Шийдвэр</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI-01</td>
+<td>Claude (Sprint 06)</td>
+<td>2026-10-12</td>
+<td>«Python класс <code>InventoryManager</code>-ийн бүх public метод
+дээр docstring бич.»</td>
+<td>6 hallucination олсон (<code>export_to_csv</code>,
+<code>notify_chef</code> г.м.),
+<code>tests/test_ai_hallucinations.py</code></td>
+<td><a href="bhatti-audit.md">Bhatti аудит</a>,
+<code>kitchen/inventory.py</code></td>
+<td>Засвартай</td>
+</tr>
+<tr class="even">
+<td>AI-02</td>
+<td>Claude Opus 5.5</td>
+<td>2026-11-23</td>
+<td>«Доорх кодонд үндэслэн README-ийн API хэсгийг монголоор бич. Кодонд
+байхгүйг бүү зохио, эргэлзээтэйг [ШАЛГАХ] гэж тэмдэглэ.»</td>
+<td>5 мэдэгдлийг кодтой тулгасан; «илүүдэл зай» алдааг зассан</td>
+<td><code>README.md</code>, <a href="../api/inventory.md">API</a>, MR
+!1</td>
+<td>Засвартай</td>
+</tr>
+<tr class="odd">
+<td>AI-03</td>
+<td>Claude Opus 5.5</td>
+<td>2026-11-30</td>
+<td>«Week 12 M9 лабын дагуу kitchen репод docs-as-code pipeline (MkDocs,
+Vale, lychee, GitLab CI, AI draft job) бэлтгэ.»</td>
+<td><code>mkdocs build --strict</code>, <code>vale docs/</code>,
+<code>lychee --offline</code>; кодын мэдэгдлүүдийг Python-оор ажиллуулж
+шалгасан; эвдэрсэн холбоос, хориотой үгийг санаатай оруулж job унахыг
+шалгасан</td>
+<td><code>docs/</code>, <code>mkdocs.yml</code>,
+<code>.gitlab-ci.yml</code>, <code>.vale.ini</code>,
+<code>styles/</code>, <code>scripts/ai_doc_draft.py</code></td>
+<td>Багийн review-ийн дараа merge</td>
+</tr>
+</tbody>
+</table>
+<p><code>ai-doc-draft</code> job ажиллах бүрд шинэ бичлэгийг draft merge
+request дотор автоматаар нэмнэ. Reviewer нь Verify баганыг бөглөсний
+дараа л merge хийнэ.</p>
+</body></html>

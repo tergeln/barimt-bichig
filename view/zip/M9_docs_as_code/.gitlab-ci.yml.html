@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><title>.gitlab-ci.yml</title><style>body{font-family:Inter,system-ui,"Segoe UI",sans-serif;max-width:860px;margin:0 auto;padding:24px;line-height:1.6;color:#1d2330}
+pre{background:#f4f2ec;padding:14px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+code{background:#f4f2ec;padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}td,th{border:1px solid #d9d4c7;padding:6px 10px;text-align:left;vertical-align:top}th{background:#f4f2ec}
+h1,h2,h3{line-height:1.25}.path{color:#5b6475;font-size:13px;margin-bottom:12px}a{color:#1F5FBF}</style></head><body><div class="path">M9_docs_as_code/.gitlab-ci.yml</div><pre><code># Docs-as-code pipeline (M9)
+# MR: test, lint, build, check (quality gate). main: + deploy. Tag: docs snapshot.
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == &quot;merge_request_event&quot;
+    - if: $CI_COMMIT_BRANCH &amp;&amp; $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+stages: [test, lint, build, check, deploy, ai]
+
+variables:
+  VALE_VERSION: &quot;3.9.1&quot;
+  LYCHEE_VERSION: &quot;0.18.1&quot;
+  PIP_CACHE_DIR: &quot;$CI_PROJECT_DIR/.cache/pip&quot;
+
+.on_mr_and_main: &amp;on_mr_and_main
+  rules:
+    - if: $CI_PIPELINE_SOURCE == &quot;merge_request_event&quot;
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+docstring-tests:
+  stage: test
+  image: python:3.11
+  &lt;&lt;: *on_mr_and_main
+  script:
+    - pip install pytest
+    - python -m doctest kitchen/inventory.py
+    - python -m pytest tests -v
+
+vale-lint:
+  stage: lint
+  image: python:3.12
+  &lt;&lt;: *on_mr_and_main
+  script:
+    - curl -sSL &quot;https://github.com/errata-ai/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz&quot; | tar xz -C /usr/local/bin vale
+    - vale --version
+    - vale docs/
+
+docs-build:
+  stage: build
+  image: python:3.12
+  rules:
+    - if: $CI_PIPELINE_SOURCE == &quot;merge_request_event&quot;   # MR: зөвхөн build (quality gate)
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+  cache:
+    paths: [.cache/pip]
+  script:
+    - pip install -r requirements-docs.txt
+    - mkdocs build --strict
+    # Sphinx docstring лавлахыг site/reference/ дэд хавтаст (MkDocs-ийг дарж бичихгүй)
+    - sphinx-build -W --keep-going -b html docs/source site/reference
+  artifacts:
+    paths: [site/]
+    expire_in: 1 week
+
+link-check-internal:
+  stage: check
+  image: python:3.12
+  needs: [docs-build]
+  &lt;&lt;: *on_mr_and_main
+  script:
+    - curl -sSL &quot;https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz&quot; | tar xz -C /usr/local/bin lychee
+    # Дотоод холбоос эвдэрвэл pipeline унана
+    - lychee --offline --no-progress --root-dir &quot;$CI_PROJECT_DIR/site&quot; --exclude-path site/reference/_static &#x27;site/**/*.html&#x27;
+
+link-check-external:
+  stage: check
+  image: python:3.12
+  needs: [docs-build]
+  &lt;&lt;: *on_mr_and_main
+  allow_failure: true   # Шийдвэр: гадаад холбоос = анхааруулга (README-г үз)
+  script:
+    - curl -sSL &quot;https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz&quot; | tar xz -C /usr/local/bin lychee
+    - lychee --no-progress --scheme https --scheme http --exclude-path site/reference/_static --max-retries 2 &#x27;site/**/*.html&#x27;
+
+pages:
+  stage: deploy
+  image: alpine:3.20
+  needs: [docs-build, link-check-internal]
+  pages: true
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH   # Зөвхөн main-аас нийтэлнэ
+  script:
+    - mv site public
+  artifacts:
+    paths: [public]
+
+docs-snapshot:
+  stage: deploy
+  image: alpine:3.20
+  needs: [docs-build]
+  rules:
+    - if: $CI_COMMIT_TAG                             # v1.0.0-docs гэх мэт tag-ийн хөлдөөсөн хуулбар
+  script:
+    - mv site &quot;docs-$CI_COMMIT_TAG&quot;
+  artifacts:
+    name: &quot;docs-$CI_COMMIT_TAG&quot;
+    paths: [&quot;docs-$CI_COMMIT_TAG/&quot;]
+    expire_in: never
+
+ai-review-guard:
+  stage: check
+  image: python:3.12
+  rules:
+    - if: $CI_PIPELINE_SOURCE == &quot;merge_request_event&quot;
+  script:
+    # AI лог дахь Verify багана бөглөгдөөгүй бол MR-ийн pipeline унана
+    - python scripts/ai_doc_draft.py guard
+
+ai-doc-draft:
+  stage: ai
+  image: python:3.12
+  rules:
+    - if: $CI_PIPELINE_SOURCE == &quot;merge_request_event&quot; &amp;&amp; $CI_MERGE_REQUEST_LABELS !~ /ai-draft/
+      when: manual        # Гараар ажиллуулна
+      allow_failure: true
+  variables:
+    GIT_DEPTH: &quot;0&quot;
+  script:
+    - python scripts/ai_doc_draft.py draft
+  artifacts:
+    paths: [.ai-draft/]
+    expire_in: 1 week
+    when: always
+</code></pre></body></html>

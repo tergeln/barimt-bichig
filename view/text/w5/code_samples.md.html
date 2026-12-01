@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><title>code_samples.md</title><style>body{font-family:Inter,system-ui,"Segoe UI",sans-serif;max-width:860px;margin:0 auto;padding:24px;line-height:1.6;color:#1d2330}
+pre{background:#f4f2ec;padding:14px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+code{background:#f4f2ec;padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}td,th{border:1px solid #d9d4c7;padding:6px 10px;text-align:left;vertical-align:top}th{background:#f4f2ec}
+h1,h2,h3{line-height:1.25}.path{color:#5b6475;font-size:13px;margin-bottom:12px}a{color:#1F5FBF}</style></head><body><div class="path">w5/code_samples.md</div><h1 id="corgly-api-python-код-жишээнүүд">Corg.ly API: Python код
+жишээнүүд</h1>
+<p>Бүх жишээнд <code>requests</code> сан ашигласан. Нэвтрэх token-ийг
+<code>CORGLY_TOKEN</code> орчны хувьсагчаас авна. Суулгах:
+<code>pip install requests</code></p>
+<hr />
+<h2 id="1-post-v1petsupload-photo">1. POST /v1/pets/upload-photo</h2>
+<p><strong>Юу хийдэг вэ:</strong> Амьтны зургийг multipart хэлбэрээр
+илгээж, зургийн холбоосыг буцаан авна. Таны <code>pet_id</code>
+бүртгэлтэй байх ёстой, зураг нь JPEG эсвэл PNG, 10 MB-аас бага
+байна.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>auth_token <span class="op">=</span> os.environ[<span class="st">&quot;CORGLY_TOKEN&quot;</span>]</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&quot;einstein.jpg&quot;</span>, <span class="st">&quot;rb&quot;</span>) <span class="im">as</span> photo_file:</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    pet_response <span class="op">=</span> requests.post(</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;https://api.corg.ly/v1/pets/upload-photo&quot;</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        headers<span class="op">=</span>{<span class="st">&quot;Authorization&quot;</span>: <span class="ss">f&quot;Bearer </span><span class="sc">{</span>auth_token<span class="sc">}</span><span class="ss">&quot;</span>},</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        data<span class="op">=</span>{<span class="st">&quot;pet_id&quot;</span>: <span class="st">&quot;corgi_98231&quot;</span>},</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        files<span class="op">=</span>{<span class="st">&quot;photo&quot;</span>: photo_file},</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pet_response.status_code)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pet_response.json())</span></code></pre></div>
+<p><strong>Хариу (200 OK), спекийн жишээ:</strong></p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;pet_id&quot;</span><span class="fu">:</span> <span class="st">&quot;corgi_98231&quot;</span><span class="fu">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;photo_url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://media.corg.ly/photos/einstein.jpg&quot;</span><span class="fu">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;uploaded_at&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-10-05T12:17:00Z&quot;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<hr />
+<h2 id="2-post-v1audiotranslate-bark">2. POST
+/v1/audio/translate-bark</h2>
+<p><strong>Юу хийдэг вэ:</strong> Хуцах дууны аудио файлыг илгээж,
+амьтан юу хэлснийг монгол текстээр авна. <code>language=mn</code> нь
+хариуны хэл, <code>en</code> гэж өөрчилж болно.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>auth_token <span class="op">=</span> os.environ[<span class="st">&quot;CORGLY_TOKEN&quot;</span>]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&quot;einstein_bark.wav&quot;</span>, <span class="st">&quot;rb&quot;</span>) <span class="im">as</span> bark_audio_file:</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    bark_response <span class="op">=</span> requests.post(</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;https://api.corg.ly/v1/audio/translate-bark&quot;</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        headers<span class="op">=</span>{<span class="st">&quot;Authorization&quot;</span>: <span class="ss">f&quot;Bearer </span><span class="sc">{</span>auth_token<span class="sc">}</span><span class="ss">&quot;</span>},</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        params<span class="op">=</span>{<span class="st">&quot;language&quot;</span>: <span class="st">&quot;mn&quot;</span>},</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        data<span class="op">=</span>{<span class="st">&quot;pet_id&quot;</span>: <span class="st">&quot;corgi_98231&quot;</span>},</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        files<span class="op">=</span>{<span class="st">&quot;audio&quot;</span>: bark_audio_file},</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bark_response.status_code)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bark_response.json()[<span class="st">&quot;meaning&quot;</span>])</span></code></pre></div>
+<p><strong>Хариу (200 OK), спекийн жишээ:</strong></p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;pet_id&quot;</span><span class="fu">:</span> <span class="st">&quot;corgi_98231&quot;</span><span class="fu">,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;meaning&quot;</span><span class="fu">:</span> <span class="st">&quot;Надад хоол өгөөч!&quot;</span><span class="fu">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;confidence&quot;</span><span class="fu">:</span> <span class="fl">0.87</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<hr />
+<h2 id="3-post-v1webhookssubscribe">3. POST /v1/webhooks/subscribe</h2>
+<p><strong>Юу хийдэг вэ:</strong> Амьтны зураг орох, хуцах дуу
+орчуулагдах үед таны URL руу мэдэгдэл илгээхээр бүртгэнэ. Таны URL нь
+интернэтээс нээлттэй (HTTPS) байх ёстой.</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>auth_token <span class="op">=</span> os.environ[<span class="st">&quot;CORGLY_TOKEN&quot;</span>]</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>webhook_request_body <span class="op">=</span> {</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;url&quot;</span>: <span class="st">&quot;https://hooks.example.mn/corgly/events&quot;</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;events&quot;</span>: [<span class="st">&quot;pet.photo_uploaded&quot;</span>, <span class="st">&quot;pet.bark_translated&quot;</span>],</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>webhook_response <span class="op">=</span> requests.post(</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;https://api.corg.ly/v1/webhooks/subscribe&quot;</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    headers<span class="op">=</span>{<span class="st">&quot;Authorization&quot;</span>: <span class="ss">f&quot;Bearer </span><span class="sc">{</span>auth_token<span class="sc">}</span><span class="ss">&quot;</span>},</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    json<span class="op">=</span>webhook_request_body,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(webhook_response.status_code)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(webhook_response.json()[<span class="st">&quot;webhook_id&quot;</span>])</span></code></pre></div>
+<p><strong>Хариу (201 Created), спекийн жишээ:</strong></p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;webhook_id&quot;</span><span class="fu">:</span> <span class="st">&quot;wh_5521&quot;</span><span class="fu">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;url&quot;</span><span class="fu">:</span> <span class="st">&quot;https://hooks.example.mn/corgly/events&quot;</span><span class="fu">,</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;events&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;pet.photo_uploaded&quot;</span><span class="ot">,</span> <span class="st">&quot;pet.bark_translated&quot;</span><span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;created_at&quot;</span><span class="fu">:</span> <span class="st">&quot;2026-10-05T12:20:00Z&quot;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<hr />
+<h2 id="анхааруулга">Анхааруулга</h2>
+<p><code>import os</code> ба <code>import requests</code> мөрүүдийг
+Concise зарчмын дагуу жишээнээс хассан. Ажиллуулахдаа файлынхаа эхэнд
+нэмнэ. Дээрх хариунууд нь <code>openapi.yaml</code> доторх жишээтэй яг
+ижил. <code>api.corg.ly</code> нь лабын жишээ сервер тул бодит серверээр
+турших боломжгүй байсан. Жинхэнэ сервертэй болмогц хариуг шалгаж, энэ
+файлд дахин тавина.</p>
+</body></html>
