@@ -1,0 +1,10 @@
+extends: existence
+message: "'%s' гэсэн үгийг баримт бичигт хэрэглэхгүй."
+level: error
+ignorecase: true
+tokens:
+  - simply
+  - obviously
+  - мэдээж
+  - энгийнээр л
+  - хялбархан

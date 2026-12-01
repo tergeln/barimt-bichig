@@ -1,0 +1,36 @@
+Running Sphinx v9.1.0
+loading translations [mn]... not available for built-in messages
+making output directory... done
+building [mo]: targets for 0 po files that are out of date
+writing output... 
+building [html]: targets for 2 source files that are out of date
+updating environment: [new config] 2 added, 0 changed, 0 removed
+reading sources... [ 50%] api
+reading sources... [100%] index
+
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+preparing documents... done
+copying assets... 
+copying static files... 
+Writing evaluated template result to /home/claude/kitchen/public/_static/basic.css
+Writing evaluated template result to /home/claude/kitchen/public/_static/documentation_options.js
+Writing evaluated template result to /home/claude/kitchen/public/_static/language_data.js
+Writing evaluated template result to /home/claude/kitchen/public/_static/js/versions.js
+copying static files: done
+copying extra files... 
+copying extra files: done
+copying assets: done
+writing output... [ 50%] api
+writing output... [100%] index
+
+generating indices... genindex py-modindex done
+highlighting module code... [100%] kitchen.inventory
+
+writing additional pages... search done
+dumping search index in English (code: en)... done
+dumping object inventory... done
+build succeeded.
+
+The HTML pages are in public.

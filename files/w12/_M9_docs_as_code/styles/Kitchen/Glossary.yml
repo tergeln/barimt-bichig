@@ -1,0 +1,9 @@
+extends: substitution
+message: "'%s' гэж бичнэ ('%s' биш), нэр томьёоны толь."
+level: error
+ignorecase: true
+swap:
+  ингредиент: түүхий эд
+  ингредиентүүд: түүхий эдүүд
+  склад: агуулах
+  ingredient: түүхий эд

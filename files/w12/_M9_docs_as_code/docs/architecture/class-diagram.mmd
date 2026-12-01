@@ -1,0 +1,22 @@
+classDiagram
+    class InventoryManager {
+        -dict~str, InventoryItem~ _items
+        +add_item(name, quantity, unit, min_level=0.0) InventoryItem
+        +get_item(name) InventoryItem
+        +consume(name, amount) float
+        +low_stock() list~InventoryItem~
+        -_normalize(name)$ str
+    }
+    class InventoryItem {
+        +str name
+        +float quantity
+        +str unit
+        +float min_level = 0.0
+    }
+    class UnknownItemError
+    class OutOfStockError
+    KeyError <|-- UnknownItemError
+    ValueError <|-- OutOfStockError
+    InventoryManager "1" o-- "*" InventoryItem
+    InventoryManager ..> UnknownItemError : шиднэ
+    InventoryManager ..> OutOfStockError : шиднэ

@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>docs/project/bhatti-audit.md · barimt-bichig</title><style>:root{--bd:#d0d7de;--bg:#f6f8fa;--fg:#1f2328;--mut:#59636e;--link:#0969da;--lab:#B85A12;--team:#1F5FBF;--proj:#2E7D5B}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;color:var(--fg);background:#fff}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;align-items:center;gap:10px;padding:14px 24px;background:#f6f8fa;border-bottom:1px solid var(--bd)}
+.top .repo{color:var(--fg);font-size:18px}.top .ico{color:var(--mut)}.pub{border:1px solid var(--bd);border-radius:999px;padding:0 8px;font-size:12px;color:var(--mut)}
+.wrap{display:flex;max-width:1400px;margin:0 auto}
+.side{width:290px;flex:0 0 290px;border-right:1px solid var(--bd);padding:12px 8px;height:calc(100vh - 57px);position:sticky;top:0;overflow:auto}
+.side-h{font-weight:600;padding:4px 10px 10px}
+.side a{display:block;padding:5px 10px;border-radius:6px;color:var(--fg);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side a:hover{background:#eef1f4;text-decoration:none}.side a.on{background:#ddf4ff;font-weight:600}
+.side .fold{margin-right:6px}.t-sec{margin:14px 10px 4px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.t-sec.lab{color:var(--lab)}.t-sec.team{color:var(--team)}.t-sec.proj{color:var(--proj)}
+main{flex:1;min-width:0;padding:16px 32px 60px}
+.crumbs{font-size:16px;margin-bottom:16px}.crumbs b{font-weight:600}
+.fh{font-size:20px;margin:0 0 8px}.who{color:var(--team);font-weight:600;margin:4px 0}.ext{font-size:13px}
+.tag{font-size:12px;color:#fff;padding:2px 8px;border-radius:999px;vertical-align:middle}.tag.lab{background:var(--lab)}.tag.team{background:var(--team)}.tag.proj{background:var(--proj)}
+.box{border:1px solid var(--bd);border-radius:6px;margin:16px 0;overflow:hidden}
+.box-h{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--bd)}
+.btn{border:1px solid var(--bd);background:#fff;border-radius:6px;padding:3px 12px;color:var(--fg);font-size:12px;font-weight:500}
+.box-b{padding:24px 32px}
+table.list{width:100%;border-collapse:collapse}table.list td{padding:9px 16px;border-top:1px solid var(--bd)}table.list tr:first-child td{border-top:0}
+table.list td:first-child a{color:var(--fg)}table.list td:first-child a:hover{color:var(--link)}
+.muted{color:var(--mut)}
+.markdown-body{font-size:15px;line-height:1.6;word-wrap:break-word}
+.markdown-body h1{font-size:2em;border-bottom:1px solid var(--bd);padding-bottom:.3em}.markdown-body h2{font-size:1.5em;border-bottom:1px solid var(--bd);padding-bottom:.3em}
+.markdown-body h1,.markdown-body h2,.markdown-body h3{margin:24px 0 16px;font-weight:600}
+.markdown-body table{border-collapse:collapse;display:block;overflow:auto;margin:16px 0}
+.markdown-body th,.markdown-body td{border:1px solid var(--bd);padding:6px 13px;vertical-align:top}.markdown-body tr:nth-child(2n){background:var(--bg)}.markdown-body th{font-weight:600;background:var(--bg)}
+.markdown-body code{background:rgba(175,184,193,.2);padding:.2em .4em;border-radius:6px;font-size:85%}
+.markdown-body pre{background:var(--bg);padding:16px;border-radius:6px;overflow:auto}.markdown-body pre code{background:none;padding:0}
+.markdown-body blockquote{margin:0;padding:0 1em;color:var(--mut);border-left:.25em solid var(--bd)}
+.markdown-body img{max-width:100%}
+.box-b:has(table.code){padding:0}
+table.code{border-collapse:collapse;font:12px/20px ui-monospace,SFMono-Regular,Consolas,monospace;width:100%;display:table;margin:0}
+table.code td{border:0;padding:0 10px;background:#fff!important}table.code .ln{color:#8c959f;text-align:right;user-select:none;width:1%;padding-left:16px}
+table.code .lc{white-space:pre-wrap}
+pre.pdft{white-space:pre-wrap;font-size:13px}
+@media(max-width:800px){.wrap{display:block}.side{width:auto;height:auto;position:static;border-right:0;border-bottom:1px solid var(--bd)}main{padding:12px}.box-b{padding:16px}}
+</style></head><body>
+<header class="top"><a href="index.html" class="repo"><span class="ico">▣</span> tergeln / <b>barimt-bichig</b></a><span class="pub">Public</span></header>
+<div class="wrap"><nav class="side"><div class="side-h">Файлууд</div><a class="t-top" href="index.html">📘 README</a><div class="t-sec lab">Лабораторийн даалгавар</div><a class="t-item" href="w1.html"><span class="fold">📁</span>Week 1 · Баримтжуулгын төрөл ба Persona</a><a class="t-item" href="w2.html"><span class="fold">📁</span>Week 2 · SRS загвар ба Traceability</a><a class="t-item" href="w3.html"><span class="fold">📁</span>Week 3 · SRS: Corg.ly API</a><a class="t-item" href="w4.html"><span class="fold">📁</span>Week 4 · arc42, C4, ADR</a><a class="t-item" href="w5.html"><span class="fold">📁</span>Week 5 · OpenAPI ба кодын жишээ</a><a class="t-item" href="w6.html"><span class="fold">📁</span>Week 6 · GitLab ба кодын баримтжуулалт</a><a class="t-item" href="w7.html"><span class="fold">📁</span>Week 7 · Заавар, лавлах, microcopy</a><a class="t-item" href="w9.html"><span class="fold">📁</span>Week 9 · Mini-Sprint: ADR, DoD, Retro</a><div class="t-sec team">Багийн даалгавар</div><a class="t-item" href="w10.html"><span class="fold">📁</span>Week 10 · M8 диаграмын багц</a><a class="t-item" href="w11.html"><span class="fold">📁</span>Week 11 · AI туршилт</a><a class="t-item on" href="w12.html"><span class="fold">📁</span>Week 12 · M9 Docs-as-Code</a><div class="t-sec proj">Миний төсөл</div><a class="t-item" href="project.html"><span class="fold">📁</span>[Төслийн нэр]</a></nav>
+<main><div class="crumbs"><a href="index.html">barimt-bichig</a> / <a href="w12.html">Week 12 · M9 Docs-as-Code</a> / <a href="w12--M9_docs_as_code.html">M9_docs_as_code</a> / <b>docs/project/bhatti-audit.md</b></div><div class="box"><div class="box-h"><span>📝 <b>docs/project/bhatti-audit.md</b></span><span class="acts"><a class="btn" href="files/w12/_M9_docs_as_code/docs/project/bhatti-audit.md" download>Татах</a></span></div><div class="box-b markdown-body"><h1 id="bhatti-ийн-5-зарчмаар-аудит--inventorymanager">Bhatti-ийн 5
+зарчмаар аудит — <code>InventoryManager</code></h1>
+<p>!!! note "Анхаар" <code>audit/ai_generated.py</code> нь AI-ийн
+(Claude) үүсгэсэн жишиг хувилбар. Бичлэг: <a href="ai-log.md">AI
+лог</a>, AI-01.</p>
+<p><strong>Prompt:</strong> «Python класс
+<code>InventoryManager</code>-ийн бүх public метод дээр docstring бич.»
+(кодыг хавсаргаагүй, зөвхөн нэр өгсөн → hallucination-д эмзэг
+нөхцөл)</p>
+<h2 id="аудитын-матриц">Аудитын матриц</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Байршил</th>
+<th>Explained (тайлбарласан)</th>
+<th>Concise (товч)</th>
+<th>Clear (тод)</th>
+<th>Usable (хэрэглэхүйц)</th>
+<th>Trustworthy (найдвартай)</th>
+<th>Дүгнэлт</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Класс docstring</td>
+<td>✗ Юуг, яагаад гэдэг байхгүй</td>
+<td>✗ «A powerful class…» хоосон үг</td>
+<td>✓</td>
+<td>✗ Жишээгүй</td>
+<td>✗ <code>export_to_csv</code>, <code>restock_automatically</code>
+байхгүй</td>
+<td><strong>Засав #1</strong></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>add_item</code> Raises</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ <code>DuplicateItemError</code> зохиомол; бодитоор нөөц
+<strong>нэмэгддэг</strong>, алдаа шиднэ гэдэг худал</td>
+<td><strong>Засав #2</strong></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>add_item</code> Returns</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ «database-д автоматаар хадгална» — зөвхөн санах ойд</td>
+<td><strong>Засав #3</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>consume</code> Raises</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ <code>InsufficientStockError</code> → бодит нэр
+<code>OutOfStockError</code>; <code>ValueError</code> орхигдсон</td>
+<td><strong>Засав #4</strong></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>consume</code> Example</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ <code>inv</code> тодорхойгүй</td>
+<td>✗ Ажиллахгүй (doctest унана), <code>"flour"</code> — өөр домэйн
+өгөгдөл</td>
+<td>✗ Үр дүн <code>8</code> (10-2) нь тохируулгагүй</td>
+<td><strong>Засав #5</strong></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><code>low_stock</code> Returns</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ «нэрсийн жагсаалт» гэж бичсэн, бодит буцаалт
+<code>list[InventoryItem]</code></td>
+<td><strong>Засав #6</strong></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>low_stock</code> Side-effect</td>
+<td>✗</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+<td>✗ <code>notify_chef()</code> и-мэйл илгээнэ гэсэн — огт байхгүй</td>
+<td><strong>Засав #7</strong></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>get_item</code></td>
+<td>✗ docstring огт алга</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td><strong>Нэмсэн</strong></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Параметрийн тайлбар</td>
+<td>✗ «Minimum level.»</td>
+<td>✓</td>
+<td>✗</td>
+<td>✗ Нэгж, хязгаар (<code>&gt; 0</code>) дурдаагүй</td>
+<td>✓</td>
+<td>Засав #8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="хийсэн-засварууд--2-шаардлага--8-засвар">Хийсэн засварууд (≥ 2
+шаардлага → 8 засвар)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>AI-ийн бичсэн</th>
+<th>Засвар</th>
+<th>Зарчим</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>export_to_csv</code>, <code>restock_automatically</code>-г
+жагсаасан</td>
+<td>Цэвэрлэж, бодит 4 метод + жишээгээр сольсон</td>
+<td>Trustworthy</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>Raises: DuplicateItemError</code></td>
+<td><code>ValueError</code> (quantity ≤ 0); давхардвал нөөц нэмнэ гэж
+тайлбарласан</td>
+<td>Trustworthy</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>«database-д автоматаар хадгална»</td>
+<td>Устгасан (зөвхөн санах ой)</td>
+<td>Trustworthy</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>InsufficientStockError</code></td>
+<td><code>OutOfStockError</code> + <code>ValueError</code> нэмсэн</td>
+<td>Trustworthy</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><code>inv.consume("flour", 2)</code> → <code>8</code></td>
+<td><code>Гурил</code>, 10 kg → 3.5 зарцуулбал <code>6.5</code>;
+doctest-ээр баталгаажсан</td>
+<td>Usable</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Буцаалт: нэрсийн жагсаалт</td>
+<td><code>list[InventoryItem]</code>, эрэмбийн дүрэм</td>
+<td>Clear</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><code>notify_chef()</code></td>
+<td>Устгасан</td>
+<td>Trustworthy</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><code>min_level: Minimum level.</code></td>
+<td>«Энэ түвшнээс доош бол дуусч байна гэж үзнэ»</td>
+<td>Explained</td>
+</tr>
+</tbody>
+</table>
+<h2 id="use-verify-cite-лог-hallucination">Use-Verify-Cite лог
+(Hallucination)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Use (AI юу гэсэн)</th>
+<th>Verify (хэрхэн шалгасан)</th>
+<th>Cite / Үр дүн</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>InventoryManager.export_to_csv(path)</code></td>
+<td><code>grep -n export_to_csv kitchen/</code>;
+<code>hasattr(InventoryManager,"export_to_csv")</code></td>
+<td>❌ <strong>Invented API</strong> — байхгүй.
+<code>tests/test_ai_hallucinations.py::test_ai_documented_methods_exist</code></td>
+</tr>
+<tr class="even">
+<td><code>InventoryManager.restock_automatically(supplier)</code></td>
+<td>Ижил</td>
+<td>❌ <strong>Invented API</strong></td>
+</tr>
+<tr class="odd">
+<td><code>notify_chef()</code></td>
+<td><code>hasattr</code> + grep</td>
+<td>❌ Ghost функц</td>
+</tr>
+<tr class="even">
+<td><code>DuplicateItemError</code>,
+<code>InsufficientStockError</code></td>
+<td><code>hasattr(kitchen, ...)</code></td>
+<td>❌ Ghost exception (бодит: <code>OutOfStockError</code>)</td>
+</tr>
+<tr class="odd">
+<td>«database-д хадгална»</td>
+<td><code>inventory.py</code> уншсан — <code>dict</code> л байна</td>
+<td>❌ Худал үйлдлийн мэдэгдэл</td>
+</tr>
+<tr class="even">
+<td><code>add_item</code>, <code>consume</code>,
+<code>low_stock</code></td>
+<td><code>inspect.getmembers</code></td>
+<td>✅ Бодитоор байна</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Дүн:</strong> 6 hallucination (2 ghost метод, 1 ghost функц,
+2 ghost exception, 1 худал side-effect).</p>
+</div></div></main></div></body></html>

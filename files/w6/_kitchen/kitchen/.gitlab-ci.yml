@@ -1,0 +1,25 @@
+stages:
+  - test
+  - deploy
+
+docstring-tests:
+  stage: test
+  image: python:3.11
+  script:
+    - pip install pytest
+    - python -m doctest kitchen/inventory.py
+    - python -m pytest tests -v
+
+pages:
+  stage: deploy
+  image: python:3.11
+  script:
+    # `autodoc` нэртэй pip багц ШААРДЛАГАГҮЙ: sphinx.ext.autodoc нь sphinx-д суурилагдсан
+    - pip install sphinx sphinx-rtd-theme
+    # -W: анхааруулга бүрийг алдаа гэж үзнэ; гаралт заавал `public` хавтаст
+    - sphinx-build -W --keep-going -b html docs/source public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

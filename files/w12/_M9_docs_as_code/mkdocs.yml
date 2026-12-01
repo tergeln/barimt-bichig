@@ -1,0 +1,55 @@
+site_name: Kitchen — гал тогооны агуулахын баримт бичиг
+site_url: https://kitchen-fd6fdb.gitlab.io/
+repo_url: https://gitlab.com/tergeln/kitchen
+edit_uri: -/edit/main/docs/
+docs_dir: docs
+site_dir: site
+exclude_docs: |
+  source/
+
+theme:
+  name: material
+  language: mn
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  omitted_files: warn
+  absolute_links: info
+  unrecognized_links: warn
+
+nav:
+  - Нүүр: index.md
+  - Шаардлага:
+      - Функциональ шаардлага: requirements/index.md
+      - Техникийн өр: requirements/technical-debt.md
+  - Архитектур:
+      - Тойм: architecture/overview.md
+      - Docs-as-code pipeline: architecture/docs-pipeline.md
+  - API:
+      - kitchen.inventory: api/inventory.md
+  - Хэрэглэгчийн гарын авлага:
+      - Эхлэх: user-guide/getting-started.md
+      - Хувь нэмэр оруулах: user-guide/contributing.md
+  - Төслийн бүртгэл:
+      - AI лог: project/ai-log.md
+      - Bhatti аудит: project/bhatti-audit.md
+      - Ретроспектив: project/reflection.md
+      - Өөрчлөлтийн түүх: project/changelog.md

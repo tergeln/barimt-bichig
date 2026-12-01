@@ -1,0 +1,9 @@
+flowchart LR
+    MR[Merge request] --> T[test: doctest, pytest]
+    MR --> L[lint: Vale]
+    L --> B[build: MkDocs + Sphinx]
+    B --> C1[check: дотоод холбоос, алдаа бол унана]
+    B --> C2[check: гадаад холбоос, анхааруулга]
+    C1 --> MAIN{main руу merge}
+    MAIN --> D[deploy: GitLab Pages]
+    TAG[Git tag vX.Y.Z] --> S[docs-snapshot artifact]

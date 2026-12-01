@@ -1,7 +1,3 @@
 # barimt-bichig
 
-ICSI438 Программ хангамжийн төслийн баримт бичиг: хийсэн ажлын нэгдсэн хуудас.
-Н.Тэргэл (23b1num0048).
-
-- `index.html`: нэгдсэн хуудас (GitHub Pages)
-- `files/`: лаб (w1–w9), багийн даалгавар (w10–w12)-ын файлууд
+ICSI438 хийсэн ажил: https://tergeln.github.io/barimt-bichig/
